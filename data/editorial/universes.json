@@ -187,6 +187,63 @@
     "chem-median-enzyme-turnover": [
       "chemistry",
       "biology"
+    ],
+    "geo-time-since-homo-erectus": [
+      "history-geology",
+      "biology"
+    ],
+    "geo-age-of-lucy": [
+      "history-geology",
+      "biology"
+    ],
+    "geo-oldest-stone-tools-lomekwi": [
+      "history-geology",
+      "industry"
+    ],
+    "geo-glacial-cycle-period": [
+      "history-geology",
+      "nature"
+    ],
+    "geo-earliest-evidence-of-life": [
+      "history-geology",
+      "biology"
+    ],
+    "geo-time-since-great-oxidation-event": [
+      "history-geology",
+      "chemistry",
+      "biology"
+    ],
+    "chem-ch-stretch-vibration-period-methane": [
+      "chemistry",
+      "physics"
+    ],
+    "physio-whole-gut-transit": [
+      "physiology",
+      "everyday"
+    ],
+    "bio-hair-growth-phase": [
+      "biology",
+      "physiology"
+    ],
+    "bio-skin-outer-layer-renewal": [
+      "biology",
+      "physiology"
+    ],
+    "bio-platelet-lifespan": [
+      "biology",
+      "physiology"
+    ],
+    "bio-neutrophil-lifespan": [
+      "biology",
+      "physiology"
+    ],
+    "day-sleep-recommended-adult": [
+      "everyday",
+      "physiology"
+    ],
+    "day-physical-activity-week-who": [
+      "everyday",
+      "physiology"
     ]
   }
 }

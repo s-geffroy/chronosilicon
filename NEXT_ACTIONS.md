@@ -15,6 +15,13 @@ Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mi
 3. ~~Saccade, TGV~~ (lot 2). Restent sans source ouvrable : la traversée d'un porte-conteneurs Asie–Europe (CMA CGM, Hapag-Lloyd, Maersk en 403, UNCTAD non essayé) et un vol régulier Paris–New York. Également à vérifier : l'échange des liaisons hydrogène de l'eau (Chem Rev, bloqué). Décennies encore vides : 10⁻¹⁸, 10⁻¹⁴, 10¹³, 10¹⁴, 10¹⁶.
 4. Ajouter des comparaisons entre univers à mesure que le corpus s'étoffe, par exemple un trajet et un paquet réseau, ou une saison et l'entraînement d'un modèle d'IA.
 
+## Données que l'utilisateur peut fournir (sources bloquées pour l'agent)
+
+- **BLS ATUS 2025, tableau 1** (https://www.bls.gov/news.release/atus.t01.htm, accès refusé à l'agent) : sommeil, repas, télévision, et heures travaillées (tableau du communiqué). Une copie (PDF ou capture) suffit à vérifier les 4 valeurs en attente.
+- **Porte-conteneurs Asie–Europe du Nord** : un horaire publié par un armateur, ou le Review of Maritime Transport (CNUCED).
+- **Vol régulier Paris–New York** : un horaire de compagnie.
+- **Chem Rev 2026** (doi:10.1021/acs.chemrev.6c00516), si vous y avez accès : la phrase « ∼2.5 ps ».
+
 ## Interface
 
 5. Sur mobile, les libellés de bandes se tronquent : envisager une bande active développée.

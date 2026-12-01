@@ -800,6 +800,10 @@
       "patch": {
         "value": 4564.5
       }
+    },
+    "bio-neutrophil-lifespan": {
+      "status": "contested",
+      "reason": "Contested in the literature (lot 3, 2026-12-01): 5.4 days (Pillay 2010) against a half-life under 7 h in the older view, and at least 6 days in a 2026 study; values depend on model assumptions. Not published as established (directive R1 v2.0 §5)."
     }
   },
   "sourcePatches": {

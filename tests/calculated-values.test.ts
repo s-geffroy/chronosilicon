@@ -40,6 +40,10 @@ const ORACLE: Record<string, () => number> = {
   'geo-age-great-pyramid': () => ((2026 + 2551 - 1 + 2026 + 2528 - 1) / 2) * 31_557_600, // Met: Khufu r. ca. 2551–2528 B.C., no year 0
   'geo-time-since-cuneiform': () => (2026 + 3200 - 1) * 31_557_600, // Met: 3200–3000 B.C. (upper end), no year 0
   'geo-time-since-gutenberg-bible': () => (2026 - 1455) * 31_557_600, // Library of Congress: 1455
+  'chem-ch-stretch-vibration-period-methane': () => 1 / (2.99792458e10 * 2917), // NIST WebBook: methane ν1 = 2917 cm^-1
+  'day-meals-france-2010': () => (2 * 60 + 22) * 60, // INSEE: 2 h 22
+  'day-school-year-france': () => 36 * 7 * 86_400, // Eurydice: 36 weeks minimum
+  'bio-skin-outer-layer-renewal': () => 4 * 7 * 86_400, // OpenStax: about 4 weeks
   'cog-saccade-duration': () => [31.52, 31.44, 56.17, 47.95, 36.85, 44.94, 68.22, 49.41, 43.91].sort((x, y) => x - y)[4]! * 1e-3, // Gibaldi & Sabatini 2021, Table 5: median of subject means
   'usb-fs-max-polling-rate': () => 1 / si('usb-fs-interrupt-min-period'),
   'usb-hs-max-polling-rate': () => 1 / si('usb-hs-microframe'), // bInterval = 1 → 2^0 × 125 µs

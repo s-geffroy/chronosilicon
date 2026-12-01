@@ -3330,6 +3330,306 @@
         "en": "Pause before answering in a conversation"
       },
       "description": null
+    },
+    {
+      "id": "day-sleep-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé à dormir par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent sleeping per day (US average, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-eating-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé à manger et boire par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent eating and drinking per day (US average, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-workday-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Heures travaillées un jour de travail (salariés à temps plein aux États-Unis, 2025)",
+        "en": "Hours worked on a working day (US full-time workers, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-tv-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé devant la télévision par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent watching TV per day (US average, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-commute-us-2022",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Trajet domicile-travail aller simple (moyenne aux États-Unis, 2022)",
+        "en": "One-way trip to work (US average, 2022)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-meals-france-2010",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps consacré à l'alimentation par jour (moyenne en France, 2010)",
+        "en": "Time spent eating per day (France average, 2010)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-sleep-recommended-adult",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de sommeil recommandée par nuit pour un adulte",
+        "en": "Recommended sleep per night for an adult"
+      },
+      "description": null
+    },
+    {
+      "id": "day-physical-activity-week-who",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Activité physique modérée recommandée par semaine (adulte)",
+        "en": "Recommended moderate physical activity per week (adult)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-school-year-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée minimale de l'année scolaire en France",
+        "en": "Minimum length of the school year in France"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-whole-gut-transit",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps de passage des aliments dans tout le tube digestif",
+        "en": "Time for food to pass through the whole gut"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-small-intestine-transit",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps pour qu'un repas quitte l'intestin grêle",
+        "en": "Time for a meal to leave the small intestine"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-hair-growth-phase",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Phase de croissance d'un cheveu",
+        "en": "Growth phase of a scalp hair"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-skin-outer-layer-renewal",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Renouvellement de la couche externe de la peau",
+        "en": "Renewal of the skin's outer layer"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-platelet-lifespan",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de vie d'une plaquette sanguine",
+        "en": "Lifespan of a blood platelet"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-neutrophil-lifespan",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de vie d'un polynucléaire neutrophile (globule blanc) dans le sang",
+        "en": "Lifespan of a neutrophil (white blood cell) in the blood"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-embryo-implantation",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps pour qu'un œuf fécondé s'implante dans l'utérus",
+        "en": "Time for a fertilised egg to implant in the womb"
+      },
+      "description": null
+    },
+    {
+      "id": "chem-ch-stretch-vibration-period-methane",
+      "domain": "chemistry",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Une vibration d'élongation des liaisons C–H dans une molécule de méthane",
+        "en": "One stretching vibration of the C–H bonds in a methane molecule"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-time-since-last-magnetic-reversal",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis la dernière inversion du champ magnétique terrestre (inversion Matuyama–Brunhes)",
+        "en": "Time since Earth's magnetic field last flipped (Matuyama–Brunhes reversal)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-glacial-cycle-period",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Rythme des glaciations (un cycle glaciaire–interglaciaire)",
+        "en": "Rhythm of ice ages (one glacial–interglacial cycle)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-time-since-homo-erectus",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis les premiers Homo erectus",
+        "en": "Time since the earliest Homo erectus"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-age-of-lucy",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge de Lucy, le célèbre squelette d'australopithèque",
+        "en": "Age of Lucy, the famous Australopithecus skeleton"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-oldest-stone-tools-lomekwi",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge des plus anciens outils de pierre connus (Lomekwi 3, Kenya)",
+        "en": "Age of the oldest known stone tools (Lomekwi 3, Kenya)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-marinoan-snowball-duration",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de la seconde glaciation « Terre boule de neige » (marinoenne)",
+        "en": "Length of the second 'Snowball Earth' glaciation (Marinoan)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-sturtian-snowball-duration",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de la première glaciation « Terre boule de neige » (sturtienne)",
+        "en": "Length of the first 'Snowball Earth' glaciation (Sturtian)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-time-since-himalaya-collision",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le début de la collision de l'Inde avec l'Asie (naissance de l'Himalaya)",
+        "en": "Time since India began colliding with Asia (birth of the Himalayas)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-time-since-pangaea-breakup",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le début de la dislocation du supercontinent Pangée",
+        "en": "Time since the supercontinent Pangaea began to break apart"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-time-since-great-oxidation-event",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis la première accumulation d'oxygène dans l'air (Grande Oxydation)",
+        "en": "Time since oxygen first built up in the air (Great Oxidation Event)"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-earliest-evidence-of-life",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge des plus anciennes traces de vie largement acceptées",
+        "en": "Age of the oldest widely accepted traces of life"
+      },
+      "description": null
+    },
+    {
+      "id": "astro-age-of-moon",
+      "domain": "astronomy",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge de la Lune",
+        "en": "Age of the Moon"
+      },
+      "description": null
+    },
+    {
+      "id": "astro-sun-lifetime",
+      "domain": "astronomy",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée pendant laquelle une étoile comme le Soleil brille avant de devenir une géante rouge",
+        "en": "How long a star like the Sun shines before becoming a red giant"
+      },
+      "description": null
     }
   ]
 }

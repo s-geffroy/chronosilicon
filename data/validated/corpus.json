@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+25f163a182a7",
+  "corpusVersion": "0.3.0+14cdbf63a2c3",
   "inputs": {
-    "data/sources/sources.json": "b261671f6c6ffbfbed16430fe6d63440f28a196b810beb9aca65e200515ea59e",
-    "data/curated/phenomena.json": "4cecb27614148430cdad657b0bfc82a71912422b143cccbc6af090a0978c7f55",
-    "data/curated/measurements.json": "36e1607258a0befa2b76784589351588dd7b14b09a88daa27d2c65dea2680a60",
+    "data/sources/sources.json": "d1f808a1bb95f0b74cab3113335f9ac4fbb869af33f53f55eb2c400e3d53c6a8",
+    "data/curated/phenomena.json": "065a16423fa1fdf1293e0d08abbd4896450afb2cfd1a5491746d47ea609c08d9",
+    "data/curated/measurements.json": "428c317b4ae7579fa9bcd286a58e8a4cb150f136ee62b24ba773ab30e0874ab5",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
     "data/curated/observers.json": "16d7b09cf5d838bfe153241917bbf4054df8f57f3a7a354d4638a0bdb20b55bd",
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
-    "data/publication/text-decisions.json": "a5d4752db5a405f5bbccbd16b7f0ffa35e979c16a4e952ee9df5fd09df5dc79d",
-    "data/editorial/universes.json": "013225a027cc6c01fac3c61d6d93fab5ddd2003e6d42e6bf81532370a4961699"
+    "data/publication/text-decisions.json": "98cdfe378124636acefe030428606fb4f57f49bd2138630f9916b5e430557701",
+    "data/editorial/universes.json": "8a753c24c39c3bccbab09c22b7bd5b8441f3ef3e0d26d3ba0626fe99cf3318e5"
   },
   "phenomena": [
     {
@@ -4244,6 +4244,345 @@
       "universes": [
         "cognition",
         "everyday"
+      ]
+    },
+    {
+      "id": "day-commute-us-2022",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Trajet domicile-travail aller simple (moyenne aux États-Unis, 2022)",
+        "en": "One-way trip to work (US average, 2022)"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-meals-france-2010",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps consacré à l'alimentation par jour (moyenne en France, 2010)",
+        "en": "Time spent eating per day (France average, 2010)"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-sleep-recommended-adult",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de sommeil recommandée par nuit pour un adulte",
+        "en": "Recommended sleep per night for an adult"
+      },
+      "description": null,
+      "universes": [
+        "everyday",
+        "physiology"
+      ]
+    },
+    {
+      "id": "day-physical-activity-week-who",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Activité physique modérée recommandée par semaine (adulte)",
+        "en": "Recommended moderate physical activity per week (adult)"
+      },
+      "description": null,
+      "universes": [
+        "everyday",
+        "physiology"
+      ]
+    },
+    {
+      "id": "day-school-year-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée minimale de l'année scolaire en France",
+        "en": "Minimum length of the school year in France"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "physio-whole-gut-transit",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps de passage des aliments dans tout le tube digestif",
+        "en": "Time for food to pass through the whole gut"
+      },
+      "description": null,
+      "universes": [
+        "physiology",
+        "everyday"
+      ]
+    },
+    {
+      "id": "physio-small-intestine-transit",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps pour qu'un repas quitte l'intestin grêle",
+        "en": "Time for a meal to leave the small intestine"
+      },
+      "description": null,
+      "universes": [
+        "physiology"
+      ]
+    },
+    {
+      "id": "bio-hair-growth-phase",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Phase de croissance d'un cheveu",
+        "en": "Growth phase of a scalp hair"
+      },
+      "description": null,
+      "universes": [
+        "biology",
+        "physiology"
+      ]
+    },
+    {
+      "id": "bio-skin-outer-layer-renewal",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Renouvellement de la couche externe de la peau",
+        "en": "Renewal of the skin's outer layer"
+      },
+      "description": null,
+      "universes": [
+        "biology",
+        "physiology"
+      ]
+    },
+    {
+      "id": "bio-platelet-lifespan",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de vie d'une plaquette sanguine",
+        "en": "Lifespan of a blood platelet"
+      },
+      "description": null,
+      "universes": [
+        "biology",
+        "physiology"
+      ]
+    },
+    {
+      "id": "physio-embryo-implantation",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps pour qu'un œuf fécondé s'implante dans l'utérus",
+        "en": "Time for a fertilised egg to implant in the womb"
+      },
+      "description": null,
+      "universes": [
+        "physiology"
+      ]
+    },
+    {
+      "id": "chem-ch-stretch-vibration-period-methane",
+      "domain": "chemistry",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Une vibration d'élongation des liaisons C–H dans une molécule de méthane",
+        "en": "One stretching vibration of the C–H bonds in a methane molecule"
+      },
+      "description": null,
+      "universes": [
+        "chemistry",
+        "physics"
+      ]
+    },
+    {
+      "id": "geo-time-since-last-magnetic-reversal",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis la dernière inversion du champ magnétique terrestre (inversion Matuyama–Brunhes)",
+        "en": "Time since Earth's magnetic field last flipped (Matuyama–Brunhes reversal)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology"
+      ]
+    },
+    {
+      "id": "geo-glacial-cycle-period",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Rythme des glaciations (un cycle glaciaire–interglaciaire)",
+        "en": "Rhythm of ice ages (one glacial–interglacial cycle)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "nature"
+      ]
+    },
+    {
+      "id": "geo-time-since-homo-erectus",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis les premiers Homo erectus",
+        "en": "Time since the earliest Homo erectus"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "biology"
+      ]
+    },
+    {
+      "id": "geo-age-of-lucy",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge de Lucy, le célèbre squelette d'australopithèque",
+        "en": "Age of Lucy, the famous Australopithecus skeleton"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "biology"
+      ]
+    },
+    {
+      "id": "geo-oldest-stone-tools-lomekwi",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge des plus anciens outils de pierre connus (Lomekwi 3, Kenya)",
+        "en": "Age of the oldest known stone tools (Lomekwi 3, Kenya)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "industry"
+      ]
+    },
+    {
+      "id": "geo-marinoan-snowball-duration",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de la seconde glaciation « Terre boule de neige » (marinoenne)",
+        "en": "Length of the second 'Snowball Earth' glaciation (Marinoan)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology"
+      ]
+    },
+    {
+      "id": "geo-sturtian-snowball-duration",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de la première glaciation « Terre boule de neige » (sturtienne)",
+        "en": "Length of the first 'Snowball Earth' glaciation (Sturtian)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology"
+      ]
+    },
+    {
+      "id": "geo-time-since-himalaya-collision",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le début de la collision de l'Inde avec l'Asie (naissance de l'Himalaya)",
+        "en": "Time since India began colliding with Asia (birth of the Himalayas)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology"
+      ]
+    },
+    {
+      "id": "geo-time-since-pangaea-breakup",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le début de la dislocation du supercontinent Pangée",
+        "en": "Time since the supercontinent Pangaea began to break apart"
+      },
+      "description": null,
+      "universes": [
+        "history-geology"
+      ]
+    },
+    {
+      "id": "geo-time-since-great-oxidation-event",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis la première accumulation d'oxygène dans l'air (Grande Oxydation)",
+        "en": "Time since oxygen first built up in the air (Great Oxidation Event)"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "chemistry",
+        "biology"
+      ]
+    },
+    {
+      "id": "geo-earliest-evidence-of-life",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge des plus anciennes traces de vie largement acceptées",
+        "en": "Age of the oldest widely accepted traces of life"
+      },
+      "description": null,
+      "universes": [
+        "history-geology",
+        "biology"
+      ]
+    },
+    {
+      "id": "astro-age-of-moon",
+      "domain": "astronomy",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Âge de la Lune",
+        "en": "Age of the Moon"
+      },
+      "description": null,
+      "universes": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "astro-sun-lifetime",
+      "domain": "astronomy",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée pendant laquelle une étoile comme le Soleil brille avant de devenir une géante rouge",
+        "en": "How long a star like the Sun shines before becoming a red giant"
+      },
+      "description": null,
+      "universes": [
+        "astronomy"
       ]
     }
   ],
@@ -17318,6 +17657,989 @@
           "quote"
         ]
       }
+    },
+    {
+      "id": "day-commute-us-2022-m1",
+      "phenomenonId": "day-commute-us-2022",
+      "configuration": null,
+      "value": 26.4,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée moyenne d'un trajet aller vers le travail des actifs américains qui se rendent sur leur lieu de travail (télétravailleurs exclus), enquête American Community Survey 2022.",
+        "en": "Average one-way commuting time of US workers who travelled to a workplace (people working from home excluded), 2022 American Community Survey."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-census-cb24-tps18"
+      ],
+      "locator": "Press release CB24-TPS.18, paragraph on average commuting time",
+      "quote": "from 25.6 minutes in 2021 to 26.4 minutes in 2022",
+      "era": 2022,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-commute-us-2022",
+      "notes": "Official survey average (self-reported usual travel time). Same release: historic high 27.6 min in 2019. A round trip is about twice this. Newer national values (2023, 2024) exist in ACS tables but were not opened.",
+      "quantityKind": "duration",
+      "valueSI": 1584,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-meals-france-2010-m1",
+      "phenomenonId": "day-meals-france-2010",
+      "configuration": null,
+      "value": 142,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour les adultes de 18 ans et plus en France métropolitaine, enquête Emploi du temps 2009-2010 (repas à domicile et à l'extérieur, comme activité principale).",
+        "en": "Average per day for adults aged 18 and over in metropolitan France, 2009-2010 time-use survey (meals at home and outside, as the main activity)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-insee-ip1417"
+      ],
+      "locator": "Introduction (chapeau), first sentence",
+      "quote": "En France, l’alimentation occupe chaque jour 2 h 22 en moyenne en 2010 dans nos emplois du temps.",
+      "era": 2010,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "2 h 22 = 2 × 60 + 22 = 142 min",
+        "inputs": [
+          "src:src-insee-ip1417"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-meals-france-2010",
+      "notes": "Official INSEE survey average, but 16 years old; the next Emploi du temps survey (2025-2026) is still being collected. Conversion only. Scope and definitions differ from the US survey (1.21 h), so the gap is partly methodological.",
+      "quantityKind": "duration",
+      "valueSI": 8520,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-sleep-recommended-adult-m1",
+      "phenomenonId": "day-sleep-recommended-adult",
+      "configuration": null,
+      "value": 7,
+      "unit": "h",
+      "low": 7,
+      "high": null,
+      "conditions": {
+        "fr": "Recommandation de santé publique pour les adultes de 18 à 60 ans : 7 heures ou plus par jour. Pour les adolescents (13-17 ans), 8 à 10 heures.",
+        "en": "Public-health recommendation for adults aged 18 to 60: 7 hours or more per day. Teenagers (13-17) are advised 8 to 10 hours."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-cdc-about-sleep"
+      ],
+      "locator": "Section 'Getting enough sleep', table row 'Adult, 18–60 years'",
+      "quote": "Adult 18–60 years 7 or more hours",
+      "era": 2024,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-sleep-recommended-adult",
+      "notes": "A minimum, not a typical value (high left null). Based on the 2015 AASM/SRS consensus (not opened). Same table: 61–64 years 7–9 hours; 65 and older 7–8 hours. Quote joins three table cells.",
+      "quantityKind": "duration",
+      "valueSI": 25200,
+      "lowSI": 25200,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-physical-activity-week-who-m1",
+      "phenomenonId": "day-physical-activity-week-who",
+      "configuration": null,
+      "value": 150,
+      "unit": "min",
+      "low": 150,
+      "high": 300,
+      "conditions": {
+        "fr": "Recommandation de l'OMS pour les adultes de 18 à 64 ans : au moins 150 à 300 minutes d'activité aérobie d'intensité modérée par semaine (ou 75 à 150 minutes d'activité soutenue).",
+        "en": "WHO recommendation for adults aged 18-64: at least 150 to 300 minutes of moderate-intensity aerobic activity per week (or 75-150 minutes of vigorous activity)."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-who-pa-guidelines-2020"
+      ],
+      "locator": "Chapter 'Adults (aged 18–64 years)', recommendation box, PDF page 42 (printed page 32)",
+      "quote": null,
+      "era": 2020,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-physical-activity-week-who",
+      "notes": "Value set to the lower bound (150 min), which is the figure most often quoted; the guideline is a range per week, not per session. 'Strong recommendation, moderate certainty evidence' per WHO.",
+      "quantityKind": "duration",
+      "valueSI": 9000,
+      "lowSI": 9000,
+      "highSI": 18000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "day-school-year-france-m1",
+      "phenomenonId": "day-school-year-france",
+      "configuration": null,
+      "value": 252,
+      "unit": "d",
+      "low": 252,
+      "high": null,
+      "conditions": {
+        "fr": "Minimum légal de 36 semaines de classe par an (Code de l'éducation, article L. 521-1), réparties en cinq périodes de travail séparées par quatre périodes de vacances. Compté ici en jours calendaires (36 × 7).",
+        "en": "Legal minimum of 36 weeks of school per year (Code de l'éducation, article L. 521-1), split into five work periods separated by four holiday periods. Counted here in calendar days (36 × 7)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-eurydice-fr-primaire"
+      ],
+      "locator": "Section on the school year (année scolaire), paraphrasing article L. 521-1",
+      "quote": null,
+      "era": 2023,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "36 weeks × 7 d = 252 d",
+        "inputs": [
+          "src:src-eurydice-fr-primaire"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-school-year-france",
+      "notes": "Legal rule (conventional), converted to days. The law text on Légifrance could not be opened (Cloudflare); the wording was read on Eurydice (European Commission), consistent with National Assembly answers seen in search results (not opened). Actual school days are fewer (no school on weekends, 24 hours of teaching per week in primary school per the same page).",
+      "quantityKind": "duration",
+      "valueSI": 21772800,
+      "lowSI": 21772800,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "physio-whole-gut-transit-m1",
+      "phenomenonId": "physio-whole-gut-transit",
+      "configuration": null,
+      "value": 28.7,
+      "unit": "h",
+      "low": 14,
+      "high": 58,
+      "conditions": {
+        "fr": "Temps médian entre l'ingestion d'un muffin coloré en bleu et la première selle bleue, chez 863 adultes en bonne santé (étude PREDICT 1). Bornes : la plage « normale » (14 à 58 heures) reprise par les auteurs de données de référence antérieures.",
+        "en": "Median time from eating a blue-dyed muffin to the first blue stool, in 863 healthy adults (PREDICT 1 study). Low/high: the 'normal' band (14 to 58 hours) used by the authors from earlier normative data."
+      },
+      "protocol": "Blue dye method: participants ate standardised muffins containing blue food dye and recorded in a phone app the date and time of the first stool showing blue; transit time = time from muffin to first blue stool; 863 healthy individuals from the PREDICT 1 study.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-asnicar-2021-blue-poo"
+      ],
+      "locator": "Results and discussion, subsection 'Inexpensive estimation of gut transit time in large populations: blue dye method'",
+      "quote": "The median gut transit time for the whole study population was 28.7 hours",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-whole-gut-transit",
+      "notes": "Large peer-reviewed study (CC BY), self-observed end point. Values cluster about 24 h apart (people notice stools at set times of day). The 14-58 h band comes from the authors' reference 14 (electromagnetic capsule study, not opened). Capsule studies show women are slower than men by several hours (Wang et al. 2015 abstract, read).",
+      "quantityKind": "duration",
+      "valueSI": 103320,
+      "lowSI": 50400,
+      "highSI": 208800,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "physio-small-intestine-transit-m1",
+      "phenomenonId": "physio-small-intestine-transit",
+      "configuration": null,
+      "value": 4,
+      "unit": "h",
+      "low": 3,
+      "high": 5,
+      "conditions": {
+        "fr": "Temps approximatif pour que tout le chyme d'un repas quitte l'intestin grêle (description de manuel). Le reste séjourne ensuite en général 12 à 24 heures dans le gros intestin.",
+        "en": "Approximate time for all of a meal's chyme to leave the small intestine (textbook description). The leftover then stays typically 12 to 24 hours in the large intestine."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-23-5"
+      ],
+      "locator": "Section 'Mechanical Digestion in the Small Intestine', paragraph on the ileocecal sphincter",
+      "quote": null,
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-small-intestine-transit",
+      "notes": "Textbook order of magnitude, no primary study cited at this spot. The 4 h value is the midpoint of the 3-5 h range, not stated by the source.",
+      "quantityKind": "duration",
+      "valueSI": 14400,
+      "lowSI": 10800,
+      "highSI": 18000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "bio-hair-growth-phase-m1",
+      "phenomenonId": "bio-hair-growth-phase",
+      "configuration": null,
+      "value": 5,
+      "unit": "a",
+      "low": 2,
+      "high": 8,
+      "conditions": {
+        "fr": "Durée de la phase anagène (croissance) d'un follicule de cheveu chez l'humain ; elle raccourcit avec l'âge. Un poil de sourcil ne pousse que 2 à 3 mois.",
+        "en": "Duration of the anagen (growth) phase of a scalp hair follicle in humans; it shortens with age. Eyebrow hairs grow for only 2-3 months."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-natarelli-2023-hair"
+      ],
+      "locator": "Section 1 (hair growth cycle), paragraph on anagen",
+      "quote": "anagen lasts about two to eight years among scalp hair",
+      "era": 2023,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-hair-growth-phase",
+      "notes": "Peer-reviewed review (CC BY) citing a secondary reference; ranges differ between sources: OpenStax A&P 2e 5.2 says 'typically from 2 to 7 years'. The 5-year value is the midpoint of 2-8 years, not stated by the source.",
+      "quantityKind": "duration",
+      "valueSI": 157788000,
+      "lowSI": 63115200,
+      "highSI": 252460800,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "bio-skin-outer-layer-renewal-m1",
+      "phenomenonId": "bio-skin-outer-layer-renewal",
+      "configuration": null,
+      "value": 28,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps pour que toute la couche cornée (la couche externe, faite de cellules mortes, de l'épiderme) soit éliminée et remplacée ; valeur de manuel d'« environ 4 semaines ».",
+        "en": "Time for the whole stratum corneum (the dead, outermost layer of the epidermis) to be shed and replaced, textbook value of 'about 4 weeks'."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-5-1"
+      ],
+      "locator": "Section 'Stratum Corneum'",
+      "quote": null,
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "about 4 weeks × 7 d = 28 d",
+        "inputs": [
+          "src:src-openstax-ap2e-5-1"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-skin-outer-layer-renewal",
+      "notes": "Textbook approximation, no primary study cited. Depends on body site and age (slower in older people); search results quoted figures of about 20 to 28 days from studies that were not opened. Treat as an order of magnitude.",
+      "quantityKind": "duration",
+      "valueSI": 2419200,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "bio-platelet-lifespan-m1",
+      "phenomenonId": "bio-platelet-lifespan",
+      "configuration": null,
+      "value": 10,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps approximatif pendant lequel une plaquette sanguine humaine reste dans le sang avant d'être éliminée par les macrophages (valeur de manuel).",
+        "en": "Approximate time a human platelet stays in the blood before being removed by macrophages (textbook value)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-18-4"
+      ],
+      "locator": "Section 'Platelets'",
+      "quote": null,
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-platelet-lifespan",
+      "notes": "Textbook 'about' value, no primary measurement cited. Compare with red blood cells (about 115-120 days, already in the corpus).",
+      "quantityKind": "duration",
+      "valueSI": 864000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "physio-embryo-implantation-m1",
+      "phenomenonId": "physio-embryo-implantation",
+      "configuration": null,
+      "value": 9,
+      "unit": "d",
+      "low": 6,
+      "high": 12,
+      "conditions": {
+        "fr": "Nombre de jours après l'ovulation jusqu'à l'implantation de l'embryon (détectée par l'hormone de grossesse hCG dans les urines), pour les grossesses ayant duré au moins 6 semaines. 84 % se sont implantés au 8e, 9e ou 10e jour ; tous entre le 6e et le 12e jour.",
+        "en": "Days after ovulation until the embryo implants (detected by the pregnancy hormone hCG in urine), in pregnancies that lasted at least 6 weeks. 84% implanted on day 8, 9 or 10; all between day 6 and day 12."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-wilcox-1999-implantation"
+      ],
+      "locator": "Abstract, Results",
+      "quote": null,
+      "era": 1999,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-embryo-implantation",
+      "notes": "Measured study (221 women, daily urine samples, 141 pregnancies lasting 6+ weeks), but the abstract gives no mean or median, so 9 d is the middle of the most common days (8-10), not a figure stated by the source; low/high are the observed range. Quote is 25 words. Later implantation was linked to more early losses.",
+      "quantityKind": "duration",
+      "valueSI": 777600,
+      "lowSI": 518400,
+      "highSI": 1036800,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "chem-ch-stretch-vibration-period-methane-m1",
+      "phenomenonId": "chem-ch-stretch-vibration-period-methane",
+      "configuration": null,
+      "value": 11.435176386635312,
+      "unit": "fs",
+      "low": 11.431257546201236,
+      "high": 11.439097914888617,
+      "conditions": {
+        "fr": "Période du mode d'élongation symétrique C–H (ν1, 2917 cm⁻¹) du méthane gazeux, T = 1/(c·ν̃) avec c = 29 979 245 800 cm/s. La plage traduit l'incertitude annoncée de 0 à 1 cm⁻¹ (cote A).",
+        "en": "Period of the symmetric C–H stretching mode (ν1, 2917 cm⁻¹) of gas-phase methane, T = 1/(c·ν̃) with c = 29 979 245 800 cm/s. Range from the stated 0–1 cm⁻¹ uncertainty (rating A)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nist-webbook-methane-vib"
+      ],
+      "locator": "Vibrational energy levels table, mode 1 (a1, Sym str), 'Selected Freq. Value'",
+      "quote": null,
+      "era": 1972,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "T = 1 / (c × ν̃) = 1 / (29979245800 cm/s × 2917 cm⁻¹) s = 1.1435176386635312e-14 s; low/high with ν̃ = 2918 and 2916 cm⁻¹",
+        "inputs": [
+          "src:src-nist-webbook-methane-vib"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#chem-ch-stretch-vibration-period-methane",
+      "notes": "Exact unrounded result of 1/(29979245800 × 2917) s. The antisymmetric C–H stretch ν3 (3019 cm⁻¹, same table) would give about 11.05 fs; C–H stretches in other molecules lie near 2850–3100 cm⁻¹. Quote is the table row as extracted to text. Display as about 11 fs.",
+      "quantityKind": "duration",
+      "valueSI": 1.1435176386635313e-14,
+      "lowSI": 1.1431257546201236e-14,
+      "highSI": 1.1439097914888618e-14,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "geo-time-since-last-magnetic-reversal-m1",
+      "phenomenonId": "geo-time-since-last-magnetic-reversal",
+      "configuration": null,
+      "value": 773000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du basculement final de 180° de la dernière inversion, d'après des laves datées par ⁴⁰Ar/³⁹Ar corrélées à des sédiments et des carottes de glace datés astronomiquement. L'ensemble du processus a commencé vers 795 ka et a duré environ 22 000 ans.",
+        "en": "Age of the final 180° polarity flip of the last reversal, from ⁴⁰Ar/³⁹Ar-dated lavas correlated with astronomically dated sediments and ice cores. The whole process started about 795 ka and lasted about 22 kyr."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-singer-2019-reversal"
+      ],
+      "locator": "Abstract",
+      "quote": null,
+      "era": 2019,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-last-magnetic-reversal",
+      "notes": "Single peer-reviewed study, but consistent with the commonly quoted ~780 ka. 'ka' is thousands of years before present; the reference epoch (1950 vs today) is irrelevant at this precision. The reversal itself took ~22 kyr, so the exact 'date' depends on which phase is chosen.",
+      "quantityKind": "duration",
+      "valueSI": 24394024800000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "geo-glacial-cycle-period-m1",
+      "phenomenonId": "geo-glacial-cycle-period",
+      "configuration": null,
+      "value": 100000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Période approximative des cycles glaciaires–interglaciaires depuis le milieu du Quaternaire (environ les 800 000 dernières années). Auparavant, les cycles duraient environ 41 000 ans.",
+        "en": "Approximate period of glacial–interglacial cycles since the middle Quaternary (roughly the last 800 000 years). Before that, cycles lasted about 41 000 years."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-noaa-ncei-glacial-cycles"
+      ],
+      "locator": "Page 1, section 'What causes glacial–interglacial cycles?'",
+      "quote": "glacial–interglacial cycles have had a frequency of about 100,000 years",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-glacial-cycle-period",
+      "notes": "'About 100,000 years' is a characteristic period, not an exact constant; individual cycles vary. NOAA cites Lisiecki and Raymo (2005). NASA Science page confirms the 41 kyr to 100 kyr transition about 800 ka.",
+      "quantityKind": "duration",
+      "valueSI": 3155760000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "geo-time-since-homo-erectus-m1",
+      "phenomenonId": "geo-time-since-homo-erectus",
+      "configuration": null,
+      "value": 1890000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Début de la période pendant laquelle a vécu l'espèce Homo erectus, selon la Smithsonian (environ 1,89 million à 110 000 ans avant le présent).",
+        "en": "Start of the time range during which the species Homo erectus lived, per the Smithsonian (about 1.89 million to 110 000 years ago)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-si-homo-erectus"
+      ],
+      "locator": "Species summary, 'When Lived'",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-homo-erectus",
+      "notes": "Museum summary of the fossil record ('about'); the same page also says earliest fossils date […]. Bounds move with new finds.",
+      "quantityKind": "duration",
+      "valueSI": 59643864000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "geo-age-of-lucy-m1",
+      "phenomenonId": "geo-age-of-lucy",
+      "configuration": null,
+      "value": 3200000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du fossile AL 288-1 (« Lucy », Australopithecus afarensis), découvert à Hadar (Éthiopie) en 1974.",
+        "en": "Age of fossil AL 288-1 ('Lucy', Australopithecus afarensis), found at Hadar, Ethiopia, in 1974."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-si-al-288-1"
+      ],
+      "locator": "Fossil summary, 'Age'",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-age-of-lucy",
+      "notes": "Rounded museum figure ('about'); no uncertainty given on the page. The species lived between about 3.85 and 2.95 million years ago (Smithsonian species page).",
+      "quantityKind": "duration",
+      "valueSI": 100984320000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "geo-oldest-stone-tools-lomekwi-m1",
+      "phenomenonId": "geo-oldest-stone-tools-lomekwi",
+      "configuration": null,
+      "value": 3300000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du site archéologique de Lomekwi 3 (Turkana occidental, Kenya), où des pierres taillées ont été trouvées en place. Environ 700 000 ans de plus que les outils de l'Oldowayen.",
+        "en": "Age of the Lomekwi 3 archaeological site, West Turkana, Kenya, where knapped stone artefacts were found in place. About 700 000 years older than the Oldowan tools."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-harmand-2015-lomekwi"
+      ],
+      "locator": "Title and abstract",
+      "quote": null,
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-oldest-stone-tools-lomekwi",
+      "notes": "Single site, one peer-reviewed report; the abstract gives no uncertainty. The 'oldest' status and the human-made origin of the artefacts have been debated in later literature (not reviewed here).",
+      "quantityKind": "duration",
+      "valueSI": 104140080000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "geo-marinoan-snowball-duration-m1",
+      "phenomenonId": "geo-marinoan-snowball-duration",
+      "configuration": null,
+      "value": 4000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de la glaciation globale marinoenne (il y a environ 635 millions d'années), d'après des cendres datées de la formation de Ghaub (Namibie). Les contraintes antérieures admettaient de 4 à 15 millions d'années.",
+        "en": "Duration of the Marinoan global glaciation (Neoproterozoic, about 635 million years ago), from dated ash layers in the Ghaub Formation, Namibia. Earlier constraints allowed 4 to 15 Myr."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-tasistro-hart-2025-marinoan"
+      ],
+      "locator": "Abstract",
+      "quote": "Here, we show that the Marinoan glaciation in Namibia lasted ca. 4 Myr",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-marinoan-snowball-duration",
+      "notes": "Single recent study ('ca.'); the authors say the onset may be offset by 200–300 kyr. Previous range 4 to 15 Myr (same abstract). The 635 Ma date comes from the reference list of the same paper (Domack and Hoffman 2011 title).",
+      "quantityKind": "duration",
+      "valueSI": 126230400000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "geo-sturtian-snowball-duration-m1",
+      "phenomenonId": "geo-sturtian-snowball-duration",
+      "configuration": null,
+      "value": 56000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de la glaciation globale sturtienne, le premier des deux épisodes « Terre boule de neige » du Néoprotérozoïque (avant le marinoen), établie par des datations radio-isotopiques.",
+        "en": "Duration of the Sturtian global glaciation, the first of the two Neoproterozoic 'Snowball Earth' episodes (before the Marinoan), as defined by radioisotopic ages."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-tasistro-hart-2025-marinoan"
+      ],
+      "locator": "Abstract",
+      "quote": "Radioisotopic ages have defined the duration of the Sturtian glaciation to 56 Myr",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-sturtian-snowball-duration",
+      "notes": "Stated in a 2025 paper summarizing earlier geochronology (also 'ca. 56 Myr' in the Discussion); no uncertainty given. Whether the Earth was fully frozen for the whole interval is debated (e.g. Minsky et al. 2026 PNAS propose snowball–hothouse oscillations). For dating context, Macdonald et al. 2010 (Science) date a tuff in Sturtian deposits at 716.5 Ma.",
+      "quantityKind": "duration",
+      "valueSI": 1767225600000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "geo-time-since-himalaya-collision-m1",
+      "phenomenonId": "geo-time-since-himalaya-collision",
+      "configuration": null,
+      "value": 50000000,
+      "unit": "a",
+      "low": 40000000,
+      "high": 50000000,
+      "conditions": {
+        "fr": "Début de la collision entre l'Inde et l'Eurasie qui a formé l'Himalaya, située par l'USGS entre 40 et 50 millions d'années.",
+        "en": "Start of the India–Eurasia collision that built the Himalayas, given by USGS as between 40 and 50 million years ago."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-usgs-dynamic-earth-himalaya"
+      ],
+      "locator": "Introductory paragraph",
+      "quote": "This immense mountain range began to form between 40 and 50 million years ago",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-himalaya-collision",
+      "notes": "Value 50 Myr is the upper end of the USGS range, matching the same page's 'In just 50 million years, peaks such as Mt. Everest have...'. Not a midpoint. Popular-science USGS text (originally 1996); research estimates of collision onset vary.",
+      "quantityKind": "duration",
+      "valueSI": 1577880000000000,
+      "lowSI": 1262304000000000,
+      "highSI": 1577880000000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "geo-time-since-pangaea-breakup-m1",
+      "phenomenonId": "geo-time-since-pangaea-breakup",
+      "configuration": null,
+      "value": 200000000,
+      "unit": "a",
+      "low": 200000000,
+      "high": 225000000,
+      "conditions": {
+        "fr": "Début de la fragmentation de la Pangée en continents actuels, située par l'USGS vers 225–200 millions d'années.",
+        "en": "Beginning of the break-up of Pangaea into today's continents, given by USGS as about 225–200 million years ago."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-usgs-dynamic-earth-historical"
+      ],
+      "locator": "Second paragraph (continental drift)",
+      "quote": "the supercontinent Pangaea began to break up about 225-200 million years ago",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-pangaea-breakup",
+      "notes": "Value is the younger end of the stated range (also Wegener's 'around 200 million years ago' on the same page), not a midpoint. Popular-science USGS text. For reference, the ICS chart v2026/06 puts the base of the Jurassic at 201.4 ± 0.2 Ma.",
+      "quantityKind": "duration",
+      "valueSI": 6311520000000000,
+      "lowSI": 6311520000000000,
+      "highSI": 7100460000000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "geo-time-since-great-oxidation-event-m1",
+      "phenomenonId": "geo-time-since-great-oxidation-event",
+      "configuration": null,
+      "value": 2426000000,
+      "unit": "a",
+      "low": 2426000000,
+      "high": 2460000000,
+      "conditions": {
+        "fr": "Début de la Grande Oxydation, située entre environ 2460 et 2426 millions d'années ; 2426 ± 3 Ma est l'âge U–Pb du magmatisme de la formation d'Ongeluk (Afrique du Sud), qui fixe la borne la plus récente.",
+        "en": "Onset of the Great Oxidation Event, placed between about 2460 and 2426 million years ago; 2426 ± 3 Ma is the U–Pb age of Ongeluk Formation magmatism (South Africa) that sets the younger bound."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-gumsley-2017-goe"
+      ],
+      "locator": "Abstract",
+      "quote": null,
+      "era": 2017,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-great-oxidation-event",
+      "notes": "Value is the younger (minimum) bound, not a midpoint. Oxygen rise was oscillating and continued to ~2,250–2,060 Ma, so 'when' depends on definition. Single peer-reviewed study; other works give ~2.33 Ga for irreversible oxygenation (not reviewed here).",
+      "quantityKind": "duration",
+      "valueSI": 76558737600000000,
+      "lowSI": 76558737600000000,
+      "highSI": 77631696000000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "geo-earliest-evidence-of-life-m1",
+      "phenomenonId": "geo-earliest-evidence-of-life",
+      "configuration": null,
+      "value": 3480000000,
+      "unit": "a",
+      "low": 3480000000,
+      "high": 3700000000,
+      "conditions": {
+        "fr": "3480 millions d'années : traces microbiennes de la formation de Dresser (Pilbara, Australie), décrites comme généralement acceptées. Jusqu'à 3700 millions d'années si les stromatolithes contestés d'Isua (Groenland) sont biologiques.",
+        "en": "3480 Myr: microbial evidence in the Dresser Formation (Pilbara, Australia), described as generally accepted. Up to 3700 Myr if the contested Isua (Greenland) stromatolites are biological."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nutman-2016-isua"
+      ],
+      "locator": "Abstract",
+      "quote": null,
+      "era": 2016,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-earliest-evidence-of-life",
+      "notes": "Contested: Nutman et al. 2016 claim 3,700 Myr stromatolites; Allwood et al. 2018 (Nature) argue they are non-biological deformation structures. High bound therefore uncertain. Older claims (e.g. graphite, >3.8 Ga) not reviewed.",
+      "quantityKind": "duration",
+      "valueSI": 109820448000000000,
+      "lowSI": 109820448000000000,
+      "highSI": 116763120000000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "astro-age-of-moon-m1",
+      "phenomenonId": "astro-age-of-moon",
+      "configuration": null,
+      "value": 4510000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge minimal de la Lune d'après la datation U–Pb de zircons d'Apollo 14 : la croûte lunaire était différenciée il y a 4,51 milliards d'années, moins de 60 millions d'années après la naissance du Système solaire.",
+        "en": "Minimum age of the Moon from U–Pb dating of Apollo 14 zircons: the lunar crust had differentiated by 4.51 billion years ago, within ~60 Myr of the birth of the Solar System."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-barboni-2017-moon"
+      ],
+      "locator": "Title and abstract",
+      "quote": null,
+      "era": 2017,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-age-of-moon",
+      "notes": "Single peer-reviewed study giving a minimum ('by') age; other studies have argued for younger Moon ages (~4.35–4.45 Ga), not reviewed here. Close to the age of the Earth already in the atlas.",
+      "quantityKind": "duration",
+      "valueSI": 142324776000000000,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "astro-sun-lifetime-m1",
+      "phenomenonId": "astro-sun-lifetime",
+      "configuration": null,
+      "value": 10000000000,
+      "unit": "a",
+      "low": 9000000000,
+      "high": 10000000000,
+      "conditions": {
+        "fr": "Durée de combustion de l'hydrogène des étoiles semblables au Soleil, […] ; le Soleil en est à peu près à la moitié.",
+        "en": "Hydrogen-burning lifetime of Sun-like stars, […]; the Sun is about halfway through."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nasa-spaceplace-sun-age"
+      ],
+      "locator": "Section 'How long will the Sun shine?'",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-sun-lifetime",
+      "notes": "Value 10 Gyr is the upper figure stated, not a midpoint; low 9 Gyr. NASA educational page for children, not a stellar-model paper; treat as order of magnitude. Corresponds roughly to the main-sequence lifetime.",
+      "quantityKind": "duration",
+      "valueSI": 315576000000000000,
+      "lowSI": 284018400000000000,
+      "highSI": 315576000000000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "conditions.fr",
+          "conditions.en",
+          "quote"
+        ]
+      }
     }
   ],
   "sources": [
@@ -20050,6 +21372,366 @@
       "redistribution": "unknown",
       "accessNotes": "Opened on 2026-11-27 in the shared browser (full text, Results section).",
       "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-census-cb24-tps18",
+      "title": "Census Bureau Releases New Brief About Travel to Work Since Pandemic's Onset (release CB24-TPS.18)",
+      "author": null,
+      "publisher": "U.S. Census Bureau",
+      "url": "https://census.gov/newsroom/press-releases/2024/travel-to-work-since-pandemic.html",
+      "doi": null,
+      "publishedDate": "2024-02-20",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (public domain); no licence statement read on the page",
+      "redistribution": "allowed",
+      "accessNotes": "Opened with WebFetch on 2026-12-01. Data: 2022 American Community Survey 1-year. The underlying brief was not opened; newer national means (2023, 2024 ACS) were not found on an opened page.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-insee-ip1417",
+      "title": "Le temps de l'alimentation en France (Insee Première n° 1417)",
+      "author": "Thibaut de Saint Pol, Layla Ricroch",
+      "publisher": "Insee",
+      "url": "https://www.insee.fr/fr/statistiques/1281016",
+      "doi": null,
+      "publishedDate": "2012-10-12",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Licence Ouverte / Open Licence 2.0 (Etalab), per the insee.fr legal notice https://insee.fr/fr/information/2008466 ('Source : Insee' required)",
+      "redistribution": "allowed",
+      "accessNotes": "Opened with WebFetch on 2026-12-01. Data: Enquête Emploi du temps 2009-2010. Licence read on the insee.fr 'Mentions légales et crédits' page, not on the article itself. A new Emploi du temps survey (2025-2026) is in the field; no results yet.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-cdc-about-sleep",
+      "title": "About Sleep",
+      "author": null,
+      "publisher": "U.S. Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/sleep/about/index.html",
+      "doi": null,
+      "publishedDate": "2024-05-15",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (public domain); no licence statement read on the page",
+      "redistribution": "allowed",
+      "accessNotes": "curl refused (Access Denied); opened in the shared browser on 2026-12-01 and table read from document text. The 18–60 row cites Watson et al., Sleep 2015 (AASM/SRS joint consensus statement), not opened.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-who-pa-guidelines-2020",
+      "title": "WHO guidelines on physical activity and sedentary behaviour",
+      "author": null,
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf",
+      "doi": null,
+      "publishedDate": "2020",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY-NC-SA 3.0 IGO (stated on the copyright page)",
+      "redistribution": "reference-only",
+      "accessNotes": "PDF downloaded on 2026-12-01 through the IRIS bitstream API (https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content) and read with pdftotext. ISBN 978-92-4-001512-8. The WHO fact sheet (updated 4 November 2026) only says 'at least 150 minutes' and was not used.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-eurydice-fr-primaire",
+      "title": "France : Organisation de l'enseignement primaire (Eurypedia)",
+      "author": null,
+      "publisher": "European Commission / EACEA, Eurydice network",
+      "url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/france/organisation-de-lenseignement-primaire",
+      "doi": null,
+      "publishedDate": "2023-12-14 (last update)",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "not stated on the page",
+      "redistribution": "unknown",
+      "accessNotes": "Opened with WebFetch on 2026-12-01. Paraphrases article L. 521-1 of the Code de l'éducation. Légifrance and eduscol could not be opened (Cloudflare 403 in both WebFetch and the shared browser), so the legal text itself was not read.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-asnicar-2021-blue-poo",
+      "title": "Blue poo: impact of gut transit time on the gut microbiome using a novel marker",
+      "author": "Asnicar F, Leeming ER, Dimidi E, Mazidi M, Franks PW, Al Khatib H, et al.",
+      "publisher": "Gut (BMJ)",
+      "url": "https://europepmc.org/article/PMC/PMC8349893",
+      "doi": "10.1136/gutjnl-2020-323877",
+      "publishedDate": "2021-03-15 (online); Gut 2021;70(9):1665-74",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY 4.0 (stated in the article licence block)",
+      "redistribution": "allowed",
+      "accessNotes": "Full text XML read via the Europe PMC REST API on 2026-12-01. Section 'Results and discussion' > 'Inexpensive estimation of gut transit time in large populations: blue dye method'.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-openstax-ap2e-23-5",
+      "title": "Anatomy and Physiology 2e, 23.5 The Small and Large Intestines",
+      "author": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "publisher": "OpenStax (Rice University)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), as stated on the page",
+      "redistribution": "reference-only",
+      "accessNotes": "Downloaded with curl on 2026-12-01 and text extracted. Note: earlier batches (biology.json) marked OpenStax NC-SA as 'allowed'; under this batch's rule (NC excludes) it is 'reference-only'.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-natarelli-2023-hair",
+      "title": "Integrative and Mechanistic Approach to the Hair Growth Cycle and Hair Loss",
+      "author": "Natarelli N, Gahoonia N, Sivamani RK",
+      "publisher": "Journal of Clinical Medicine (MDPI)",
+      "url": "https://europepmc.org/article/PMC/PMC9917549",
+      "doi": "10.3390/jcm12030893",
+      "publishedDate": "2023",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY 4.0 (stated in the article licence block)",
+      "redistribution": "allowed",
+      "accessNotes": "Full text XML read via the Europe PMC REST API on 2026-12-01. Section 1 (hair growth cycle). The statement cites the review's reference 2 (not opened).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-openstax-ap2e-5-1",
+      "title": "Anatomy and Physiology 2e, 5.1 Layers of the Skin",
+      "author": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "publisher": "OpenStax (Rice University)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), as stated on the page",
+      "redistribution": "reference-only",
+      "accessNotes": "Downloaded with curl on 2026-12-01; licence read in the page HTML (by-nc-sa/4.0).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-openstax-ap2e-18-4",
+      "title": "Anatomy and Physiology 2e, 18.4 Leukocytes and Platelets",
+      "author": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "publisher": "OpenStax (Rice University)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), as stated on the page",
+      "redistribution": "reference-only",
+      "accessNotes": "Downloaded with curl on 2026-12-01 and text extracted.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-wilcox-1999-implantation",
+      "title": "Time of implantation of the conceptus and loss of pregnancy",
+      "author": "Wilcox AJ, Baird DD, Weinberg CR",
+      "publisher": "The New England Journal of Medicine",
+      "url": "https://europepmc.org/article/MED/10362823",
+      "doi": "10.1056/NEJM199906103402304",
+      "publishedDate": "1999-06-10",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "not stated in the record read (no open licence)",
+      "redistribution": "reference-only",
+      "accessNotes": "Abstract only, read via the Europe PMC REST API on 2026-12-01 (PMID 10362823).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-si-al-288-1",
+      "title": "AL 288-1 (Lucy)",
+      "author": null,
+      "publisher": "Smithsonian Institution, Human Origins Program",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "© Copyright Smithsonian Institution (footer); no open licence",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 with curl; text extracted from HTML.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-si-homo-erectus",
+      "title": "Homo erectus",
+      "author": null,
+      "publisher": "Smithsonian Institution, Human Origins Program",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "© Copyright Smithsonian Institution (footer); no open licence",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 with curl; text extracted from HTML.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-harmand-2015-lomekwi",
+      "title": "3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya",
+      "author": "S. Harmand, J.E. Lewis, C.S. Feibel, C.J. Lepre, S. Prat, A. Lenoble, et al., H. Roche",
+      "publisher": "Nature 521:310-315 (abstract via Europe PMC, PMID 25993961)",
+      "url": "https://europepmc.org/article/MED/25993961",
+      "doi": "10.1038/nature14464",
+      "publishedDate": "2015",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Nature abstract; no open licence stated",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract only).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-singer-2019-reversal",
+      "title": "Synchronizing volcanic, sedimentary, and ice core records of Earth's last magnetic polarity reversal",
+      "author": "B.S. Singer, B.R. Jicha, N. Mochizuki, R.S. Coe",
+      "publisher": "Science Advances 5(8):eaaw4621 (PMC6685714)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6685714/",
+      "doi": "10.1126/sciadv.aaw4621",
+      "publishedDate": "2019-08",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY-NC 4.0 (stated in the article licence block)",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract and fullTextXML licence block). NC licence, so not redistributable as 'allowed'.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-noaa-ncei-glacial-cycles",
+      "title": "Glacial-Interglacial Cycles (fact sheet)",
+      "author": null,
+      "publisher": "NOAA National Centers for Environmental Information (NESDIS)",
+      "url": "https://www.ncei.noaa.gov/sites/default/files/2021-11/1%20Glacial-Interglacial%20Cycles-Final-OCT%202021.pdf",
+      "doi": null,
+      "publishedDate": "2021-10",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (NOAA); no licence statement in the PDF",
+      "redistribution": "allowed",
+      "accessNotes": "Opened on 2026-12-01 with curl (2-page PDF) and read with pdftotext. Corroborated by NASA Science, 'Milankovitch (Orbital) Cycles and Their Role in Earth's Climate' (https://science.nasa.gov/science-research/earth-science/climate-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/), also opened: 'about 800,000 years ago, the cycle of Ice Ages lengthened to 100,000 years'.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-usgs-dynamic-earth-historical",
+      "title": "This Dynamic Earth: Historical perspective",
+      "author": "W.J. Kious, R.I. Tilling",
+      "publisher": "U.S. Geological Survey (This Dynamic Earth: The Story of Plate Tectonics)",
+      "url": "https://pubs.usgs.gov/gip/dynamic/historical.html",
+      "doi": null,
+      "publishedDate": "page last modified 2025-07-11",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (USGS), public domain",
+      "redistribution": "allowed",
+      "accessNotes": "Opened on 2026-12-01 with curl; text extracted from HTML.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-usgs-dynamic-earth-himalaya",
+      "title": "This Dynamic Earth: The Himalayas: Two continents collide",
+      "author": "W.J. Kious, R.I. Tilling",
+      "publisher": "U.S. Geological Survey (This Dynamic Earth: The Story of Plate Tectonics)",
+      "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+      "doi": null,
+      "publishedDate": "page last modified 2025-07-11",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (USGS), public domain",
+      "redistribution": "allowed",
+      "accessNotes": "Opened on 2026-12-01 with curl; text extracted from HTML.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-tasistro-hart-2025-marinoan",
+      "title": "Four-million-year Marinoan snowball shows multiple routes to deglaciation",
+      "author": "A.R. Tasistro-Hart, F.A. Macdonald, J.L. Crowley, M.D. Schmitz",
+      "publisher": "PNAS 122 (PMC12067226)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12067226/",
+      "doi": "10.1073/pnas.2418281122",
+      "publishedDate": "2025",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY 4.0 (stated in the article licence block)",
+      "redistribution": "allowed",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract and full text XML).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-gumsley-2017-goe",
+      "title": "Timing and tempo of the Great Oxidation Event",
+      "author": "A.P. Gumsley, K.R. Chamberlain, W. Bleeker, U. Söderlund, M.O. de Kock, E.R. Larsson, A. Bekker",
+      "publisher": "PNAS 114(8):1811-1816 (PMC5338422; abstract via Europe PMC, PMID 28167763)",
+      "url": "https://europepmc.org/article/MED/28167763",
+      "doi": "10.1073/pnas.1608824114",
+      "publishedDate": "2017",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Not stated in Europe PMC metadata",
+      "redistribution": "unknown",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract only; fullTextXML not available).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-nutman-2016-isua",
+      "title": "Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures",
+      "author": "A.P. Nutman, V.C. Bennett, C.R.L. Friend, M.J. Van Kranendonk, A.R. Chivas",
+      "publisher": "Nature 537:535-538 (abstract via Europe PMC, PMID 27580034)",
+      "url": "https://europepmc.org/article/MED/27580034",
+      "doi": "10.1038/nature19355",
+      "publishedDate": "2016",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Nature abstract; no open licence stated",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract only).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-barboni-2017-moon",
+      "title": "Early formation of the Moon 4.51 billion years ago",
+      "author": "M. Barboni, P. Boehnke, B. Keller, I.E. Kohl, B. Schoene, E.D. Young, K.D. McKeegan",
+      "publisher": "Science Advances 3(1):e1602365 (PMC5226643)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5226643/",
+      "doi": "10.1126/sciadv.1602365",
+      "publishedDate": "2017-01",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY-NC 4.0 (stated in the article licence block)",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 via the Europe PMC REST API (abstract and fullTextXML).",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-nasa-spaceplace-sun-age",
+      "title": "How Old Is the Sun?",
+      "author": null,
+      "publisher": "NASA Space Place (NASA Science)",
+      "url": "https://spaceplace.nasa.gov/sun-age/en/",
+      "doi": null,
+      "publishedDate": "2026-07-31 (article last updated)",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "NASA web content; no licence statement on the page",
+      "redistribution": "unknown",
+      "accessNotes": "Opened on 2026-12-01 with curl; text extracted from HTML. Educational page for children; not a primary stellar-evolution source.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-nist-webbook-methane-vib",
+      "title": "Methane: Vibrational and/or electronic energy levels (NIST Chemistry WebBook, SRD 69)",
+      "author": "T. Shimanouchi (data compiler; Tables of Molecular Vibrational Frequencies Consolidated Volume I, NBS, 1972)",
+      "publisher": "National Institute of Standards and Technology (NIST)",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800",
+      "doi": null,
+      "publishedDate": null,
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "'Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.'",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01 with curl; table read in extracted HTML text.",
+      "verificationStatus": "qualified"
     }
   ],
   "groups": [
@@ -21004,6 +22686,51 @@
       },
       "status": "pending",
       "reason": "Source (Chem Rev 2026, ACS) could not be opened by the maintainer for the check (anti-bot page, HTTP 403). Held back until verified (R1 lot 2, 2026-11-27)."
+    },
+    {
+      "id": "day-sleep-us-2025-m1",
+      "label": {
+        "fr": "Temps passé à dormir par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent sleeping per day (US average, 2025)"
+      },
+      "status": "pending",
+      "reason": "No independent verdict yet."
+    },
+    {
+      "id": "day-eating-us-2025-m1",
+      "label": {
+        "fr": "Temps passé à manger et boire par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent eating and drinking per day (US average, 2025)"
+      },
+      "status": "pending",
+      "reason": "No independent verdict yet."
+    },
+    {
+      "id": "day-workday-us-2025-m1",
+      "label": {
+        "fr": "Heures travaillées un jour de travail (salariés à temps plein aux États-Unis, 2025)",
+        "en": "Hours worked on a working day (US full-time workers, 2025)"
+      },
+      "status": "pending",
+      "reason": "No independent verdict yet."
+    },
+    {
+      "id": "day-tv-us-2025-m1",
+      "label": {
+        "fr": "Temps passé devant la télévision par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent watching TV per day (US average, 2025)"
+      },
+      "status": "pending",
+      "reason": "No independent verdict yet."
+    },
+    {
+      "id": "bio-neutrophil-lifespan-m1",
+      "label": {
+        "fr": "Durée de vie d'un polynucléaire neutrophile (globule blanc) dans le sang",
+        "en": "Lifespan of a neutrophil (white blood cell) in the blood"
+      },
+      "status": "contested",
+      "reason": "Contested in the literature (lot 3, 2026-12-01): 5.4 days (Pillay 2010) against a half-life under 7 h in the older view, and at least 6 days in a 2026 study; values depend on model assumptions. Not published as established (directive R1 v2.0 §5)."
     }
   ]
 }

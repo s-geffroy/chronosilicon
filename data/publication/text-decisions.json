@@ -347,6 +347,15 @@
    "basis": "rule:locator-label"
   },
   {
+   "scope": "measurement:astro-age-of-moon-m1",
+   "field": "notes",
+   "text": "'by'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
    "scope": "measurement:astro-age-of-universe-m1",
    "field": "locator",
    "text": "'Age [Gyr]'",
@@ -372,6 +381,33 @@
    "decision": "publish",
    "ground": "term",
    "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:astro-sun-lifetime-m1",
+   "field": "conditions.en",
+   "text": "'about nine or 10 billion years'",
+   "kind": "quoted",
+   "decision": "redact",
+   "ground": "third-party-excerpt",
+   "basis": "rule:quoted-6-words"
+  },
+  {
+   "scope": "measurement:astro-sun-lifetime-m1",
+   "field": "conditions.fr",
+   "text": "« environ neuf ou 10 milliards d'années »",
+   "kind": "quoted",
+   "decision": "redact",
+   "ground": "third-party-excerpt",
+   "basis": "rule:quoted-6-words"
+  },
+  {
+   "scope": "measurement:astro-sun-lifetime-m1",
+   "field": "locator",
+   "text": "'How long will the Sun shine?'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
   },
   {
    "scope": "measurement:audio-sample-rate-44100-m1",
@@ -546,6 +582,24 @@
    "basis": "rule:locator-label"
   },
   {
+   "scope": "measurement:bio-platelet-lifespan-m1",
+   "field": "locator",
+   "text": "'Platelets'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
+   "scope": "measurement:bio-platelet-lifespan-m1",
+   "field": "notes",
+   "text": "'about'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
    "scope": "measurement:bio-red-blood-cell-lifespan-m1",
    "field": "notes",
    "text": "'Erythrocytes live up to 120 days in the circulation'",
@@ -553,6 +607,33 @@
    "decision": "redact",
    "ground": "third-party-excerpt",
    "basis": "rule:quoted-6-words"
+  },
+  {
+   "scope": "measurement:bio-skin-outer-layer-renewal-m1",
+   "field": "conditions.en",
+   "text": "'about 4 weeks'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:bio-skin-outer-layer-renewal-m1",
+   "field": "conditions.fr",
+   "text": "« environ 4 semaines »",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:bio-skin-outer-layer-renewal-m1",
+   "field": "locator",
+   "text": "'Stratum Corneum'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
   },
   {
    "scope": "measurement:ble-max-connection-interval-m1",
@@ -607,6 +688,15 @@
    "decision": "publish",
    "ground": "term",
    "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:chem-ch-stretch-vibration-period-methane-m1",
+   "field": "locator",
+   "text": "'Selected Freq. Value'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
   },
   {
    "scope": "measurement:chem-icn-bond-breaking-m1",
@@ -787,6 +877,44 @@
    "decision": "publish",
    "ground": "term",
    "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:day-physical-activity-week-who-m1",
+   "field": "conditions.en",
+   "text": "300 minutes of moderate-intensity aerobic",
+   "kind": "overlap",
+   "decision": "publish",
+   "ground": "fact",
+   "basis": "review",
+   "note": "Recommended amount and intensity of activity: the recommendation itself, not wording."
+  },
+  {
+   "scope": "measurement:day-physical-activity-week-who-m1",
+   "field": "locator",
+   "text": "'Adults (aged 18–64 years)'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
+   "scope": "measurement:day-physical-activity-week-who-m1",
+   "field": "notes",
+   "text": "'Strong recommendation, moderate certainty evidence'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:day-school-year-france-m1",
+   "field": "conditions.fr",
+   "text": "réparties en cinq périodes de travail",
+   "kind": "overlap",
+   "decision": "publish",
+   "ground": "fact",
+   "basis": "review",
+   "note": "Structure of the school year (five work periods): a fact of the regulation."
   },
   {
    "scope": "measurement:day-soft-boiled-egg-m1",
@@ -1015,6 +1143,51 @@
    "basis": "rule:short-term"
   },
   {
+   "scope": "measurement:geo-age-of-lucy-m1",
+   "field": "conditions.en",
+   "text": "'Lucy'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-age-of-lucy-m1",
+   "field": "conditions.fr",
+   "text": "« Lucy »",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-age-of-lucy-m1",
+   "field": "locator",
+   "text": "'Age'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
+   "scope": "measurement:geo-age-of-lucy-m1",
+   "field": "notes",
+   "text": "'about'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-oldest-stone-tools-lomekwi-m1",
+   "field": "notes",
+   "text": "'oldest'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
    "scope": "measurement:geo-oldest-zircon-m1",
    "field": "notes",
    "text": "'4.4 billion years'",
@@ -1051,6 +1224,42 @@
    "basis": "rule:short-term"
   },
   {
+   "scope": "measurement:geo-time-since-great-oxidation-event-m1",
+   "field": "notes",
+   "text": "'when'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-time-since-homo-erectus-m1",
+   "field": "locator",
+   "text": "'When Lived'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
+   "scope": "measurement:geo-time-since-homo-erectus-m1",
+   "field": "notes",
+   "text": "'about'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-time-since-homo-erectus-m1",
+   "field": "notes",
+   "text": "'by about 1.9 million years ago'",
+   "kind": "quoted",
+   "decision": "redact",
+   "ground": "third-party-excerpt",
+   "basis": "rule:quoted-6-words"
+  },
+  {
    "scope": "measurement:geo-time-since-last-glacial-maximum-m1",
    "field": "notes",
    "text": "\"19 to 20 ka\"",
@@ -1061,6 +1270,24 @@
   },
   {
    "scope": "measurement:geo-time-since-last-glacial-maximum-m1",
+   "field": "notes",
+   "text": "'ka'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-time-since-last-magnetic-reversal-m1",
+   "field": "notes",
+   "text": "'date'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "measurement:geo-time-since-last-magnetic-reversal-m1",
    "field": "notes",
    "text": "'ka'",
    "kind": "quoted",
@@ -3080,6 +3307,16 @@
    "basis": "rule:short-term"
   },
   {
+   "scope": "measurement:physio-embryo-implantation-m1",
+   "field": "conditions.en",
+   "text": "on day 8, 9 or 10",
+   "kind": "overlap",
+   "decision": "publish",
+   "ground": "fact",
+   "basis": "review",
+   "note": "Days of implantation: numbers, not wording."
+  },
+  {
    "scope": "measurement:physio-gestation-length-m1",
    "field": "locator",
    "text": "'Main results and the role of chance'",
@@ -3142,6 +3379,25 @@
    "decision": "redact",
    "ground": "third-party-excerpt",
    "basis": "rule:quoted-6-words"
+  },
+  {
+   "scope": "measurement:physio-small-intestine-transit-m1",
+   "field": "conditions.en",
+   "text": "chyme to leave the small intestine",
+   "kind": "overlap",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "review",
+   "note": "Name of the measured interval (time for chyme to leave the small intestine)."
+  },
+  {
+   "scope": "measurement:physio-small-intestine-transit-m1",
+   "field": "locator",
+   "text": "'Mechanical Digestion in the Small Intestine'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
   },
   {
    "scope": "measurement:physio-synaptic-delay-m1",
@@ -4117,6 +4373,42 @@
    "basis": "rule:short-term"
   },
   {
+   "scope": "phenomenon:geo-marinoan-snowball-duration",
+   "field": "label.en",
+   "text": "'Snowball Earth'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "phenomenon:geo-marinoan-snowball-duration",
+   "field": "label.fr",
+   "text": "« Terre boule de neige »",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "phenomenon:geo-sturtian-snowball-duration",
+   "field": "label.en",
+   "text": "'Snowball Earth'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
+   "scope": "phenomenon:geo-sturtian-snowball-duration",
+   "field": "label.fr",
+   "text": "« Terre boule de neige »",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "term",
+   "basis": "rule:short-term"
+  },
+  {
    "scope": "source:src-agner-instr-tables",
    "field": "license",
    "text": "'Public distribution and mirroring is not allowed'",
@@ -4297,9 +4589,36 @@
    "basis": "rule:access-label"
   },
   {
+   "scope": "source:src-nist-webbook-methane-vib",
+   "field": "license",
+   "text": "'Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "attribution",
+   "basis": "rule:licence-notice"
+  },
+  {
    "scope": "source:src-nobel-phys-2023-popular",
    "field": "accessNotes",
    "text": "'Shorter pulses with the help of high overtones'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:access-label"
+  },
+  {
+   "scope": "source:src-openstax-ap2e-23-5",
+   "field": "accessNotes",
+   "text": "'allowed'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:access-label"
+  },
+  {
+   "scope": "source:src-openstax-ap2e-23-5",
+   "field": "accessNotes",
+   "text": "'reference-only'",
    "kind": "quoted",
    "decision": "publish",
    "ground": "locating-label",
@@ -4340,6 +4659,15 @@
    "decision": "publish",
    "ground": "attribution",
    "basis": "rule:licence-notice"
+  },
+  {
+   "scope": "source:src-singer-2019-reversal",
+   "field": "accessNotes",
+   "text": "'allowed'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:access-label"
   },
   {
    "scope": "source:src-solidigm-p5520-brief",
@@ -4385,6 +4713,15 @@
    "decision": "publish",
    "ground": "attribution",
    "basis": "rule:licence-notice"
+  },
+  {
+   "scope": "source:src-who-pa-guidelines-2020",
+   "field": "accessNotes",
+   "text": "'at least 150 minutes'",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:access-label"
   },
   {
    "scope": "source:src-wilde-2001-zircon",

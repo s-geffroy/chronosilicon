@@ -34,6 +34,10 @@ REVIEW = {
  ('measurement:ind-led-lamp-lifetime-m1','conditions.en',"lamps 'appear to be capable of at least 25,000 hours of operation'"): ('redact','third-party-excerpt','Ten-word passage of the source sentence: withheld (source redistribution unknown); the value stays in the value field.'),
  ('measurement:physio-mayfly-dolania-adult-m1','conditions.en','female of the mayfly Dolania americana'): ('publish','fact','Species and sex: a scientific name, not wording.'),
  ('measurement:physio-circadian-period-m1','conditions.en','Intrinsic period of the human circadian pacemaker'): ('publish','term','Name of the measured quantity, needed to say what is measured.'),
+ ('measurement:day-physical-activity-week-who-m1','conditions.en','300 minutes of moderate-intensity aerobic'): ('publish','fact','Recommended amount and intensity of activity: the recommendation itself, not wording.'),
+ ('measurement:day-school-year-france-m1','conditions.fr','réparties en cinq périodes de travail'): ('publish','fact','Structure of the school year (five work periods): a fact of the regulation.'),
+ ('measurement:physio-small-intestine-transit-m1','conditions.en','chyme to leave the small intestine'): ('publish','term','Name of the measured interval (time for chyme to leave the small intestine).'),
+ ('measurement:physio-embryo-implantation-m1','conditions.en','on day 8, 9 or 10'): ('publish','fact','Days of implantation: numbers, not wording.'),
  # The five residuals named in AUD02-002 (REMEDIATION-01 register: withheldStillPublicInCandidate).
  ('measurement:mi300x-fp64-vector-peak-m1','locator',"'Peak-performance capabilities of the MI300X for different data types'"): ('publish','locating-label','Residual 5/5. Table caption, needed to find the value; it is also the (withheld) quote, which is only the caption: no running text is reproduced.'),
  ('measurement:solidigm-ps1010-random-read-latency-m1','locator',"'Latency Random Rating (Read / Write)'"): ('publish','locating-label','Residual 2/5. Row label of the specification block; the withheld quote is that label plus the values.'),

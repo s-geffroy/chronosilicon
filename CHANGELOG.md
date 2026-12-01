@@ -2,6 +2,12 @@
 
 Format inspiré de Keep a Changelog. Versionnement sémantique : aucun tag tant qu'une version n'est pas validée par sa porte et publiée.
 
+## [Non publié] — R1 lot 3 (branche `r1-lot3`)
+
+### Ajouté
+- Entrée guidée sur la convention des 4 GHz ; libellés de bandes courts sur mobile ; comparaisons repliables.
+- 25 valeurs : temps profond (décennies 10⁻¹⁴, 10¹³, 10¹⁴ et 10¹⁶ s remplies), vie quotidienne et physiologie.
+
 ## [Non publié] — R1 lot 2 (branche `r1-lot2`)
 
 ### Ajouté

@@ -9413,6 +9413,836 @@
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#cog-conversation-turn-gap",
       "notes": "Overall mode is 0 ms; language means range from +7 ms (Japanese) to +469 ms (Danish). The popular '~200 ms' summary matches the reported mode window (0–200 ms), not the median. Question–answer pairs only."
+    },
+    {
+      "id": "day-sleep-us-2025-m1",
+      "phenomenonId": "day-sleep-us-2025",
+      "configuration": null,
+      "value": 9.03,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne sur tous les jours de l'année (semaine et week-end) pour la population civile américaine de 15 ans et plus, en 2025. Siestes et moments d'insomnie compris.",
+        "en": "Average over all days of the year (weekdays and weekends) for the US civilian population aged 15 and over, 2025. Includes naps and time lying awake."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "pending",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Sleeping', column 'Average hours per day, civilian population', Total",
+      "quote": "Sleeping … 9.03",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-sleep-us-2025",
+      "notes": "Official survey average from time diaries (self-reported). It counts naps and spells of sleeplessness (footnote 2), so it is higher than actual sleep time. Men 8.93 h, women 9.13 h. Quote joins the row label and the Total cell. | Verifier: Not re-checked by the maintainer."
+    },
+    {
+      "id": "day-eating-us-2025-m1",
+      "phenomenonId": "day-eating-us-2025",
+      "configuration": null,
+      "value": 1.21,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour la population civile américaine de 15 ans et plus, en 2025, en comptant les repas et boissons pris comme activité principale (pas le grignotage pendant une autre activité).",
+        "en": "Average per day for the US civilian population aged 15 and over, 2025, counting eating and drinking as the main activity (not snacking while doing something else)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "pending",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Eating and drinking', column 'Average hours per day, civilian population', Total",
+      "quote": "Eating and drinking … 1.21",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-eating-us-2025",
+      "notes": "Primary-activity time only; eating while working or watching TV is mostly not counted. Compare with France (2 h 22 in 2010, item day-meals-france-2010), which uses a different survey and scope. | Verifier: Not re-checked by the maintainer."
+    },
+    {
+      "id": "day-workday-us-2025-m1",
+      "phenomenonId": "day-workday-us-2025",
+      "configuration": null,
+      "value": 8.1,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne pour les personnes en emploi à temps plein aux États-Unis, en 2025, en ne comptant que les jours où elles ont travaillé.",
+        "en": "Average for full-time employed people in the US, 2025, counting only the days on which they worked."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "pending",
+      "sourceIds": [
+        "src-bls-atus-2025-release"
+      ],
+      "locator": "News release text, section on work (highlights)",
+      "quote": "On days they worked, full-time employed people worked an average of 8.1 hours.",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-workday-us-2025",
+      "notes": "Self-reported time diaries; excludes commuting. Not comparable with the French legal 35-hour week already in the corpus (that is a rule, this is an average). | Verifier: Not re-checked by the maintainer."
+    },
+    {
+      "id": "day-tv-us-2025-m1",
+      "phenomenonId": "day-tv-us-2025",
+      "configuration": null,
+      "value": 2.61,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour la population civile américaine de 15 ans et plus, en 2025, la télévision étant l'activité principale.",
+        "en": "Average per day for the US civilian population aged 15 and over, 2025, TV watching as the main activity."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "pending",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Watching television', column 'Average hours per day, civilian population', Total",
+      "quote": "Watching television … 2.61",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-tv-us-2025",
+      "notes": "The release rounds it to '2.6 hours per day' and says it is about half of all leisure time (5.2 h). Whether streaming on other screens is counted depends on how respondents described it; not checked. | Verifier: Not re-checked by the maintainer."
+    },
+    {
+      "id": "day-commute-us-2022-m1",
+      "phenomenonId": "day-commute-us-2022",
+      "configuration": null,
+      "value": 26.4,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée moyenne d'un trajet aller vers le travail des actifs américains qui se rendent sur leur lieu de travail (télétravailleurs exclus), enquête American Community Survey 2022.",
+        "en": "Average one-way commuting time of US workers who travelled to a workplace (people working from home excluded), 2022 American Community Survey."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-census-cb24-tps18"
+      ],
+      "locator": "Press release CB24-TPS.18, paragraph on average commuting time",
+      "quote": "from 25.6 minutes in 2021 to 26.4 minutes in 2022",
+      "era": 2022,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-commute-us-2022",
+      "notes": "Official survey average (self-reported usual travel time). Same release: historic high 27.6 min in 2019. A round trip is about twice this. Newer national values (2023, 2024) exist in ACS tables but were not opened."
+    },
+    {
+      "id": "day-meals-france-2010-m1",
+      "phenomenonId": "day-meals-france-2010",
+      "configuration": null,
+      "value": 142,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour les adultes de 18 ans et plus en France métropolitaine, enquête Emploi du temps 2009-2010 (repas à domicile et à l'extérieur, comme activité principale).",
+        "en": "Average per day for adults aged 18 and over in metropolitan France, 2009-2010 time-use survey (meals at home and outside, as the main activity)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-insee-ip1417"
+      ],
+      "locator": "Introduction (chapeau), first sentence",
+      "quote": "En France, l’alimentation occupe chaque jour 2 h 22 en moyenne en 2010 dans nos emplois du temps.",
+      "era": 2010,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "2 h 22 = 2 × 60 + 22 = 142 min",
+        "inputs": [
+          "src:src-insee-ip1417"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-meals-france-2010",
+      "notes": "Official INSEE survey average, but 16 years old; the next Emploi du temps survey (2025-2026) is still being collected. Conversion only. Scope and definitions differ from the US survey (1.21 h), so the gap is partly methodological."
+    },
+    {
+      "id": "day-sleep-recommended-adult-m1",
+      "phenomenonId": "day-sleep-recommended-adult",
+      "configuration": null,
+      "value": 7,
+      "unit": "h",
+      "low": 7,
+      "high": null,
+      "conditions": {
+        "fr": "Recommandation de santé publique pour les adultes de 18 à 60 ans : 7 heures ou plus par jour. Pour les adolescents (13-17 ans), 8 à 10 heures.",
+        "en": "Public-health recommendation for adults aged 18 to 60: 7 hours or more per day. Teenagers (13-17) are advised 8 to 10 hours."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-cdc-about-sleep"
+      ],
+      "locator": "Section 'Getting enough sleep', table row 'Adult, 18–60 years'",
+      "quote": "Adult 18–60 years 7 or more hours",
+      "era": 2024,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-sleep-recommended-adult",
+      "notes": "A minimum, not a typical value (high left null). Based on the 2015 AASM/SRS consensus (not opened). Same table: 61–64 years 7–9 hours; 65 and older 7–8 hours. Quote joins three table cells."
+    },
+    {
+      "id": "day-physical-activity-week-who-m1",
+      "phenomenonId": "day-physical-activity-week-who",
+      "configuration": null,
+      "value": 150,
+      "unit": "min",
+      "low": 150,
+      "high": 300,
+      "conditions": {
+        "fr": "Recommandation de l'OMS pour les adultes de 18 à 64 ans : au moins 150 à 300 minutes d'activité aérobie d'intensité modérée par semaine (ou 75 à 150 minutes d'activité soutenue).",
+        "en": "WHO recommendation for adults aged 18-64: at least 150 to 300 minutes of moderate-intensity aerobic activity per week (or 75-150 minutes of vigorous activity)."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-who-pa-guidelines-2020"
+      ],
+      "locator": "Chapter 'Adults (aged 18–64 years)', recommendation box, PDF page 42 (printed page 32)",
+      "quote": "Adults should do at least 150–300 minutes of moderate-intensity aerobic physical activity",
+      "era": 2020,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-physical-activity-week-who",
+      "notes": "Value set to the lower bound (150 min), which is the figure most often quoted; the guideline is a range per week, not per session. 'Strong recommendation, moderate certainty evidence' per WHO."
+    },
+    {
+      "id": "day-school-year-france-m1",
+      "phenomenonId": "day-school-year-france",
+      "configuration": null,
+      "value": 252,
+      "unit": "d",
+      "low": 252,
+      "high": null,
+      "conditions": {
+        "fr": "Minimum légal de 36 semaines de classe par an (Code de l'éducation, article L. 521-1), réparties en cinq périodes de travail séparées par quatre périodes de vacances. Compté ici en jours calendaires (36 × 7).",
+        "en": "Legal minimum of 36 weeks of school per year (Code de l'éducation, article L. 521-1), split into five work periods separated by four holiday periods. Counted here in calendar days (36 × 7)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-eurydice-fr-primaire"
+      ],
+      "locator": "Section on the school year (année scolaire), paraphrasing article L. 521-1",
+      "quote": "36 semaines au moins, réparties en cinq périodes de travail, de durée comparable",
+      "era": 2023,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "36 weeks × 7 d = 252 d",
+        "inputs": [
+          "src:src-eurydice-fr-primaire"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-school-year-france",
+      "notes": "Legal rule (conventional), converted to days. The law text on Légifrance could not be opened (Cloudflare); the wording was read on Eurydice (European Commission), consistent with National Assembly answers seen in search results (not opened). Actual school days are fewer (no school on weekends, 24 hours of teaching per week in primary school per the same page)."
+    },
+    {
+      "id": "physio-whole-gut-transit-m1",
+      "phenomenonId": "physio-whole-gut-transit",
+      "configuration": null,
+      "value": 28.7,
+      "unit": "h",
+      "low": 14,
+      "high": 58,
+      "conditions": {
+        "fr": "Temps médian entre l'ingestion d'un muffin coloré en bleu et la première selle bleue, chez 863 adultes en bonne santé (étude PREDICT 1). Bornes : la plage « normale » (14 à 58 heures) reprise par les auteurs de données de référence antérieures.",
+        "en": "Median time from eating a blue-dyed muffin to the first blue stool, in 863 healthy adults (PREDICT 1 study). Low/high: the 'normal' band (14 to 58 hours) used by the authors from earlier normative data."
+      },
+      "protocol": "Blue dye method: participants ate standardised muffins containing blue food dye and recorded in a phone app the date and time of the first stool showing blue; transit time = time from muffin to first blue stool; 863 healthy individuals from the PREDICT 1 study.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-asnicar-2021-blue-poo"
+      ],
+      "locator": "Results and discussion, subsection 'Inexpensive estimation of gut transit time in large populations: blue dye method'",
+      "quote": "The median gut transit time for the whole study population was 28.7 hours",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-whole-gut-transit",
+      "notes": "Large peer-reviewed study (CC BY), self-observed end point. Values cluster about 24 h apart (people notice stools at set times of day). The 14-58 h band comes from the authors' reference 14 (electromagnetic capsule study, not opened). Capsule studies show women are slower than men by several hours (Wang et al. 2015 abstract, read)."
+    },
+    {
+      "id": "physio-small-intestine-transit-m1",
+      "phenomenonId": "physio-small-intestine-transit",
+      "configuration": null,
+      "value": 4,
+      "unit": "h",
+      "low": 3,
+      "high": 5,
+      "conditions": {
+        "fr": "Temps approximatif pour que tout le chyme d'un repas quitte l'intestin grêle (description de manuel). Le reste séjourne ensuite en général 12 à 24 heures dans le gros intestin.",
+        "en": "Approximate time for all of a meal's chyme to leave the small intestine (textbook description). The leftover then stays typically 12 to 24 hours in the large intestine."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-23-5"
+      ],
+      "locator": "Section 'Mechanical Digestion in the Small Intestine', paragraph on the ileocecal sphincter",
+      "quote": "It takes about 3 to 5 hours for all chyme to leave the small intestine.",
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-small-intestine-transit",
+      "notes": "Textbook order of magnitude, no primary study cited at this spot. The 4 h value is the midpoint of the 3-5 h range, not stated by the source."
+    },
+    {
+      "id": "bio-hair-growth-phase-m1",
+      "phenomenonId": "bio-hair-growth-phase",
+      "configuration": null,
+      "value": 5,
+      "unit": "a",
+      "low": 2,
+      "high": 8,
+      "conditions": {
+        "fr": "Durée de la phase anagène (croissance) d'un follicule de cheveu chez l'humain ; elle raccourcit avec l'âge. Un poil de sourcil ne pousse que 2 à 3 mois.",
+        "en": "Duration of the anagen (growth) phase of a scalp hair follicle in humans; it shortens with age. Eyebrow hairs grow for only 2-3 months."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-natarelli-2023-hair"
+      ],
+      "locator": "Section 1 (hair growth cycle), paragraph on anagen",
+      "quote": "anagen lasts about two to eight years among scalp hair",
+      "era": 2023,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-hair-growth-phase",
+      "notes": "Peer-reviewed review (CC BY) citing a secondary reference; ranges differ between sources: OpenStax A&P 2e 5.2 says 'typically from 2 to 7 years'. The 5-year value is the midpoint of 2-8 years, not stated by the source."
+    },
+    {
+      "id": "bio-skin-outer-layer-renewal-m1",
+      "phenomenonId": "bio-skin-outer-layer-renewal",
+      "configuration": null,
+      "value": 28,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps pour que toute la couche cornée (la couche externe, faite de cellules mortes, de l'épiderme) soit éliminée et remplacée ; valeur de manuel d'« environ 4 semaines ».",
+        "en": "Time for the whole stratum corneum (the dead, outermost layer of the epidermis) to be shed and replaced, textbook value of 'about 4 weeks'."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-5-1"
+      ],
+      "locator": "Section 'Stratum Corneum'",
+      "quote": "The entire layer is replaced during a period of about 4 weeks.",
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "about 4 weeks × 7 d = 28 d",
+        "inputs": [
+          "src:src-openstax-ap2e-5-1"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-skin-outer-layer-renewal",
+      "notes": "Textbook approximation, no primary study cited. Depends on body site and age (slower in older people); search results quoted figures of about 20 to 28 days from studies that were not opened. Treat as an order of magnitude."
+    },
+    {
+      "id": "bio-platelet-lifespan-m1",
+      "phenomenonId": "bio-platelet-lifespan",
+      "configuration": null,
+      "value": 10,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps approximatif pendant lequel une plaquette sanguine humaine reste dans le sang avant d'être éliminée par les macrophages (valeur de manuel).",
+        "en": "Approximate time a human platelet stays in the blood before being removed by macrophages (textbook value)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-openstax-ap2e-18-4"
+      ],
+      "locator": "Section 'Platelets'",
+      "quote": "Platelets remain only about 10 days, then are phagocytized by macrophages.",
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-platelet-lifespan",
+      "notes": "Textbook 'about' value, no primary measurement cited. Compare with red blood cells (about 115-120 days, already in the corpus)."
+    },
+    {
+      "id": "bio-neutrophil-lifespan-m1",
+      "phenomenonId": "bio-neutrophil-lifespan",
+      "configuration": null,
+      "value": 5.4,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de vie moyenne des neutrophiles humains en circulation chez des volontaires sains, mesurée dans l'organisme par marquage à l'eau lourde. Ancienne vision des manuels : moins d'un jour (demi-vie inférieure à 7 heures).",
+        "en": "Average circulating lifespan of human neutrophils in healthy volunteers, measured in the body with heavy-water labelling. Older textbook view: less than a day (half-life under 7 hours)."
+      },
+      "protocol": "In vivo labelling of healthy human volunteers with heavy water (2H2O) under steady-state conditions; deuterium enrichment of neutrophil DNA followed over time and lifespan derived by mathematical modelling (sample size not stated in the abstract).",
+      "provenanceType": "measured",
+      "verificationStatus": "contested",
+      "sourceIds": [
+        "src-pillay-2010-neutrophil"
+      ],
+      "locator": "Abstract",
+      "quote": "in vivo labeling in humans with the use of (2)H(2)O under homeostatic conditions showed an average circulatory neutrophil lifespan of 5.4 days",
+      "era": 2010,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-neutrophil-lifespan",
+      "notes": "CONTESTED. The same abstract says this is at least 10 times longer than earlier ex vivo estimates (< 1 day); Tak et al. 2013 (abstract read) note the widely held view of a circulatory half-life < 7 h; van Grinsven et al. 2026 (Blood, abstract read, independent labelling with deuterated glucose) derive 'at least 6 days'. Model assumptions drive the number. Read from abstracts only; quote is 21 words. | Decision: Contested in the literature (lot 3, 2026-12-01): 5.4 days (Pillay 2010) against a half-life under 7 h in the older view, and at least 6 days in a 2026 study; values depend on model assumptions. Not published as established (directive R1 v2.0 §5)."
+    },
+    {
+      "id": "physio-embryo-implantation-m1",
+      "phenomenonId": "physio-embryo-implantation",
+      "configuration": null,
+      "value": 9,
+      "unit": "d",
+      "low": 6,
+      "high": 12,
+      "conditions": {
+        "fr": "Nombre de jours après l'ovulation jusqu'à l'implantation de l'embryon (détectée par l'hormone de grossesse hCG dans les urines), pour les grossesses ayant duré au moins 6 semaines. 84 % se sont implantés au 8e, 9e ou 10e jour ; tous entre le 6e et le 12e jour.",
+        "en": "Days after ovulation until the embryo implants (detected by the pregnancy hormone hCG in urine), in pregnancies that lasted at least 6 weeks. 84% implanted on day 8, 9 or 10; all between day 6 and day 12."
+      },
+      "protocol": null,
+      "provenanceType": "illustrative",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-wilcox-1999-implantation"
+      ],
+      "locator": "Abstract, Results",
+      "quote": "the first appearance of chorionic gonadotropin occurred 6 to 12 days after ovulation; 118 women (84 percent) had implantation on day 8, 9, or 10",
+      "era": 1999,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#physio-embryo-implantation",
+      "notes": "Measured study (221 women, daily urine samples, 141 pregnancies lasting 6+ weeks), but the abstract gives no mean or median, so 9 d is the middle of the most common days (8-10), not a figure stated by the source; low/high are the observed range. Quote is 25 words. Later implantation was linked to more early losses."
+    },
+    {
+      "id": "chem-ch-stretch-vibration-period-methane-m1",
+      "phenomenonId": "chem-ch-stretch-vibration-period-methane",
+      "configuration": null,
+      "value": 11.435176386635312,
+      "unit": "fs",
+      "low": 11.431257546201236,
+      "high": 11.439097914888617,
+      "conditions": {
+        "fr": "Période du mode d'élongation symétrique C–H (ν1, 2917 cm⁻¹) du méthane gazeux, T = 1/(c·ν̃) avec c = 29 979 245 800 cm/s. La plage traduit l'incertitude annoncée de 0 à 1 cm⁻¹ (cote A).",
+        "en": "Period of the symmetric C–H stretching mode (ν1, 2917 cm⁻¹) of gas-phase methane, T = 1/(c·ν̃) with c = 29 979 245 800 cm/s. Range from the stated 0–1 cm⁻¹ uncertainty (rating A)."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nist-webbook-methane-vib"
+      ],
+      "locator": "Vibrational energy levels table, mode 1 (a1, Sym str), 'Selected Freq. Value'",
+      "quote": "Sym str 2917 A ia 2917.0 gas",
+      "era": 1972,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "T = 1 / (c × ν̃) = 1 / (29979245800 cm/s × 2917 cm⁻¹) s = 1.1435176386635312e-14 s; low/high with ν̃ = 2918 and 2916 cm⁻¹",
+        "inputs": [
+          "src:src-nist-webbook-methane-vib"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#chem-ch-stretch-vibration-period-methane",
+      "notes": "Exact unrounded result of 1/(29979245800 × 2917) s. The antisymmetric C–H stretch ν3 (3019 cm⁻¹, same table) would give about 11.05 fs; C–H stretches in other molecules lie near 2850–3100 cm⁻¹. Quote is the table row as extracted to text. Display as about 11 fs."
+    },
+    {
+      "id": "geo-time-since-last-magnetic-reversal-m1",
+      "phenomenonId": "geo-time-since-last-magnetic-reversal",
+      "configuration": null,
+      "value": 773000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du basculement final de 180° de la dernière inversion, d'après des laves datées par ⁴⁰Ar/³⁹Ar corrélées à des sédiments et des carottes de glace datés astronomiquement. L'ensemble du processus a commencé vers 795 ka et a duré environ 22 000 ans.",
+        "en": "Age of the final 180° polarity flip of the last reversal, from ⁴⁰Ar/³⁹Ar-dated lavas correlated with astronomically dated sediments and ice cores. The whole process started about 795 ka and lasted about 22 kyr."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-singer-2019-reversal"
+      ],
+      "locator": "Abstract",
+      "quote": "The final 180° polarity reversal at ~773 ka culminates a complex process beginning at ~795 ka",
+      "era": 2019,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-last-magnetic-reversal",
+      "notes": "Single peer-reviewed study, but consistent with the commonly quoted ~780 ka. 'ka' is thousands of years before present; the reference epoch (1950 vs today) is irrelevant at this precision. The reversal itself took ~22 kyr, so the exact 'date' depends on which phase is chosen."
+    },
+    {
+      "id": "geo-glacial-cycle-period-m1",
+      "phenomenonId": "geo-glacial-cycle-period",
+      "configuration": null,
+      "value": 100000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Période approximative des cycles glaciaires–interglaciaires depuis le milieu du Quaternaire (environ les 800 000 dernières années). Auparavant, les cycles duraient environ 41 000 ans.",
+        "en": "Approximate period of glacial–interglacial cycles since the middle Quaternary (roughly the last 800 000 years). Before that, cycles lasted about 41 000 years."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-noaa-ncei-glacial-cycles"
+      ],
+      "locator": "Page 1, section 'What causes glacial–interglacial cycles?'",
+      "quote": "glacial–interglacial cycles have had a frequency of about 100,000 years",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-glacial-cycle-period",
+      "notes": "'About 100,000 years' is a characteristic period, not an exact constant; individual cycles vary. NOAA cites Lisiecki and Raymo (2005). NASA Science page confirms the 41 kyr to 100 kyr transition about 800 ka."
+    },
+    {
+      "id": "geo-time-since-homo-erectus-m1",
+      "phenomenonId": "geo-time-since-homo-erectus",
+      "configuration": null,
+      "value": 1890000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Début de la période pendant laquelle a vécu l'espèce Homo erectus, selon la Smithsonian (environ 1,89 million à 110 000 ans avant le présent).",
+        "en": "Start of the time range during which the species Homo erectus lived, per the Smithsonian (about 1.89 million to 110 000 years ago)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-si-homo-erectus"
+      ],
+      "locator": "Species summary, 'When Lived'",
+      "quote": "When Lived: Between about 1.89 million and 110,000 years ago",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-homo-erectus",
+      "notes": "Museum summary of the fossil record ('about'); the same page also says earliest fossils date 'by about 1.9 million years ago'. Bounds move with new finds."
+    },
+    {
+      "id": "geo-age-of-lucy-m1",
+      "phenomenonId": "geo-age-of-lucy",
+      "configuration": null,
+      "value": 3200000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du fossile AL 288-1 (« Lucy », Australopithecus afarensis), découvert à Hadar (Éthiopie) en 1974.",
+        "en": "Age of fossil AL 288-1 ('Lucy', Australopithecus afarensis), found at Hadar, Ethiopia, in 1974."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-si-al-288-1"
+      ],
+      "locator": "Fossil summary, 'Age'",
+      "quote": "Age: About 3.2 million years old",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-age-of-lucy",
+      "notes": "Rounded museum figure ('about'); no uncertainty given on the page. The species lived between about 3.85 and 2.95 million years ago (Smithsonian species page)."
+    },
+    {
+      "id": "geo-oldest-stone-tools-lomekwi-m1",
+      "phenomenonId": "geo-oldest-stone-tools-lomekwi",
+      "configuration": null,
+      "value": 3300000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge du site archéologique de Lomekwi 3 (Turkana occidental, Kenya), où des pierres taillées ont été trouvées en place. Environ 700 000 ans de plus que les outils de l'Oldowayen.",
+        "en": "Age of the Lomekwi 3 archaeological site, West Turkana, Kenya, where knapped stone artefacts were found in place. About 700 000 years older than the Oldowan tools."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-harmand-2015-lomekwi"
+      ],
+      "locator": "Title and abstract",
+      "quote": "We report the discovery of Lomekwi 3, a 3.3-million-year-old archaeological site",
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-oldest-stone-tools-lomekwi",
+      "notes": "Single site, one peer-reviewed report; the abstract gives no uncertainty. The 'oldest' status and the human-made origin of the artefacts have been debated in later literature (not reviewed here)."
+    },
+    {
+      "id": "geo-marinoan-snowball-duration-m1",
+      "phenomenonId": "geo-marinoan-snowball-duration",
+      "configuration": null,
+      "value": 4000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de la glaciation globale marinoenne (il y a environ 635 millions d'années), d'après des cendres datées de la formation de Ghaub (Namibie). Les contraintes antérieures admettaient de 4 à 15 millions d'années.",
+        "en": "Duration of the Marinoan global glaciation (Neoproterozoic, about 635 million years ago), from dated ash layers in the Ghaub Formation, Namibia. Earlier constraints allowed 4 to 15 Myr."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-tasistro-hart-2025-marinoan"
+      ],
+      "locator": "Abstract",
+      "quote": "Here, we show that the Marinoan glaciation in Namibia lasted ca. 4 Myr",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-marinoan-snowball-duration",
+      "notes": "Single recent study ('ca.'); the authors say the onset may be offset by 200–300 kyr. Previous range 4 to 15 Myr (same abstract). The 635 Ma date comes from the reference list of the same paper (Domack and Hoffman 2011 title)."
+    },
+    {
+      "id": "geo-sturtian-snowball-duration-m1",
+      "phenomenonId": "geo-sturtian-snowball-duration",
+      "configuration": null,
+      "value": 56000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de la glaciation globale sturtienne, le premier des deux épisodes « Terre boule de neige » du Néoprotérozoïque (avant le marinoen), établie par des datations radio-isotopiques.",
+        "en": "Duration of the Sturtian global glaciation, the first of the two Neoproterozoic 'Snowball Earth' episodes (before the Marinoan), as defined by radioisotopic ages."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-tasistro-hart-2025-marinoan"
+      ],
+      "locator": "Abstract",
+      "quote": "Radioisotopic ages have defined the duration of the Sturtian glaciation to 56 Myr",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-sturtian-snowball-duration",
+      "notes": "Stated in a 2025 paper summarizing earlier geochronology (also 'ca. 56 Myr' in the Discussion); no uncertainty given. Whether the Earth was fully frozen for the whole interval is debated (e.g. Minsky et al. 2026 PNAS propose snowball–hothouse oscillations). For dating context, Macdonald et al. 2010 (Science) date a tuff in Sturtian deposits at 716.5 Ma."
+    },
+    {
+      "id": "geo-time-since-himalaya-collision-m1",
+      "phenomenonId": "geo-time-since-himalaya-collision",
+      "configuration": null,
+      "value": 50000000,
+      "unit": "a",
+      "low": 40000000,
+      "high": 50000000,
+      "conditions": {
+        "fr": "Début de la collision entre l'Inde et l'Eurasie qui a formé l'Himalaya, située par l'USGS entre 40 et 50 millions d'années.",
+        "en": "Start of the India–Eurasia collision that built the Himalayas, given by USGS as between 40 and 50 million years ago."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-usgs-dynamic-earth-himalaya"
+      ],
+      "locator": "Introductory paragraph",
+      "quote": "This immense mountain range began to form between 40 and 50 million years ago",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-himalaya-collision",
+      "notes": "Value 50 Myr is the upper end of the USGS range, matching the same page's 'In just 50 million years, peaks such as Mt. Everest have...'. Not a midpoint. Popular-science USGS text (originally 1996); research estimates of collision onset vary."
+    },
+    {
+      "id": "geo-time-since-pangaea-breakup-m1",
+      "phenomenonId": "geo-time-since-pangaea-breakup",
+      "configuration": null,
+      "value": 200000000,
+      "unit": "a",
+      "low": 200000000,
+      "high": 225000000,
+      "conditions": {
+        "fr": "Début de la fragmentation de la Pangée en continents actuels, située par l'USGS vers 225–200 millions d'années.",
+        "en": "Beginning of the break-up of Pangaea into today's continents, given by USGS as about 225–200 million years ago."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-usgs-dynamic-earth-historical"
+      ],
+      "locator": "Second paragraph (continental drift)",
+      "quote": "the supercontinent Pangaea began to break up about 225-200 million years ago",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-pangaea-breakup",
+      "notes": "Value is the younger end of the stated range (also Wegener's 'around 200 million years ago' on the same page), not a midpoint. Popular-science USGS text. For reference, the ICS chart v2026/06 puts the base of the Jurassic at 201.4 ± 0.2 Ma."
+    },
+    {
+      "id": "geo-time-since-great-oxidation-event-m1",
+      "phenomenonId": "geo-time-since-great-oxidation-event",
+      "configuration": null,
+      "value": 2426000000,
+      "unit": "a",
+      "low": 2426000000,
+      "high": 2460000000,
+      "conditions": {
+        "fr": "Début de la Grande Oxydation, située entre environ 2460 et 2426 millions d'années ; 2426 ± 3 Ma est l'âge U–Pb du magmatisme de la formation d'Ongeluk (Afrique du Sud), qui fixe la borne la plus récente.",
+        "en": "Onset of the Great Oxidation Event, placed between about 2460 and 2426 million years ago; 2426 ± 3 Ma is the U–Pb age of Ongeluk Formation magmatism (South Africa) that sets the younger bound."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-gumsley-2017-goe"
+      ],
+      "locator": "Abstract",
+      "quote": "the onset of the GOE occurred between ca. 2,460 and 2,426 Ma",
+      "era": 2017,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-great-oxidation-event",
+      "notes": "Value is the younger (minimum) bound, not a midpoint. Oxygen rise was oscillating and continued to ~2,250–2,060 Ma, so 'when' depends on definition. Single peer-reviewed study; other works give ~2.33 Ga for irreversible oxygenation (not reviewed here)."
+    },
+    {
+      "id": "geo-earliest-evidence-of-life-m1",
+      "phenomenonId": "geo-earliest-evidence-of-life",
+      "configuration": null,
+      "value": 3480000000,
+      "unit": "a",
+      "low": 3480000000,
+      "high": 3700000000,
+      "conditions": {
+        "fr": "3480 millions d'années : traces microbiennes de la formation de Dresser (Pilbara, Australie), décrites comme généralement acceptées. Jusqu'à 3700 millions d'années si les stromatolithes contestés d'Isua (Groenland) sont biologiques.",
+        "en": "3480 Myr: microbial evidence in the Dresser Formation (Pilbara, Australia), described as generally accepted. Up to 3700 Myr if the contested Isua (Greenland) stromatolites are biological."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nutman-2016-isua"
+      ],
+      "locator": "Abstract",
+      "quote": "generally accepted multidisciplinary evidence for oldest life remains in the 3,480-Myr-old Dresser Formation of the Pilbara Craton",
+      "era": 2016,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-earliest-evidence-of-life",
+      "notes": "Contested: Nutman et al. 2016 claim 3,700 Myr stromatolites; Allwood et al. 2018 (Nature) argue they are non-biological deformation structures. High bound therefore uncertain. Older claims (e.g. graphite, >3.8 Ga) not reviewed."
+    },
+    {
+      "id": "astro-age-of-moon-m1",
+      "phenomenonId": "astro-age-of-moon",
+      "configuration": null,
+      "value": 4510000000,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Âge minimal de la Lune d'après la datation U–Pb de zircons d'Apollo 14 : la croûte lunaire était différenciée il y a 4,51 milliards d'années, moins de 60 millions d'années après la naissance du Système solaire.",
+        "en": "Minimum age of the Moon from U–Pb dating of Apollo 14 zircons: the lunar crust had differentiated by 4.51 billion years ago, within ~60 Myr of the birth of the Solar System."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-barboni-2017-moon"
+      ],
+      "locator": "Title and abstract",
+      "quote": "Our data indicate differentiation of the lunar crust by 4.51 billion years",
+      "era": 2017,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-age-of-moon",
+      "notes": "Single peer-reviewed study giving a minimum ('by') age; other studies have argued for younger Moon ages (~4.35–4.45 Ga), not reviewed here. Close to the age of the Earth already in the atlas."
+    },
+    {
+      "id": "astro-sun-lifetime-m1",
+      "phenomenonId": "astro-sun-lifetime",
+      "configuration": null,
+      "value": 10000000000,
+      "unit": "a",
+      "low": 9000000000,
+      "high": 10000000000,
+      "conditions": {
+        "fr": "Durée de combustion de l'hydrogène des étoiles semblables au Soleil, « environ neuf ou 10 milliards d'années » ; le Soleil en est à peu près à la moitié.",
+        "en": "Hydrogen-burning lifetime of Sun-like stars, 'about nine or 10 billion years'; the Sun is about halfway through."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-nasa-spaceplace-sun-age"
+      ],
+      "locator": "Section 'How long will the Sun shine?'",
+      "quote": "Stars like our Sun burn for about nine or 10 billion years.",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-sun-lifetime",
+      "notes": "Value 10 Gyr is the upper figure stated, not a midpoint; low 9 Gyr. NASA educational page for children, not a stellar-model paper; treat as order of magnitude. Corresponds roughly to the main-sequence lifetime."
     }
   ]
 }
