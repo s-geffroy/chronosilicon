@@ -2,6 +2,11 @@
 
 Format inspiré de Keep a Changelog. Versionnement sémantique : aucun tag tant qu'une version n'est pas validée par sa porte et publiée.
 
+## [Non publié] — Espaces redessinés dans chaque style (branche `design-spaces`)
+
+### Modifié
+- Convertisseur, architecture, observateurs, simulation, immersion, comparaison, laboratoire et à propos prennent la matière de chaque style : résultats, tableaux, chronogramme, journal, avis, contrôles, signature sous les titres (ADR-0013, amendement).
+
 ## [Publié 2026-12-01, `b7cb5e8`] — Identité visuelle (ADR-0013)
 
 ### Ajouté

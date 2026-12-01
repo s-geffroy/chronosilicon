@@ -33,3 +33,19 @@
 
 - Les autres espaces héritent des jetons sans être redessinés.
 - Ajouter un style revient à définir un bloc de jetons et une variante du héros.
+
+## Amendement du 2026-12-01 : les autres espaces
+
+Demande de l'utilisateur : redessiner les autres espaces dans l'esprit de chaque style. Les composants n'ont pas changé ; seule la **matière** des blocs partagés change selon le style (`styles.css`). Ces blocs sont les résultats, les tableaux, le chronogramme, le journal, les avis, les contrôles de formulaire et les boutons d'action.
+
+| Bloc | Signal d'horloge | Ruban spectral | Strates géologiques |
+|---|---|---|---|
+| Signature sous le titre | Signal carré jaune | Bande spectrale | Trois couches |
+| Résultats | Panneau d'affichage, valeur clé en chiffres d'instrument (cyan) | Fiche arrondie avec liseré spectral | Tableau de carnet : filets doubles, pointillés, petites capitales |
+| Tableaux | Grille fine, en-têtes condensés, ligne survolée | Cadre arrondi, lignes alternées | Filets horizontaux, en-têtes en petites capitales |
+| Chronogramme | Barres-traces cyan sur graticule, attente en tirets jaunes | Barres arrondies en dégradé spectral | Barres en couches ocre et brunes |
+| Journal | Filet cyan, horodatage jaune | Filet en dégradé spectral | Double filet, horodatage en italique |
+
+Les tests suivent ces changements :
+- axe passe sur le convertisseur, la simulation, l'immersion et la comparaison, dans les trois styles (projets bureau) ;
+- le test d'accessibilité des 9 vues attend désormais le titre et les polices, et non plus le silence réseau (`networkidle`), devenu instable sous Firefox avec les polices chargées à la demande. Ses attentes sont inchangées.

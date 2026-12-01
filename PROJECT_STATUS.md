@@ -7,6 +7,11 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 - **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`b7cb5e8`**, avec l'identité visuelle en trois styles (ADR-0013), 353 valeurs et 12 univers. Publié le 2026-12-01 par l'utilisateur ; run Pages 46656569955 en succès.
 - **Vérifié après déploiement** : fichiers servis identiques à une reconstruction, polices servies depuis le site, PUB-1 OK, les trois styles parcourus sans erreur de console. Bilans : `docs/publication/R1/BILAN_2026-12-01_identite.md` et `BILAN_2026-12-01.md`.
 
+## En cours : branche `design-spaces`
+
+- Les autres espaces sont redessinés dans l'esprit de chaque style (ADR-0013, amendement).
+- Tests : 126 e2e ; axe passe sur 4 espaces × 3 styles.
+
 ## Publié : identité visuelle (ADR-0013)
 
 - Trois styles au choix : Signal d'horloge par défaut, Ruban spectral, Strates géologiques. Chacun a son héros construit à partir du corpus, ses polices auto-hébergées et sa palette, avec un contraste AA vérifié.

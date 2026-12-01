@@ -152,3 +152,88 @@ h1, h2 { font-family: var(--font-display, var(--font)); }
 .stratum .s-ex { font-style: italic; }
 .stratum .s-n { font-size: 0.85rem; }
 @media (max-width: 40rem) { .stratum { grid-template-columns: 1fr auto; } .stratum .s-ex { grid-column: 1 / -1; } }
+
+/* =========================================================================================
+ * The other spaces (converter, architecture, observers, simulation, immersion, comparison,
+ * laboratory, about) in the spirit of each style: one material for the shared building
+ * blocks (results, tables, timing chart, journal, notices, controls) and one signature
+ * under every page title. Components are unchanged; only the material differs.
+ * ========================================================================================= */
+
+/* Signature under page titles. */
+main h1::after { content: ''; display: block; width: min(16rem, 60%); margin-top: 0.4rem; }
+:root[data-style='signal'] main h1::after {
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 9 H4 V1 H12 V9 H16' fill='none' stroke='%23F2C94C' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center / 16px 10px;
+}
+:root[data-style='ribbon'] main h1::after {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, #4b2a8c, #3446c9, #1f8fd6, #18a89a, #5cb846, #d8c22e, #f08a24, #c8402a, #6b2a1d);
+}
+:root[data-style='strata'] main h1::after {
+  height: 9px;
+  background: linear-gradient(#d4b57a 0 3px, #9a6a3d 3px 6px, #4a3325 6px 9px);
+}
+
+/* ---------- Signal: instrument panel ---------- */
+:root[data-style='signal'] .result, :root[data-style='signal'] dl.result {
+  background: #0b1622; border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.75rem 1rem;
+}
+:root[data-style='signal'] .result dt { font-family: var(--font-display); font-weight: 500; letter-spacing: 0.02em; }
+:root[data-style='signal'] .result dd { font-variant-numeric: tabular-nums; }
+:root[data-style='signal'] .result strong { font-family: var(--mono); font-weight: 400; font-size: 1.45rem; color: var(--ch2); }
+:root[data-style='signal'] thead th { background: #0b1622; font-family: var(--font-display); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.02em; }
+:root[data-style='signal'] th, :root[data-style='signal'] td { border-bottom-color: var(--grid); }
+:root[data-style='signal'] tbody tr:hover { background: #16283c; }
+:root[data-style='signal'] .gantt .gantt-track {
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size: 10% 100%;
+}
+:root[data-style='signal'] .gantt-bar { background: var(--ch2); border-radius: 0; }
+:root[data-style='signal'] .gantt-wait { background: repeating-linear-gradient(90deg, var(--ch1) 0 2px, transparent 2px 6px); }
+:root[data-style='signal'] .journal { border-left: 2px solid var(--ch2); }
+:root[data-style='signal'] .journal .j-when { color: var(--ch1); }
+:root[data-style='signal'] .notice { background: #0b1622; border-left-color: var(--ch1); }
+:root[data-style='signal'] select, :root[data-style='signal'] input[type='text'], :root[data-style='signal'] input[type='number'] {
+  background: #0b1622; border: 1px solid #3a5674; border-radius: 0.2rem; color: var(--fg);
+}
+:root[data-style='signal'] :is(button:not([class]), button.lang) { background: var(--ch2); color: var(--bg); border-radius: 0.2rem; font-weight: 600; }
+:root[data-style='signal'] fieldset { border-color: var(--line); border-radius: 0.2rem; }
+
+/* ---------- Ribbon: teaching worksheet ---------- */
+:root[data-style='ribbon'] .result, :root[data-style='ribbon'] dl.result {
+  position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.9rem 1.1rem 0.9rem 1.5rem; overflow: hidden;
+}
+:root[data-style='ribbon'] .result::before, :root[data-style='ribbon'] dl.result::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(#4b2a8c, #1f8fd6, #18a89a, #d8c22e, #f08a24, #6b2a1d);
+}
+:root[data-style='ribbon'] .result strong { color: var(--accent); font-size: 1.45rem; }
+:root[data-style='ribbon'] .table-wrap { border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); }
+:root[data-style='ribbon'] thead th { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); color: var(--fg); font-weight: 700; }
+:root[data-style='ribbon'] tbody tr:nth-child(even) { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+:root[data-style='ribbon'] .gantt-bar { background: linear-gradient(90deg, #3446c9, #18a89a, #d8c22e); border-radius: 1rem; }
+:root[data-style='ribbon'] .gantt-wait { background: repeating-linear-gradient(45deg, #9aa6b6 0 3px, transparent 3px 7px); border-radius: 1rem; }
+:root[data-style='ribbon'] .journal { border-left: 4px solid; border-image: linear-gradient(#4b2a8c, #18a89a, #f08a24) 1; }
+:root[data-style='ribbon'] .notice { border-radius: 0.75rem; border-left-color: #18a89a; }
+:root[data-style='ribbon'] select, :root[data-style='ribbon'] input[type='text'], :root[data-style='ribbon'] input[type='number'] { border-radius: 0.6rem; }
+:root[data-style='ribbon'] :is(button:not([class]), button.lang) { border-radius: 999px; padding-inline: 1.1rem; font-weight: 700; }
+:root[data-style='ribbon'] fieldset { border-radius: 0.75rem; background: var(--panel); }
+
+/* ---------- Strata: field notebook ---------- */
+:root[data-style='strata'] .result, :root[data-style='strata'] dl.result {
+  border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 0.6rem 0;
+}
+:root[data-style='strata'] .result dt, :root[data-style='strata'] .result dd { border-bottom: 1px dashed var(--line); padding-bottom: 0.3rem; }
+:root[data-style='strata'] .result dt { font-variant: small-caps; letter-spacing: 0.03em; }
+:root[data-style='strata'] .result strong { color: var(--accent); font-weight: 600; font-size: 1.4rem; }
+:root[data-style='strata'] thead th { font-variant: small-caps; letter-spacing: 0.03em; font-size: 0.9rem; color: var(--fg); border-bottom: 2px solid var(--fg); }
+:root[data-style='strata'] .gantt-bar { background: #9a6a3d; border-radius: 0; }
+:root[data-style='strata'] .gantt tbody tr:nth-child(3n + 1) .gantt-bar { background: #c49a5b; }
+:root[data-style='strata'] .gantt tbody tr:nth-child(3n + 2) .gantt-bar { background: #6b462d; }
+:root[data-style='strata'] .gantt-wait { background: repeating-linear-gradient(0deg, #b1814a 0 2px, transparent 2px 5px); }
+:root[data-style='strata'] .journal { border-left: 3px double var(--muted); }
+:root[data-style='strata'] .journal .j-when { font-family: var(--font); font-style: italic; }
+:root[data-style='strata'] .notice { border-radius: 0; border-left-color: var(--accent); }
+:root[data-style='strata'] select, :root[data-style='strata'] input[type='text'], :root[data-style='strata'] input[type='number'] { border-radius: 0; border-color: var(--fg); }
+:root[data-style='strata'] :is(button:not([class]), button.lang) { border-radius: 0; font-variant: small-caps; letter-spacing: 0.04em; font-weight: 600; }
+:root[data-style='strata'] fieldset { border-radius: 0; border-color: var(--fg); }

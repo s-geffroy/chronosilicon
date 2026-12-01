@@ -164,7 +164,10 @@ test('accessibility: no axe violations (WCAG 2.1 AA) on main views', async ({ pa
   test.setTimeout(90_000);
   for (const r of ['timeline', 'converter', 'about', 'simulation', 'architecture', 'comparison', 'observers', 'immersion', 'laboratory']) {
     await page.goto(`./#/${r}?lang=fr`);
-    await page.waitForLoadState('networkidle');
+    // Deterministic readiness instead of 'networkidle', which became flaky in Firefox once the
+    // self-hosted fonts load on demand (design identity, ADR-0013). Expectations are unchanged.
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(res.violations.map((v) => `${r}: ${v.id} (${v.nodes.length})`)).toEqual([]);
   }
@@ -431,5 +434,21 @@ test('style selector: signal (default), ribbon and strata, shareable and accessi
     await expect(page.getByTestId('hero')).toBeVisible();
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(r.violations.map((v) => `${st}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+  }
+});
+
+test('every space keeps WCAG 2.1 AA in the three styles (converter, simulation, immersion, comparison)', async ({ page }) => {
+  // 12 axe scans: desktop projects only, so the heavy scans do not starve the other a11y tests on 4 CPUs.
+  // Styles change colours and fonts only; mobile layout is covered by the responsive and a11y tests.
+  test.skip(test.info().project.name.startsWith('mobile'), 'desktop projects only');
+  test.setTimeout(150_000);
+  for (const st of ['signal', 'ribbon', 'strata']) {
+    for (const r of ['converter', 'simulation', 'immersion', 'comparison']) {
+      await page.goto(`./#/${r}?lang=fr&st=${st}`);
+      await expect(page.getByTestId(r)).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('data-style', st);
+      const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      expect(res.violations.map((v) => `${st}/${r}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(' | ')}`)).toEqual([]);
+    }
   }
 });
