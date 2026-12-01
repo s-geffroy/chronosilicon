@@ -12,9 +12,21 @@ The corpus (data/raw, data/curated, data/validated) cites third-party documents
 registry data/sources/sources.json records publisher, URL, licence/terms and a
 redistribution status (allowed / reference-only / unknown). Short literal
 excerpts ("quote" fields) are reproduced for citation and verification
-purposes only, with attribution and precise locators; no licence is granted on
-them by this project. Documents marked "reference-only" are referenced, never
-copied. Trademarks belong to their respective owners.
+purposes only, with attribution and precise locators, and only when the source
+allows redistribution: under publication policy PUB-1 (ADR-0011 amended), the
+published site and data withhold quotes and passages of sources whose
+redistribution right is not established (shown as "[…]" or "excerpt not
+reproduced"). No licence is granted on third-party text by this project.
+Documents marked "reference-only" are referenced, never copied. Trademarks
+belong to their respective owners. This is a precautionary policy, not legal advice.
 
 Third-party software dependencies keep their own licences (see package-lock.json
 and node_modules/*/LICENSE in a local install).
+
+FONTS (SIL Open Font License 1.1, LICENSES/OFL-1.1.txt), self-hosted from the
+@fontsource packages, unmodified:
+- Barlow and Barlow Condensed: Copyright 2017 The Barlow Project Authors
+  (https://github.com/jpt/barlow)
+- IBM Plex Mono: Copyright 2017 IBM Corp.
+- Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc.
+- Source Serif 4: "Google Inc." (copyright line of the @fontsource package licence)

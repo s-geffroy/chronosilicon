@@ -10,7 +10,7 @@ Lire avant toute modification : `PROJECT_STATUS.md`, `NEXT_ACTIONS.md`,
   physiologiques, industriels, astronomiques et de la vie courante (ADR-0012,
   R1 = C). Ne pas privilegier l'informatique ; enrichir le corpus par lots
   equilibres. TypeScript strict + Svelte + Vite + D3, monorepo npm workspaces.
-- **Directive R1 (v2.0, v2.1) en vigueur** : elle prevaut sur D1-D18 en cas de
+- **Directive R1 (v2.0, v2.1) en vigueur** (texte : `docs/directives/`) : elle prevaut sur D1-D18 en cas de
   contradiction de gouvernance. D1-D18, les portes G0-G5, G-FINAL et les audits
   sont des references historiques (archives a conserver), pas des exigences de
   publication. P3 est un backlog facultatif. Pas de nouvel audit generaliste,

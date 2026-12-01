@@ -26,3 +26,13 @@
 - Les tests qui refusaient `illustrative` sont adaptés et commentés.
 - `CLAUDE.md` est mis à jour en conséquence.
 - Le bandeau « prototype expérimental, valeurs non certifiées » (PUBLICATION-01) reste cohérent avec ce périmètre.
+
+## Amendement du 2026-12-01 (revue) : douze univers et projection éditoriale (R1 v2.1)
+
+Le point 3 (« Sept univers… ») est **remplacé** par la directive R1 v2.1 (docs/directives/).
+
+- Il y a douze univers (`UNIVERSES`, `packages/ontology`) : computing, physics, chemistry, biology, physiology, cognition, everyday, transport, industry, nature, history-geology, astronomy.
+- Chaque domaine a un univers par défaut (`UNIVERSE_OF`).
+- `data/editorial/universes.json` peut placer un phénomène dans plusieurs univers ; l'univers principal est listé en premier. Ce fichier est validé par `schemas/universes.schema.json`.
+- Une mesure n'est jamais dupliquée pour être classée.
+- Le sens de chaque plage et de chaque valeur affichée est donné par `data/editorial/ranges.json` (ADR-0014).

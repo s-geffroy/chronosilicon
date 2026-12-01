@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+85ad4c2e68d6",
+  "schemaVersion": "1.1.0",
+  "corpusVersion": "0.4.0+85ad4c2e68d6",
   "inputs": {
     "data/sources/sources.json": "4eb4cf9a3d3aca4e17a9d66a1f7ce53e671a2261796d8165b00b2e1678b25d51",
     "data/curated/phenomena.json": "0bf410d78e7947e2aabd31a64fe4401414fd06cb3b9a7e5633355adedcc98119",

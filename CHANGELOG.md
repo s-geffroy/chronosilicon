@@ -1,8 +1,45 @@
 # Changelog
 
-Format inspiré de Keep a Changelog. Versionnement sémantique : aucun tag tant qu'une version n'est pas validée par sa porte et publiée.
+Format inspiré de Keep a Changelog. Versionnement sémantique (ADR-0014) : application, schéma du corpus publié et corpus ont chacun leur version. Un tag est posé par le propriétaire à la publication.
 
-## [Non publié] — Espaces redessinés dans chaque style (branche `design-spaces`)
+*English summary of 0.2.0: pre-release review fixes. Every number is shown exactly as published (no rounding of constants, no "E" notation), with the meaning of each range. Estimated values and one-sided limits are drawn distinctly, with contrast of at least 3:1 in all styles. The page is keyboard and screen-reader friendly, lighter and faster on mobile, has indexable static pages and a sitemap, and serves open data (CC0 JSON/CSV). Updated records: an 18-attosecond pulse (2026), the oldest Homo erectus cranium, and the ratified marathon world record. Safety nets were added: a curation drift check, a corpus schema, a fail-closed publication policy, a CSP, a post-deploy check and a secret scan.*
+
+## [0.2.0] — Non publié — Corrections de la revue du 2026-12-01 (branche `revue-corrections`)
+
+### Ajouté
+- Pages statiques indexables par espace et par langue, avec un sitemap.
+- Données ouvertes servies avec le site : `data/corpus.json` et `data/corpus.csv`.
+- Métadonnées de partage (Open Graph et image), JSON-LD de type `Dataset`.
+- Sens de chaque plage et de chaque valeur affichée dans la fiche (`data/editorial/ranges.json`).
+- Glossaire des termes techniques dans la fiche ; bouton « Copier le lien de cette fiche ».
+- Lien pour passer la liste des valeurs, bouton pour effacer les filtres, fenêtre de zoom annoncée aux lecteurs d'écran.
+- Valeurs nouvelles :
+  - impulsion attoseconde de 18 as (2026) ;
+  - plus ancien crâne d'*Homo erectus* (DNH 134) ;
+  - record du monde du marathon homologué.
+
+### Modifié
+- **Nombres** : valeurs publiées affichées exactement, sans notation « E » ; pluriels et typographie française ; unités localisées ; valeurs calculées limitées à 4 chiffres significatifs.
+- **Provenance** : forme propre pour les valeurs estimées, bornes unilatérales dessinées, palettes d'univers à 3:1 au moins dans tous les styles.
+- **Textes** : introduction alignée (10⁻¹⁸ s), « puissances de dix », « processeur » ; convertisseur et architecture expliqués simplement ; simulation avec étapes numérotées ; navigation plus parlante.
+- **Contenu** : réserves en français (Lune, Lomekwi, neutron, Mathusalem, Mésozoïque) ; libellés corrigés (mémoire à court terme, année scolaire) ; début d'un événement placé à la borne la plus ancienne ; mesures publiées classées `measured`.
+- **Performance** : mises à jour d'état ciblées, espaces chargés à la demande, lignes rendues par lots.
+
+### Corrigé
+- Fermer une fiche ne la rouvre plus au retour arrière.
+- Plus d'erreur Safari pendant la saisie.
+- Un lien avec un zoom hors fenêtre n'affiche plus de chronologie vide.
+- Une fréquence absurde ne produit plus de libellés « NaN ».
+- Le protocole n'est plus masqué dans la fiche.
+
+### Sécurité et robustesse
+- Politique de sécurité du contenu (CSP) ; plus de carte source publique.
+- Contrôle des secrets ; conteneur outil durci.
+- Vérification automatique de la version servie après déploiement.
+- PUB-1 : toute décision inconnue est caviardée et fait échouer le build ; le contrôle du site construit échoue s'il n'analyse rien.
+- Contrôles des données : dérive de la curation détectée ; schémas des décisions, des univers et du corpus publié ; oracles des bornes calculées.
+
+## [Publié 2026-12-01, `64167b9`] — Espaces redessinés dans chaque style
 
 ### Modifié
 - Convertisseur, architecture, observateurs, simulation, immersion, comparaison, laboratoire et à propos prennent la matière de chaque style : résultats, tableaux, chronogramme, journal, avis, contrôles, signature sous les titres (ADR-0013, amendement).

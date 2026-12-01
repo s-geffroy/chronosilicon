@@ -4,7 +4,7 @@
  */
 import { toSI, isKnownUnit, unitKind, checkQuantiles, type QuantityKind } from '@chronosilicon/metrology';
 
-export const SCHEMA_VERSION = '1.0.0' as const;
+export const SCHEMA_VERSION = '1.1.0' as const; // 1.1.0 (2026-12-01): universes, excerpt, withheld, language, rangeKind, centralKind (additive)
 
 export type Domain =
   | 'physics' | 'logic' | 'cpu' | 'memory' | 'accelerator' | 'interconnect' | 'storage' | 'os'

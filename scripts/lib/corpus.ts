@@ -156,7 +156,7 @@ export function runPipeline(): PipelineResult {
   if (errors.length) return { errors, corpus: null, stats: {}, findings: pub.findings };
   const corpus = {
     schemaVersion: SCHEMA_VERSION,
-    corpusVersion: `0.3.0+${sha256(Object.values(inputs).join('')).slice(0, 12)}`,
+    corpusVersion: `0.4.0+${sha256(Object.values(inputs).join('')).slice(0, 12)}`,
     inputs,
     phenomena: pub.phenomena,
     measurements: pub.measurements.map((m) => {

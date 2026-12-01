@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use CHRONOSILICON, please cite it as below."
-title: "CHRONOSILICON — An Open Atlas of Computational Time"
+title: "CHRONOSILICON — An Open Atlas of Time"
 type: software
 authors:
   - family-names: Geffroy
@@ -8,6 +8,7 @@ authors:
 repository-code: "https://github.com/s-geffroy/chronosilicon"
 url: "https://s-geffroy.github.io/chronosilicon/"
 license: Apache-2.0
-version: 0.1.0
-date-released: "2026-11-26"
-keywords: [latency, computer architecture, time scales, education, metrology]
+version: 0.2.0
+date-released: "2026-12-01"
+abstract: "Free bilingual (FR/EN) interactive atlas comparing sourced durations from twelve universes (computing, physics, chemistry, biology, physiology, cognition, everyday life, transport, industry, nature, history and geology, astronomy) on one logarithmic time scale, with open data (CC0)."
+keywords: [time scales, orders of magnitude, durations, latency, physiology, geological time, education, metrology, open data]

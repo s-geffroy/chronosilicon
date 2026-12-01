@@ -1,35 +1,45 @@
 # NEXT_ACTIONS — CHRONOSILICON
 
-Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mis à jour le 2026-11-27. L'ancienne liste est archivée dans `docs/archives/NEXT_ACTIONS_2026-11-27_avant-R1.md`.
+Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mise à jour le 2026-12-01, après la revue `docs/revue-2026-12-01.md` et ses corrections (branche `revue-corrections`).
+
+Archives des versions précédentes de ce backlog :
+- `docs/archives/NEXT_ACTIONS_2026-11-27_avant-R1.md` ;
+- l'historique Git de ce fichier.
 
 ## Publication
 
-1. PUBLICATION-01 et R1 v2.1 sont publiées (`e48db4e`, 2026-11-27). La session de l'agent n'a pas la permission de pousser sur `main` : les publications suivantes passent par une commande de l'utilisateur ou par une permission accordée.
+1. **Publier `revue-corrections`.** Faire avancer `main` en fast-forward une fois la CI verte. La session de l'agent ne peut pas pousser sur `main` : la commande revient à l'utilisateur. Le job `verify` de `pages.yml` contrôle ensuite la version servie (voir `RUNBOOK.md`).
+2. **Décisions qui reviennent au propriétaire** (ADR-0014) :
+   - protéger `main` ;
+   - activer le signalement privé de vulnérabilités ;
+   - supprimer les branches anciennes (`develop` et branches de lots) ;
+   - poser le tag `v0.2.0` ;
+   - choisir le nom définitif et un domaine propre.
 
 ## Contenu
 
-2. Enrichir les univers peu remplis, par lots équilibrés et sourcés :
-   - priorité 1 : vie quotidienne (gestes, repas, sommeil), physiologie, biologie ;
-   - priorité 2 : cognition, nature (météo, saisons, croissance), chimie (réactions, diffusion), physique (attoseconde, femtoseconde) ;
-   - priorité 3 : transports (trajets, aviation), industrie, histoire et géologie (civilisations, ères, tectonique).
-3. ~~Saccade, TGV~~ (lot 2). Restent sans source ouvrable : la traversée d'un porte-conteneurs Asie–Europe (CMA CGM, Hapag-Lloyd, Maersk en 403, UNCTAD non essayé) et un vol régulier Paris–New York. Également à vérifier : l'échange des liaisons hydrogène de l'eau (Chem Rev, bloqué). Décennies encore vides : 10⁻¹⁸, 10⁻¹⁴, 10¹³, 10¹⁴, 10¹⁶.
-4. Ajouter des comparaisons entre univers à mesure que le corpus s'étoffe, par exemple un trajet et un paquet réseau, ou une saison et l'entraînement d'un modèle d'IA.
+3. **Enrichir les univers peu remplis**, par lots équilibrés et sourcés :
+   - priorité 1 : vie quotidienne, physiologie, biologie ;
+   - priorité 2 : cognition, nature, chimie ;
+   - priorité 3 : transports, industrie, histoire et géologie.
 
-## Données que l'utilisateur peut fournir (sources bloquées pour l'agent)
-
-- ~~BLS ATUS 2025, tableau 1~~ : fourni par l'utilisateur le 2026-12-01, et les 4 valeurs sont publiées. Les heures travaillées sont prises dans le tableau 1 : 7,65 h.
-- ~~Porte-conteneurs et vol Paris–New York~~ : horaires copiés par l'utilisateur et publiés le 2026-12-01 (35 à 50 jours, médiane 37 ; 8 h 25 à 8 h 39, médiane 8 h 32,5).
-- Chem Rev 2026 : ni l'agent ni l'utilisateur n'y ont accès, la valeur reste en attente.
+   Puissances de dix encore vides : 10⁻¹⁸ et quelques décennies du temps profond. Chem Rev 2026 (liaisons hydrogène de l'eau) reste inaccessible.
+4. **Descriptions courtes des phénomènes** (`description`, nul aujourd'hui). Le glossaire de la fiche couvre les termes techniques récurrents ; une phrase par phénomène, écrite et relue, irait plus loin.
+5. **Suivre les records**, qui évoluent vite : impulsion attoseconde, plus anciens fossiles, record du marathon. La revue du 2026-12-01 en a mis trois à jour.
+6. **Plus vieilles traces de vie.** Citer une source primaire sur la formation de Dresser (par exemple Djokic et al. 2017) en plus de Nutman et al. 2016.
 
 ## Interface
 
-5. Sur mobile, les libellés de bandes se tronquent : envisager une bande active développée.
-6. Mettre en avant l'entrée « 4 GHz = 1 cycle par seconde subjective » par un exemple guidé sur la page d'accueil.
-7. Permettre de choisir les comparaisons dans l'espace Comparaison.
+7. **Comparaisons.** Permettre de choisir les comparaisons dans l'espace Comparaison et d'en ajouter entre univers.
+8. **Style.** Rendre le sélecteur de style plus visible, par exemple avec des pastilles et un aperçu.
+9. **Daltonisme.** Les douze couleurs d'univers ne peuvent pas toutes rester distinctes en simulation de daltonisme ; l'univers est écrit sur chaque ligne. Envisager un regroupement de teintes par famille.
+10. **Texte agrandi.** À 200 % de taille de texte, la valeur d'une ligne peut être tronquée. Le texte complet reste dans la vue tableau et pour les lecteurs d'écran.
 
 ## Maintenance
 
-8. **À partir du 2026-12-07** (et avant le 2027-01-31) : passer typescript-eslint à la version 8.74.0 ou plus, puis retirer l'exception GHSA-g3hv-75wg-m249. ESLint 10.15.0 est déjà appliqué depuis le 2026-11-27.
-8b. **Après le 2026-12-12** : revoir l'override `cross-spawn` 7.1.2 (exception à la règle des deux semaines du 2026-12-01, voir `SECURITY.md`) et le retirer quand ESLint tirera une version corrigée.
-9. Vérifier le premier run de `pages.yml` à la prochaine publication (artefact unique, `publication:check`).
-10. **Droits (questions ouvertes, décision de l'utilisateur)** : une revue humaine de PUB-1, et le sort des extraits historiques du dépôt (`docs/audits/AUDIT-02/remediation/PUBLIC-CONTENT-OPTIONS.md`).
+11. **typescript-eslint.** À partir du 2026-12-07, et avant le 2027-01-31 : passer à la version 8.74.0 ou plus, puis retirer l'exception GHSA-g3hv-75wg-m249.
+12. **cross-spawn.** Après le 2026-12-12 : revoir l'override `cross-spawn` 7.1.2 (voir `SECURITY.md`).
+13. **Droits (questions ouvertes, décision de l'utilisateur)** :
+    - une revue humaine de PUB-1 ;
+    - le sort des extraits historiques du dépôt (`docs/audits/AUDIT-02/remediation/PUBLIC-CONTENT-OPTIONS.md`).
+14. **Search Console.** Après publication, y soumettre `sitemap.xml` (action du propriétaire).

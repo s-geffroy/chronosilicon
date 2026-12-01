@@ -31,3 +31,19 @@ Ces règles servent à vérifier chaque classement ; en cas de doute, on retient
 | `illustrative` | Exemple pédagogique sans source. **Interdit dans le corpus** : réservé aux fixtures de test. | — |
 
 Le statut de vérification (`pending`, `qualified`, `contested`, `rejected`) est indépendant du type de provenance : une valeur `estimated` peut être `qualified` si elle est fidèle à sa source.
+
+## Amendement du 2026-12-01 (revue) : `illustrative` et `conventional` admis (ADR-0012)
+
+La ligne « `illustrative` : interdit dans le corpus » est **remplacée** par ADR-0012 §4 :
+- une valeur `illustrative` est un ordre de grandeur sourcé, avec sa plage, signalé comme tel dans l'interface ;
+- une valeur `conventional` est fixée par une règle, une norme ou une recommandation.
+
+Les six types de provenance en vigueur sont :
+- `measured` ;
+- `documented` ;
+- `calculated` ;
+- `estimated` ;
+- `conventional` ;
+- `illustrative`.
+
+Depuis la revue, une mesure publiée dans une étude évaluée par les pairs est classée `measured`, avec son protocole, et non `documented`.
