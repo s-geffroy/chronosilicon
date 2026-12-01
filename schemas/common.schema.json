@@ -110,6 +110,28 @@
         "history-geology",
         "astronomy"
       ]
+    },
+    "rangeKind": {
+      "enum": [
+        "source-range",
+        "variability",
+        "uncertainty",
+        "rounding",
+        "sample-extremes",
+        "alternative-definitions",
+        "one-sided"
+      ]
+    },
+    "centralKind": {
+      "enum": [
+        "published",
+        "median",
+        "mean",
+        "midpoint",
+        "lower-bound",
+        "upper-bound",
+        "representative"
+      ]
     }
   }
 }

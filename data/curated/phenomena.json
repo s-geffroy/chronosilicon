@@ -3046,8 +3046,8 @@
       "domain": "physics",
       "quantityKind": "duration",
       "label": {
-        "fr": "Plus courte impulsion de lumière attoseconde isolée mesurée (record annoncé en 2017)",
-        "en": "Shortest isolated attosecond light pulse measured (record reported in 2017)"
+        "fr": "Impulsion de lumière attoseconde record en 2017 (ETH Zurich)",
+        "en": "Attosecond light pulse that set the record in 2017 (ETH Zurich)"
       },
       "description": null
     },
@@ -3286,8 +3286,8 @@
       "domain": "cognition",
       "quantityKind": "duration",
       "label": {
-        "fr": "Durée d'un souvenir à court terme sans répétition mentale",
-        "en": "How long a short-term memory lasts without rehearsal"
+        "fr": "Mémoire à court terme sans répétition : rappel tombé à environ 10 % après 18 s (Peterson et Peterson, 1959)",
+        "en": "Short-term memory without rehearsal: recall down to about 10% after 18 s (Peterson & Peterson, 1959)"
       },
       "description": null
     },
@@ -3416,8 +3416,8 @@
       "domain": "everyday",
       "quantityKind": "duration",
       "label": {
-        "fr": "Durée minimale de l'année scolaire en France",
-        "en": "Minimum length of the school year in France"
+        "fr": "Durée minimale de l’année scolaire en France (36 semaines, comptées en jours calendaires)",
+        "en": "Minimum length of the school year in France (36 weeks, counted in calendar days)"
       },
       "description": null
     },
@@ -3526,8 +3526,8 @@
       "domain": "biology",
       "quantityKind": "duration",
       "label": {
-        "fr": "Temps écoulé depuis les premiers Homo erectus",
-        "en": "Time since the earliest Homo erectus"
+        "fr": "Temps écoulé depuis le début de la période d’Homo erectus selon la Smithsonian",
+        "en": "Time since the start of the Homo erectus time range, according to the Smithsonian"
       },
       "description": null
     },
@@ -3648,6 +3648,36 @@
       "label": {
         "fr": "Vol régulier Paris-CDG – New York-JFK (direct)",
         "en": "Scheduled flight Paris-CDG to New York-JFK (direct)"
+      },
+      "description": null
+    },
+    {
+      "id": "phys-shortest-attosecond-pulse-2026",
+      "domain": "physics",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Plus courte impulsion de lumière attoseconde isolée publiée (2026)",
+        "en": "Shortest isolated attosecond light pulse reported (2026)"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-earliest-homo-erectus-cranium",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le plus ancien crâne connu d’Homo erectus (DNH 134, Drimolen, Afrique du Sud)",
+        "en": "Time since the oldest known Homo erectus cranium (DNH 134, Drimolen, South Africa)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-marathon-world-record-men",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Record du monde du marathon masculin",
+        "en": "Men's marathon world record"
       },
       "description": null
     }

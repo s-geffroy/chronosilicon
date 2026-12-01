@@ -44,8 +44,6 @@ const ORACLE: Record<string, () => number> = {
   'geo-time-since-gutenberg-bible': () => (2026 - 1455) * 31_557_600, // Library of Congress: 1455
   'chem-ch-stretch-vibration-period-methane': () => 1 / (2.99792458e10 * 2917), // NIST WebBook: methane ν1 = 2917 cm^-1
   'day-meals-france-2010': () => (2 * 60 + 22) * 60, // INSEE: 2 h 22
-  'day-school-year-france': () => 36 * 7 * 86_400, // Eurydice: 36 weeks minimum
-  'bio-skin-outer-layer-renewal': () => 4 * 7 * 86_400, // OpenStax: about 4 weeks
   'trans-container-shanghai-rotterdam': () => [35, 37, 35, 37, 45, 48, 37, 38, 36, 50].sort((x, y) => x - y).slice(4, 6).reduce((a, b) => a + b) / 2 * 86_400, // user-provided CMA CGM copy: median of 10 sailings
   'trans-flight-paris-new-york': () => ((510 + 515) / 2) * 60, // user-provided Air France copy: median of 6 CDG-JFK block times
   'cog-saccade-duration': () => [31.52, 31.44, 56.17, 47.95, 36.85, 44.94, 68.22, 49.41, 43.91].sort((x, y) => x - y)[4]! * 1e-3, // Gibaldi & Sabatini 2021, Table 5: median of subject means
@@ -90,7 +88,6 @@ const BOUNDS: Record<string, { low?: () => number; high?: () => number }> = {
   'geo-time-since-cuneiform': { low: () => (2026 + 3000 - 1) * JY, high: () => (2026 + 3200 - 1) * JY },
   // Extremes of the per-subject means listed in the formula (Table 5 of the source).
   'cog-saccade-duration': { low: () => 31.44e-3, high: () => 68.22e-3 },
-  'day-school-year-france': { low: () => 36 * 7 * 86_400 },
   'chem-ch-stretch-vibration-period-methane': { low: () => cmInv(2918), high: () => cmInv(2916) },
   'trans-container-shanghai-rotterdam': { low: () => 35 * 86_400, high: () => 50 * 86_400 },
   'trans-flight-paris-new-york': { low: () => 505 * 60, high: () => 519 * 60 },

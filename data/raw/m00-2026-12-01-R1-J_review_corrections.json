@@ -1,0 +1,121 @@
+{
+ "domain": "physics, biology, everyday (review corrections)",
+ "accessedAt": "2026-12-01",
+ "accessNotesMaintainer": "Review 2026-12-01 (docs/revue-2026-12-01.md, content findings 1, 2 and 7): newer or ratified figures that supersede or complement published values. Quotes read by the maintainer in the fetched records (Crossref metadata, PubMed abstract, World Athletics press release).",
+ "excluded": [
+  {
+   "source": "ICFO release, 19.2 as soft X-ray pulse (Ultrafast Science, doi 10.34133/ultrafastscience.0128, Nov 2025)",
+   "url": "https://www.eurekalert.org/news-releases/1107380",
+   "reason": "Read; superseded as the shortest pulse by the 18 as measurement of 2026 entered here. Not entered separately (same point of the scale)."
+  },
+  {
+   "source": "Nimmo, Kleine & Morbidelli 2024 (Nature), age of the Moon",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "reason": "Not entered as a value: used only to state, in the conditions of the existing Moon value, that the age is debated."
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-gao-2026-ncomms-18as",
+   "title": "Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers",
+   "author": "Gao et al.",
+   "publisher": "Nature Communications 17, 8810",
+   "url": "https://doi.org/10.1038/s41467-026-76827-3",
+   "doi": "10.1038/s41467-026-76827-3",
+   "publishedDate": "2026-08-21",
+   "version": null,
+   "license": "CC BY-NC-ND 4.0 (Crossref licence record)",
+   "redistribution": "reference-only",
+   "accessNotes": "Publisher page behind a login redirect; title, volume, article number, date and licence read in the Crossref record on 2026-12-01. Press coverage (Laser Focus World) reports the same 18 as duration from the authors."
+  },
+  {
+   "id": "src-herries-2020-science-drimolen",
+   "title": "Contemporaneity of Australopithecus, Paranthropus, and early Homo erectus in South Africa",
+   "author": "Herries AIR et al.",
+   "publisher": "Science 368(6486), eaaw7293",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32241925/",
+   "doi": "10.1126/science.aaw7293",
+   "publishedDate": "2020-04-03",
+   "version": null,
+   "license": "Publisher copyright; abstract on PubMed",
+   "redistribution": "reference-only",
+   "accessNotes": "Abstract read on PubMed (E-utilities) on 2026-12-01."
+  },
+  {
+   "id": "src-wa-ratified-records-2026-07",
+   "title": "Ratified world records (Sawe, Ehammer, Charlton, McRae, Yan, Duplantis, Assefa)",
+   "author": null,
+   "publisher": "World Athletics (press release, 23 July 2026)",
+   "url": "https://worldathletics.org/news/press-releases/ratified-world-records-sawe-ehammer-charlton-mcrae-yan-duplantis-assefa",
+   "doi": null,
+   "publishedDate": "2026-07-23",
+   "version": null,
+   "license": "© World Athletics; no open licence",
+   "redistribution": "reference-only",
+   "accessNotes": "Opened on 2026-12-01; ratification list read in the page text."
+  }
+ ],
+ "items": [
+  {
+   "id": "phys-shortest-attosecond-pulse-2026",
+   "labelEn": "Shortest isolated attosecond light pulse reported (2026)",
+   "labelFr": "Plus courte impulsion de lumière attoseconde isolée publiée (2026)",
+   "domain": "physics",
+   "quantityKind": "duration",
+   "value": 18,
+   "unit": "as",
+   "low": null,
+   "high": null,
+   "conditions": "Isolated extreme-ultraviolet pulse from high-order harmonic generation driven by a post-compressed ytterbium laser (Kansas State University and co-authors). Shorter than the atomic unit of time (about 24 as). Record as reported by the authors in 2026.",
+   "conditionsFr": "Impulsion isolée d’ultraviolet extrême produite par génération d’harmoniques d’ordre élevé à partir d’un laser à ytterbium post-comprimé (Kansas State University et co-auteurs). Plus courte que l’unité atomique de temps (environ 24 as). Record tel que publié par les auteurs en 2026.",
+   "provenanceType": "measured",
+   "protocol": "Isolated attosecond pulses characterised by the authors' attosecond metrology after high-order harmonic generation driven by a post-compressed Yb laser; duration as stated in the article title and by the authors.",
+   "calculation": null,
+   "sourceId": "src-gao-2026-ncomms-18as",
+   "locator": "Article title (Crossref record)",
+   "quote": "pulses reaching 18 attoseconds",
+   "era": "2026",
+   "confidenceNotes": "Duration read in the title (publisher page not opened: login redirect). A 19.2 as soft X-ray pulse was reported by ICFO in November 2025 (Ultrafast Science). Records in this field move quickly; the 43 as pulse of 2017 stays in the atlas as an earlier step."
+  },
+  {
+   "id": "bio-earliest-homo-erectus-cranium",
+   "labelEn": "Time since the oldest known Homo erectus cranium (DNH 134, Drimolen, South Africa)",
+   "labelFr": "Temps écoulé depuis le plus ancien crâne connu d’Homo erectus (DNH 134, Drimolen, Afrique du Sud)",
+   "domain": "biology",
+   "quantityKind": "duration",
+   "value": 2040000,
+   "unit": "a",
+   "low": 1950000,
+   "high": 2040000,
+   "conditions": "Age of the deposit holding DNH 134, the oldest known cranium clearly related to Homo erectus, dated to about 2.04 to 1.95 million years ago. The value is the oldest end of the dated range.",
+   "conditionsFr": "Âge du dépôt contenant DNH 134, le plus ancien crâne présentant des affinités nettes avec Homo erectus, daté d’environ 2,04 à 1,95 millions d’années. La valeur est l’extrémité la plus ancienne de l’intervalle daté.",
+   "provenanceType": "documented",
+   "calculation": null,
+   "sourceId": "src-herries-2020-science-drimolen",
+   "locator": "Abstract (PubMed)",
+   "quote": "At ~2.04 million to 1.95 million years old, DNH 152 represents the earliest definitive occurrence of Paranthropus robustus, and DNH 134 represents the earliest occurrence of a cranium with clear affinities to Homo erectus",
+   "era": "2020",
+   "confidenceNotes": "Primary peer-reviewed dating (combined methods). Complements the Smithsonian summary value (about 1.89 Ma), which describes the species' time range rather than its oldest fossil."
+  },
+  {
+   "id": "day-marathon-world-record-men",
+   "labelEn": "Men's marathon world record",
+   "labelFr": "Record du monde du marathon masculin",
+   "domain": "everyday",
+   "quantityKind": "duration",
+   "value": 7170,
+   "unit": "s",
+   "low": null,
+   "high": null,
+   "conditions": "1:59:30 by Sabastian Sawe, London, 26 April 2026; ratified as the world record by World Athletics (announced 23 July 2026). Shown in seconds.",
+   "conditionsFr": "1 h 59 min 30 s par Sabastian Sawe, Londres, 26 avril 2026 ; homologué comme record du monde par World Athletics (annonce du 23 juillet 2026). Exprimé en secondes.",
+   "provenanceType": "documented",
+   "calculation": null,
+   "sourceId": "src-wa-ratified-records-2026-07",
+   "locator": "Ratified records list, men's marathon",
+   "quote": "1:59:30 Sabastian Sawe (KEN) London, 26 April 2026",
+   "era": "2026",
+   "confidenceNotes": "Ratified mark converted to seconds (unit conversion). Supersedes the earlier entry for the fastest marathon, which predated the ratification."
+  }
+ ]
+}

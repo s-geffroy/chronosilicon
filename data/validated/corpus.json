@@ -1,15 +1,16 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+2e1f4a420afc",
+  "corpusVersion": "0.3.0+85ad4c2e68d6",
   "inputs": {
-    "data/sources/sources.json": "88a09e1b379d240f0215e685adda80638eadb662ff13e2b30d0a4950a9cfe473",
-    "data/curated/phenomena.json": "28a0525598faa0dbc55b2092a59d2e1aad13efbb5d86a802ec966bd3f2608952",
-    "data/curated/measurements.json": "a5b0453270283be91e50b022f9dac896f7239384f44287c37b9365b644cf337d",
+    "data/sources/sources.json": "4eb4cf9a3d3aca4e17a9d66a1f7ce53e671a2261796d8165b00b2e1678b25d51",
+    "data/curated/phenomena.json": "0bf410d78e7947e2aabd31a64fe4401414fd06cb3b9a7e5633355adedcc98119",
+    "data/curated/measurements.json": "39b557f1015ad1a9e847427c7668f24c11530714e88081e3818d4193a31ca9b8",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
     "data/curated/observers.json": "16d7b09cf5d838bfe153241917bbf4054df8f57f3a7a354d4638a0bdb20b55bd",
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
-    "data/publication/text-decisions.json": "1548f882cde55381d28595733860969f79fc0d8e44fce8dc15e9c6ea92048f0f",
-    "data/editorial/universes.json": "99b9ccff8cb0e06a14fae667437cc846bd446d969de49d1799a501de014c533a"
+    "data/publication/text-decisions.json": "2e7970ba31de473fbdd2e78478e70fcf1937cc66da92bbdff590ee6522d70cc6",
+    "data/editorial/universes.json": "99b9ccff8cb0e06a14fae667437cc846bd446d969de49d1799a501de014c533a",
+    "data/editorial/ranges.json": "c359398eb96001e4b38c4b904fae7029c97fb39a853d85d3b2f1df8d1713d0c0"
   },
   "phenomena": [
     {
@@ -3579,19 +3580,6 @@
       ]
     },
     {
-      "id": "day-marathon-best-men",
-      "domain": "everyday",
-      "quantityKind": "duration",
-      "label": {
-        "fr": "Marathon masculin le plus rapide",
-        "en": "Fastest men's marathon"
-      },
-      "description": null,
-      "universes": [
-        "everyday"
-      ]
-    },
-    {
       "id": "day-handwashing",
       "domain": "everyday",
       "quantityKind": "duration",
@@ -3878,8 +3866,8 @@
       "domain": "physics",
       "quantityKind": "duration",
       "label": {
-        "fr": "Plus courte impulsion de lumière attoseconde isolée mesurée (record annoncé en 2017)",
-        "en": "Shortest isolated attosecond light pulse measured (record reported in 2017)"
+        "fr": "Impulsion de lumière attoseconde record en 2017 (ETH Zurich)",
+        "en": "Attosecond light pulse that set the record in 2017 (ETH Zurich)"
       },
       "description": null,
       "universes": [
@@ -4183,8 +4171,8 @@
       "domain": "cognition",
       "quantityKind": "duration",
       "label": {
-        "fr": "Durée d'un souvenir à court terme sans répétition mentale",
-        "en": "How long a short-term memory lasts without rehearsal"
+        "fr": "Mémoire à court terme sans répétition : rappel tombé à environ 10 % après 18 s (Peterson et Peterson, 1959)",
+        "en": "Short-term memory without rehearsal: recall down to about 10% after 18 s (Peterson & Peterson, 1959)"
       },
       "description": null,
       "universes": [
@@ -4357,8 +4345,8 @@
       "domain": "everyday",
       "quantityKind": "duration",
       "label": {
-        "fr": "Durée minimale de l'année scolaire en France",
-        "en": "Minimum length of the school year in France"
+        "fr": "Durée minimale de l’année scolaire en France (36 semaines, comptées en jours calendaires)",
+        "en": "Minimum length of the school year in France (36 weeks, counted in calendar days)"
       },
       "description": null,
       "universes": [
@@ -4493,8 +4481,8 @@
       "domain": "biology",
       "quantityKind": "duration",
       "label": {
-        "fr": "Temps écoulé depuis les premiers Homo erectus",
-        "en": "Time since the earliest Homo erectus"
+        "fr": "Temps écoulé depuis le début de la période d’Homo erectus selon la Smithsonian",
+        "en": "Time since the start of the Homo erectus time range, according to the Smithsonian"
       },
       "description": null,
       "universes": [
@@ -4662,6 +4650,45 @@
       "description": null,
       "universes": [
         "transport",
+        "everyday"
+      ]
+    },
+    {
+      "id": "phys-shortest-attosecond-pulse-2026",
+      "domain": "physics",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Plus courte impulsion de lumière attoseconde isolée publiée (2026)",
+        "en": "Shortest isolated attosecond light pulse reported (2026)"
+      },
+      "description": null,
+      "universes": [
+        "physics"
+      ]
+    },
+    {
+      "id": "bio-earliest-homo-erectus-cranium",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps écoulé depuis le plus ancien crâne connu d’Homo erectus (DNH 134, Drimolen, Afrique du Sud)",
+        "en": "Time since the oldest known Homo erectus cranium (DNH 134, Drimolen, South Africa)"
+      },
+      "description": null,
+      "universes": [
+        "biology"
+      ]
+    },
+    {
+      "id": "day-marathon-world-record-men",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Record du monde du marathon masculin",
+        "en": "Men's marathon world record"
+      },
+      "description": null,
+      "universes": [
         "everyday"
       ]
     }
@@ -4933,7 +4960,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published"
     },
     {
       "id": "earth-moon-light-time-one-way-m1",
@@ -4975,7 +5004,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published"
     },
     {
       "id": "earth-mars-distance-min-m1",
@@ -5289,7 +5320,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "tcp-max-rto-floor-m1",
@@ -5325,7 +5358,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "tcp-rto-after-syn-timeout-m1",
@@ -5433,7 +5468,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "nr-urllc-user-plane-latency-target-m1",
@@ -5633,7 +5670,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "ethernet-min-frame-size-m1",
@@ -6305,7 +6344,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "median"
     },
     {
       "id": "human-stylus-latency-jnd-small-box-m1",
@@ -6346,7 +6387,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "median"
     },
     {
       "id": "human-stylus-latency-jnd-scribbling-m1",
@@ -6386,7 +6429,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "median"
     },
     {
       "id": "intel-skylake-client-l1d-latency-m1",
@@ -6667,7 +6712,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "lower-bound"
     },
     {
       "id": "intel-sandybridge-other-core-dirty-hit-m1",
@@ -6869,7 +6916,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound"
     },
     {
       "id": "intel-sandybridge-c1-exit-latency-m1",
@@ -6949,7 +6998,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound"
     },
     {
       "id": "amd-zen4-l2-load-to-use-m1",
@@ -6989,7 +7040,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "amd-zen4-l3-load-to-use-m1",
@@ -7069,7 +7122,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "amd-zen5-l2-load-to-use-m1",
@@ -7109,7 +7164,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "amd-zen5-l3-load-to-use-m1",
@@ -7270,7 +7327,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "lower-bound"
     },
     {
       "id": "x86-div-r64-latency-skylake-m1",
@@ -7310,7 +7369,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "published"
     },
     {
       "id": "x86-div-r64-latency-zen4-m1",
@@ -7350,7 +7411,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "lower-bound"
     },
     {
       "id": "intel-core-i9-14900k-max-turbo-m1",
@@ -7866,7 +7929,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "published"
     },
     {
       "id": "linux-tick-period-hz1000-m1",
@@ -8135,7 +8200,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "published"
     },
     {
       "id": "pcie4-lane-rate-m1",
@@ -8256,7 +8323,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "pcie6-lane-rate-m1",
@@ -8337,7 +8406,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "cxl3-data-rate-m1",
@@ -8578,7 +8649,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "usb-fs-frame-m1",
@@ -8698,7 +8771,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "usb-ls-interrupt-min-period-m1",
@@ -8738,7 +8813,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "usb-fs-max-polling-rate-m1",
@@ -8828,7 +8905,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "hdmi-8k60-refresh-m1",
@@ -9406,7 +9485,7 @@
       "value": 2000,
       "unit": "ms",
       "low": null,
-      "high": null,
+      "high": 2000,
       "conditions": {
         "fr": "MLPerf Inference, suite Datacenter, division Closed, catégorie Conversational ; TTFT = délai du premier jeton ; borne au 99e centile, critère de validité et non mesure (règles au commit ff7edba, 2026-08-20).",
         "en": "MLPerf Inference, Datacenter suite, Closed division, Conversational category; TTFT = time to first token; 99th-percentile bound, a pass/fail limit, not a measurement (rules at commit ff7edba, 2026-08-20)."
@@ -9424,16 +9503,18 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-26-C_storage_interconnect_gpu_ai.json#mlperf-llama2-70b-server-ttft",
-      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release.",
+      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a pass/fail limit is an upper bound: encoded as high = value so the interface shows \"≤\".",
       "quantityKind": "duration",
       "valueSI": 2,
       "lowSI": null,
-      "highSI": null,
+      "highSI": 2,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "mlperf-llama2-70b-server-tpot-m1",
@@ -9442,7 +9523,7 @@
       "value": 200,
       "unit": "ms",
       "low": null,
-      "high": null,
+      "high": 200,
       "conditions": {
         "fr": "MLPerf Inference, suite Datacenter, division Closed, catégorie Conversational ; TPOT = intervalle moyen entre jetons générés ; borne au 99e centile, critère de validité et non mesure (règles au commit ff7edba, 2026-08-20).",
         "en": "MLPerf Inference, Datacenter suite, Closed division, Conversational category; TPOT = average interval between generated tokens; 99th-percentile bound, a pass/fail limit, not a measurement (rules at commit ff7edba, 2026-08-20)."
@@ -9460,16 +9541,18 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-26-C_storage_interconnect_gpu_ai.json#mlperf-llama2-70b-server-tpot",
-      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release.",
+      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a pass/fail limit is an upper bound: encoded as high = value so the interface shows \"≤\".",
       "quantityKind": "duration",
       "valueSI": 0.2,
       "lowSI": null,
-      "highSI": null,
+      "highSI": 0.2,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "mlperf-llama2-70b-interactive-ttft-m1",
@@ -9478,7 +9561,7 @@
       "value": 450,
       "unit": "ms",
       "low": null,
-      "high": null,
+      "high": 450,
       "conditions": {
         "fr": "MLPerf Inference, suite Datacenter, division Closed, catégorie Interactive ; TTFT = délai du premier jeton ; borne au 99e centile, critère de validité et non mesure (règles au commit ff7edba, 2026-08-20).",
         "en": "MLPerf Inference, Datacenter suite, Closed division, Interactive category; TTFT = time to first token; 99th-percentile bound, a pass/fail limit, not a measurement (rules at commit ff7edba, 2026-08-20)."
@@ -9496,16 +9579,18 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-26-C_storage_interconnect_gpu_ai.json#mlperf-llama2-70b-interactive-ttft",
-      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release.",
+      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a pass/fail limit is an upper bound: encoded as high = value so the interface shows \"≤\".",
       "quantityKind": "duration",
       "valueSI": 0.45,
       "lowSI": null,
-      "highSI": null,
+      "highSI": 0.45,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "mlperf-llama2-70b-interactive-tpot-m1",
@@ -9514,7 +9599,7 @@
       "value": 40,
       "unit": "ms",
       "low": null,
-      "high": null,
+      "high": 40,
       "conditions": {
         "fr": "MLPerf Inference, suite Datacenter, division Closed, catégorie Interactive ; TPOT = intervalle moyen entre jetons générés ; borne au 99e centile, critère de validité et non mesure (règles au commit ff7edba, 2026-08-20).",
         "en": "MLPerf Inference, Datacenter suite, Closed division, Interactive category; TPOT = average interval between generated tokens; 99th-percentile bound, a pass/fail limit, not a measurement (rules at commit ff7edba, 2026-08-20)."
@@ -9532,16 +9617,18 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-26-C_storage_interconnect_gpu_ai.json#mlperf-llama2-70b-interactive-tpot",
-      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release.",
+      "notes": "Rules evolve per round; values read on master at commit ff7edba (2026-08-20). Era = rules version date, not model release. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a pass/fail limit is an upper bound: encoded as high = value so the interface shows \"≤\".",
       "quantityKind": "duration",
       "valueSI": 0.04,
       "lowSI": null,
-      "highSI": null,
+      "highSI": 0.04,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "exos-x20-spindle-frequency-m1",
@@ -9797,7 +9884,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "solidigm-p5620-qd1-write-p999999-m1",
@@ -9963,7 +10052,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "rounding",
+      "centralKind": "published"
     },
     {
       "id": "ihp-sg13g2-hbt-ft-m1",
@@ -10125,7 +10216,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "ngc-inp-hemt-25nm-fmax-m1",
@@ -10555,7 +10648,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "imec-stt-mram-min-pulse-m1",
@@ -11103,7 +11198,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "ntp-lan-typical-accuracy-m1",
@@ -11143,7 +11240,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "wifi7-max-throughput-m1",
@@ -11183,7 +11282,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "ble-min-connection-interval-m1",
@@ -11984,7 +12085,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound"
     },
     {
       "id": "arm-cortex-a520-l2-hit-latency-m1",
@@ -11995,8 +12098,8 @@
       "low": 10,
       "high": 12,
       "conditions": {
-        "fr": "Arm Cortex-A520 (r0p1) ; 10 cycles dans le meilleur cas, 11 à 12 cycles dans le cas normal ; la valeur 11 est le bas de la plage du cas normal.",
-        "en": "Arm Cortex-A520 (r0p1); 10 cycles best case, 11-12 cycles normal case; the value 11 is the low end of the normal-case range."
+        "fr": "Arm Cortex-A520 (r0p1) ; 10 cycles dans le meilleur cas, 11 à 12 cycles dans le cas normal ; la valeur 12 est le haut de la plage du cas normal (même règle que pour le L1).",
+        "en": "Arm Cortex-A520 (r0p1); 10 cycles best case, 11-12 cycles normal case; the value 12 is the top of the normal-case range (same rule as for L1)."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -12011,7 +12114,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-26b-B_cpu_memory_os_hpc_history.json#arm-cortex-a520-l2-hit-latency",
-      "notes": "Central value 11 chosen by the extractor inside the stated 11-12 normal range; low/high carry the full 10-12 range. L2 configuration (size, shared or not) not stated in the table. | Verifier: Point chosen in a range; this is stated in conditions, and low/high (10/12) are given. | Decision: Same selection rule as L1 (top of the normal case): 12 cycles, published range 10–12 (lot-2 review m9).",
+      "notes": "Central value 11 chosen by the extractor inside the stated 11-12 normal range; low/high carry the full 10-12 range. L2 configuration (size, shared or not) not stated in the table. | Verifier: Point chosen in a range; this is stated in conditions, and low/high (10/12) are given. | Decision: Same selection rule as L1 (top of the normal case): 12 cycles, published range 10–12 (lot-2 review m9). Review 2026-12-01: conditions updated, they still described the value as 11.",
       "quantityKind": "cycle_count",
       "valueSI": 12,
       "lowSI": 10,
@@ -12024,7 +12127,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound"
     },
     {
       "id": "intel-8080-initial-clock-m1",
@@ -12344,7 +12449,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "hbm3e-micron-stack-bandwidth-m1",
@@ -12384,7 +12491,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "hbm3e-micron-pin-speed-m1",
@@ -12425,7 +12534,9 @@
           "conditions.fr",
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "hbm3e-samsung-12h-stack-bandwidth-m1",
@@ -12465,7 +12576,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "hbm3-samsung-stack-bandwidth-m1",
@@ -12505,7 +12618,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "lpddr5x-samsung-pin-speed-m1",
@@ -12546,7 +12661,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "linux-kpti-entry-exit-cost-haswell-m1",
@@ -12588,7 +12705,9 @@
           "conditions.en",
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "linux-kernel-entry-exit-no-kpti-haswell-m1",
@@ -12628,7 +12747,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "linux-retpoline-indirect-branch-cost-m1",
@@ -12748,7 +12869,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "solidigm-ps1010-random-read-latency-m1",
@@ -14084,7 +14207,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "android-low-latency-rtl-max-m1",
@@ -14124,7 +14249,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "audio-sample-rate-44100-m1",
@@ -14245,7 +14372,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "vesa-adaptivesync-display240-tier-m1",
@@ -14330,7 +14459,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "frame-time-240hz-m1",
@@ -14415,7 +14546,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "hdmi21-max-bandwidth-m1",
@@ -14455,7 +14588,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "phys-planck-time-m1",
@@ -14466,8 +14601,8 @@
       "low": null,
       "high": null,
       "conditions": {
-        "fr": "Unité de temps naturelle construite à partir des constantes fondamentales (racine de ħG/c⁵) ; échelle en dessous de laquelle la physique actuelle ne sait plus décrire le temps. Ce n'est pas un événement observé.",
-        "en": "Natural unit of time built from fundamental constants (sqrt(hbar G / c^5)); the scale below which current physics cannot describe time. Not an observed event."
+        "fr": "Unité de temps naturelle construite à partir des constantes fondamentales (racine de ħG/c⁵). Échelle à laquelle les effets quantiques de la gravité devraient devenir importants ; aucune théorie établie ne décrit le temps à cette échelle. Ce n’est pas un événement observé.",
+        "en": "Natural unit of time built from fundamental constants (sqrt(hbar G / c^5)). The scale at which quantum effects of gravity are expected to matter; no established theory describes time at this scale. Not an observed event."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -14482,7 +14617,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-A_astronomy_physics.json#phys-planck-time",
-      "notes": "CODATA 2022 recommended value. Standard uncertainty 0.000 060 x 10^-44 s, relative standard uncertainty 1.1 x 10^-5 (dominated by the uncertainty of G). Derived constant, not a measured duration of any process.",
+      "notes": "CODATA 2022 recommended value. Standard uncertainty 0.000 060 x 10^-44 s, relative standard uncertainty 1.1 x 10^-5 (dominated by the uncertainty of G). Derived constant, not a measured duration of any process. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the wording presented a popular simplification as a fact.",
       "quantityKind": "duration",
       "valueSI": 5.391247e-44,
       "lowSI": null,
@@ -14546,8 +14681,8 @@
       "low": null,
       "high": null,
       "conditions": {
-        "fr": "Durée de vie moyenne d'un neutron hors d'un noyau atomique avant sa désintégration en proton, électron et antineutrino (environ un quart d'heure). Les neutrons liés dans des noyaux stables ne se désintègrent pas.",
-        "en": "Average lifetime of a neutron outside an atomic nucleus before it decays into a proton, an electron and an antineutrino (about a quarter of an hour). Neutrons bound in stable nuclei do not decay."
+        "fr": "Durée de vie moyenne d’un neutron hors d’un noyau atomique avant sa désintégration en proton, électron et antineutrino (environ un quart d’heure). Moyenne mondiale ; les mesures par faisceau et par neutrons piégés ne s’accordent pas (énigme dite de la durée de vie du neutron). Les neutrons liés dans des noyaux stables ne se désintègrent pas.",
+        "en": "Average lifetime of a neutron outside an atomic nucleus before it decays into a proton, an electron and an antineutrino (about a quarter of an hour). World average; beam and trapped-neutron measurements disagree (the so-called neutron lifetime puzzle). Neutrons bound in stable nuclei do not decay."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -14562,7 +14697,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-A_astronomy_physics.json#phys-free-neutron-mean-lifetime",
-      "notes": "PDG 2024 average, uncertainty ±0.5 s already inflated by scale factor S = 1.8, which PDG uses when input measurements are mutually inconsistent. The measurements of this quantity are known to disagree between experimental methods (the 'neutron lifetime puzzle'); the size of that discrepancy was not sourced here, so treat the last digit with caution. | Maintainer curation 2026-11-27: reference value restated by the source, no protocol published there: classified documented.",
+      "notes": "PDG 2024 average, uncertainty ±0.5 s already inflated by scale factor S = 1.8, which PDG uses when input measurements are mutually inconsistent. The measurements of this quantity are known to disagree between experimental methods (the 'neutron lifetime puzzle'); the size of that discrepancy was not sourced here, so treat the last digit with caution. | Maintainer curation 2026-11-27: reference value restated by the source, no protocol published there: classified documented. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the disagreement between measurement methods was only in the English notes.",
       "quantityKind": "duration",
       "valueSI": 878.4,
       "lowSI": null,
@@ -15038,8 +15173,8 @@
       "low": 0.6,
       "high": 1,
       "conditions": {
-        "fr": "Adulte au repos. Calculé à partir de la fréquence cardiaque normale au repos (60 à 100 battements par minute) : 100 bpm donnent 0,6 s, 60 bpm donnent 1 s.",
-        "en": "Resting adult. Calculated from the normal resting heart rate range of 60-100 beats per minute: 100 bpm gives 0.6 s and 60 bpm gives 1 s."
+        "fr": "Adulte au repos. Calculé à partir de la fréquence cardiaque normale au repos (60 à 100 battements par minute) : 100 bpm donnent 0,6 s, 60 bpm donnent 1 s. Valeur affichée : 80 bpm, milieu de la plage de fréquence, soit 0,75 s (ce n’est pas le milieu de la plage des durées).",
+        "en": "Resting adult. Calculated from the normal resting heart rate range of 60-100 beats per minute: 100 bpm gives 0.6 s and 60 bpm gives 1 s. Value shown: 80 bpm, the middle of the rate range, i.e. 0.75 s (not the middle of the range of durations)."
       },
       "protocol": null,
       "provenanceType": "illustrative",
@@ -15054,7 +15189,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-B_biology_physiology.json#physio-heartbeat-interval",
-      "notes": "The 60-100 bpm range is the textbook definition of a normal adult resting rate (below 60 is bradycardia, above 100 tachycardia, same page). Newborn resting rates may be 120 bpm (same page). The 0.75 s central value is the midpoint of the range, not a measured mean. MedlinePlus gives the same range but its ADAM content forbids AI reuse, so it was not used. | Maintainer curation 2026-11-27: typical value = middle of the range published by the source; shown as illustrative with that range.",
+      "notes": "The 60-100 bpm range is the textbook definition of a normal adult resting rate (below 60 is bradycardia, above 100 tachycardia, same page). Newborn resting rates may be 120 bpm (same page). The 0.75 s central value is the midpoint of the range, not a measured mean. MedlinePlus gives the same range but its ADAM content forbids AI reuse, so it was not used. | Maintainer curation 2026-11-27: typical value = middle of the range published by the source; shown as illustrative with that range. | Decision: Review 2026-12-01: the central value is the middle of the rate range, not of the duration range; said in the conditions.",
       "quantityKind": "duration",
       "valueSI": 0.75,
       "lowSI": 0.6,
@@ -15067,7 +15202,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "physio-breath-interval-m1",
@@ -15078,8 +15215,8 @@
       "low": 3.33,
       "high": 5,
       "conditions": {
-        "fr": "Adulte ou adolescent au repos. Calculé à partir de la fréquence respiratoire normale au repos (12 à 18 respirations par minute) : 18/min donnent environ 3,3 s par respiration, 12/min donnent 5 s.",
-        "en": "Resting adult or adolescent. Calculated from the normal resting rate of 12-18 breaths per minute: 18/min gives about 3.3 s per breath and 12/min gives 5 s."
+        "fr": "Adulte ou adolescent au repos. Calculé à partir de la fréquence respiratoire normale au repos (12 à 18 respirations par minute) : 18/min donnent environ 3,3 s par respiration, 12/min donnent 5 s. Valeur affichée : 15/min, milieu de la plage de fréquence, soit 4 s.",
+        "en": "Resting adult or adolescent. Calculated from the normal resting rate of 12-18 breaths per minute: 18/min gives about 3.3 s per breath and 12/min gives 5 s. Value shown: 15/min, the middle of the rate range, i.e. 4 s."
       },
       "protocol": null,
       "provenanceType": "illustrative",
@@ -15094,7 +15231,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-B_biology_physiology.json#physio-breath-interval",
-      "notes": "Textbook reference range. Infants breathe 30-60 times per minute (same page). The central value is the midpoint of the range, not a measured mean. | Maintainer curation 2026-11-27: typical value = middle of the range published by the source; shown as illustrative with that range.",
+      "notes": "Textbook reference range. Infants breathe 30-60 times per minute (same page). The central value is the midpoint of the range, not a measured mean. | Maintainer curation 2026-11-27: typical value = middle of the range published by the source; shown as illustrative with that range. | Decision: Review 2026-12-01: the central value is the middle of the rate range, not of the duration range; said in the conditions.",
       "quantityKind": "duration",
       "valueSI": 4,
       "lowSI": 3.33,
@@ -15107,7 +15244,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "physio-mayfly-dolania-adult-m1",
@@ -15148,7 +15287,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "bio-ecoli-doubling-lab-m1",
@@ -15256,7 +15397,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "physio-circadian-period-m1",
@@ -15337,7 +15480,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "mean"
     },
     {
       "id": "physio-gestation-length-m1",
@@ -15569,7 +15714,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "rounding",
+      "centralKind": "upper-bound"
     },
     {
       "id": "ind-concrete-28-day-test-age-m1",
@@ -15647,7 +15794,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "ind-new-drug-development-m1",
@@ -15683,7 +15832,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "day-football-match-m1",
@@ -15766,46 +15917,6 @@
       }
     },
     {
-      "id": "day-marathon-best-men-m1",
-      "phenomenonId": "day-marathon-best-men",
-      "configuration": null,
-      "value": 7170,
-      "unit": "s",
-      "low": null,
-      "high": null,
-      "conditions": {
-        "fr": "1 h 59 min 30 s par Sabastian Kimaru Sawe, Londres, 26 avril 2026. Exprimé en secondes.",
-        "en": "1:59:30 by Sabastian Kimaru Sawe, London, 26 April 2026. Shown in seconds (1 h 59 min 30 s)."
-      },
-      "protocol": null,
-      "provenanceType": "documented",
-      "verificationStatus": "qualified",
-      "sourceIds": [
-        "src-wa-marathon-men"
-      ],
-      "locator": "All-time top list, rank 1",
-      "quote": null,
-      "era": 2026,
-      "uncertainty": null,
-      "statistics": null,
-      "calculation": null,
-      "rawRef": "data/raw/m00-2026-11-27-R1-C_industry_everyday.json#day-marathon-best-men",
-      "notes": "Measured mark converted to seconds. Top of the all-time list; whether it is already ratified as the world record was not confirmed (the world-records page rendered empty). Label it 'fastest' rather than 'world record' until ratification is checked. | Maintainer curation 2026-11-27: 1:59:30 converted to seconds (unit conversion, not a calculation).",
-      "quantityKind": "duration",
-      "valueSI": 7170,
-      "lowSI": null,
-      "highSI": null,
-      "quantilesSI": null,
-      "uncertaintySI": null,
-      "excerpt": {
-        "status": "withheld",
-        "reason": "redistribution-not-established",
-        "redacted": [
-          "quote"
-        ]
-      }
-    },
-    {
       "id": "day-handwashing-m1",
       "phenomenonId": "day-handwashing",
       "configuration": null,
@@ -15839,7 +15950,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "day-tooth-brushing-m1",
@@ -15959,7 +16072,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "published"
     },
     {
       "id": "day-legal-work-week-france-m1",
@@ -16067,7 +16182,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "nat-old-faithful-interval-m1",
@@ -16103,7 +16220,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "variability",
+      "centralKind": "median"
     },
     {
       "id": "nat-old-faithful-eruption-m1",
@@ -16139,7 +16258,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "nat-longest-tropical-cyclone-freddy-m1",
@@ -16186,8 +16307,8 @@
       "low": null,
       "high": null,
       "conditions": {
-        "fr": "Pin Bristlecone du Grand Bassin « Mathusalem », White Mountains, Californie ; âge obtenu par comptage des cernes d'une carotte prélevée en 1957, tel qu'indiqué par le NPS (la page ne précise pas l'année de référence).",
-        "en": "Great Basin bristlecone pine 'Methuselah', White Mountains, California; age from tree-ring count of a core taken in 1957, as stated by NPS (the page does not say for which year the age is given)."
+        "fr": "Pin Bristlecone du Grand Bassin « Mathusalem », White Mountains, Californie ; âge obtenu par comptage des cernes d’une carotte prélevée en 1957, tel qu’indiqué par le NPS (la page ne précise pas l’année de référence). Les derniers chiffres sont incertains : d’autres sources donnent un âge différent d’environ un siècle.",
+        "en": "Great Basin bristlecone pine “Methuselah”, White Mountains, California; age from a ring count on a core taken in 1957, as given by the NPS (the page does not state the reference year). The last digits are uncertain: other sources differ by about a century."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -16202,7 +16323,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-D_nature_transport.json#nat-methuselah-age",
-      "notes": "Uncertain reference year: the 1957 core date is not stated on this page (it comes from other sources). Other sources give 4,789 (USDA, page returned 403, not opened) to about 4,850 years (age updated to the current year). Order of magnitude solid; last digits not.",
+      "notes": "Uncertain reference year: the 1957 core date is not stated on this page (it comes from other sources). Other sources give 4,789 (USDA, page returned 403, not opened) to about 4,850 years (age updated to the current year). Order of magnitude solid; last digits not. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the last digits are not reliable (the 1957 count was not reproduced; other sources differ by about a century); said in the conditions, in both languages.",
       "quantityKind": "duration",
       "valueSI": 150371964000,
       "lowSI": null,
@@ -16283,7 +16404,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "nat-hummingbird-heartbeat-m1",
@@ -16360,7 +16483,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "trans-iss-orbit-m1",
@@ -16472,7 +16597,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound"
     },
     {
       "id": "trans-tgv-paris-lyon-m1",
@@ -16508,7 +16635,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "lower-bound"
     },
     {
       "id": "trans-paris-metro-14-headway-m1",
@@ -16603,8 +16732,8 @@
         "fr": "Impulsion de rayons X mous produite par un laser infrarouge moyen de deux cycles, mesurée par « streaking » attoseconde (ETH Zurich). La plage correspond à l’incertitude annoncée de ±1 as.",
         "en": "Soft-X-ray pulse produced from a two-cycle mid-infrared laser, measured by attosecond streaking (ETH Zurich). Range is the stated ±1 as uncertainty."
       },
-      "protocol": null,
-      "provenanceType": "documented",
+      "protocol": "Attosecond streaking measurement of an isolated soft X-ray pulse generated from a two-cycle mid-infrared laser (ETH Zurich); duration retrieved from the streaking traces, ±1 as as stated by the authors.",
+      "provenanceType": "measured",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-gaumnitz-2017-oe"
@@ -16612,24 +16741,40 @@
       "locator": "Abstract",
       "quote": null,
       "era": 2017,
-      "uncertainty": null,
+      "uncertainty": {
+        "type": "unspecified-plus-minus",
+        "value": 1,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": null,
+        "statement": null,
+        "locator": "Abstract"
+      },
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-E_chemistry_ultrafast.json#phys-shortest-attosecond-pulse-2017",
-      "notes": "Primary peer-reviewed measurement. 'Record' is as claimed in 2017; I did not verify whether a shorter isolated pulse has been reported since. Value read in the abstract (publisher page blocked by CAPTCHA).",
+      "notes": "Primary peer-reviewed measurement. 'Record' is as claimed in 2017; I did not verify whether a shorter isolated pulse has been reported since. Value read in the abstract (publisher page blocked by CAPTCHA). | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): no longer the record (18 as published in 2026, phys-shortest-attosecond-pulse-2026): relabelled as the 2017 record, an earlier step. The value is a peer-reviewed streaking measurement, so its provenance is measured. The published ± is recorded as a structured uncertainty of unstated nature (ADR-0009); low/high keep the same span.",
       "quantityKind": "duration",
       "valueSI": 4.300000000000001e-17,
       "lowSI": 4.2000000000000005e-17,
       "highSI": 4.4000000000000006e-17,
       "quantilesSI": null,
-      "uncertaintySI": null,
+      "uncertaintySI": {
+        "value": 1e-18,
+        "low": null,
+        "high": null
+      },
       "excerpt": {
         "status": "withheld",
         "reason": "redistribution-not-established",
         "redacted": [
-          "quote"
+          "quote",
+          "uncertainty.statement"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "published"
     },
     {
       "id": "phys-first-isolated-attosecond-pulse-2001-m1",
@@ -16836,7 +16981,9 @@
           "quote",
           "notes"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound"
     },
     {
       "id": "chem-broken-hydrogen-bond-water-m1",
@@ -16876,7 +17023,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound"
     },
     {
       "id": "chem-icn-bond-breaking-m1",
@@ -17037,7 +17186,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "chem-median-enzyme-turnover-m1",
@@ -17207,7 +17358,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "published"
     },
     {
       "id": "geo-mesozoic-duration-m1",
@@ -17218,8 +17371,8 @@
       "low": 185878000,
       "high": 185926000,
       "conditions": {
-        "fr": "De la base du Trias (251,902 ± 0,024 Ma) à la base du Paléogène (66,00 Ma), charte de l'ICS v2026/06.",
-        "en": "From the base of the Triassic (251.902 ± 0.024 Ma) to the base of the Paleogene (66.00 Ma), ICS chart v2026/06."
+        "fr": "De la base du Trias (251,902 ± 0,024 Ma) à la base du Paléogène (66,00 Ma), charte de l’ICS v2026/06. La plage ne reflète que l’incertitude de la base du Trias : la charte ne donne pas celle de 66,00 Ma, et l’incertitude réelle est plus grande.",
+        "en": "From the base of the Triassic (251.902 ± 0.024 Ma) to the base of the Paleogene (66.00 Ma), ICS chart v2026/06. The range reflects only the uncertainty of the base of the Triassic: the chart gives none for 66.00 Ma, so the true uncertainty is larger."
       },
       "protocol": null,
       "provenanceType": "calculated",
@@ -17239,7 +17392,7 @@
         ]
       },
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#geo-mesozoic-duration",
-      "notes": "The range is narrow only because the chart gives no uncertainty for 66.00 Ma; the true uncertainty is larger. Display as about 186 million years.",
+      "notes": "The range is narrow only because the chart gives no uncertainty for 66.00 Ma; the true uncertainty is larger. Display as about 186 million years. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the range covers only the uncertainty of the base of the Triassic; said in both languages.",
       "quantityKind": "duration",
       "valueSI": 5866620955200000,
       "lowSI": 5865863572800000,
@@ -17252,7 +17405,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "published"
     },
     {
       "id": "geo-time-since-last-glacial-maximum-m1",
@@ -17292,7 +17447,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "geo-oldest-zircon-m1",
@@ -17306,8 +17463,8 @@
         "fr": "Âge uranium–plomb d'un grain de zircon détritique des Jack Hills (Australie-Occidentale). C'est un cristal isolé, pas une roche entière.",
         "en": "Uranium–lead age of a detrital zircon grain from the Jack Hills, Western Australia. It is a single crystal, not a whole rock."
       },
-      "protocol": null,
-      "provenanceType": "documented",
+      "protocol": "Uranium–lead dating of a single detrital zircon grain from the Jack Hills (Western Australia); age and ±8 Myr as stated by the authors.",
+      "provenanceType": "measured",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-wilde-2001-zircon"
@@ -17315,24 +17472,40 @@
       "locator": "Abstract",
       "quote": null,
       "era": 2001,
-      "uncertainty": null,
+      "uncertainty": {
+        "type": "unspecified-plus-minus",
+        "value": 8,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": null,
+        "statement": null,
+        "locator": "Abstract"
+      },
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#geo-oldest-zircon",
-      "notes": "Low/high from the stated ±8 Myr. Same abstract gives 4,030 Myr for the oldest known rock components (Acasta Gneiss, Canada). NASA Earth Observatory gives '4.4 billion years'. A 2014 atom-probe study confirming the age was not opened.",
+      "notes": "Low/high from the stated ±8 Myr. Same abstract gives 4,030 Myr for the oldest known rock components (Acasta Gneiss, Canada). NASA Earth Observatory gives '4.4 billion years'. A 2014 atom-probe study confirming the age was not opened. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a peer-reviewed measurement, so its provenance is measured (it was documented); protocol written from the record. The published ± is recorded as a structured uncertainty of unstated nature (ADR-0009); low/high keep the same span.",
       "quantityKind": "duration",
       "valueSI": 138979670400000000,
       "lowSI": 138727209600000000,
       "highSI": 139232131200000000,
       "quantilesSI": null,
-      "uncertaintySI": null,
+      "uncertaintySI": {
+        "value": 252460800,
+        "low": null,
+        "high": null
+      },
       "excerpt": {
         "status": "withheld",
         "reason": "redistribution-not-established",
         "redacted": [
-          "quote"
+          "quote",
+          "uncertainty.statement"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "published"
     },
     {
       "id": "geo-age-homo-sapiens-m1",
@@ -17346,8 +17519,8 @@
         "fr": "Âge par thermoluminescence de silex chauffés trouvés avec des restes d'Homo sapiens à Jebel Irhoud (Maroc) ; moyenne pondérée ± incertitude.",
         "en": "Thermoluminescence age of heated flint tools found with H. sapiens remains at Jebel Irhoud, Morocco (weighted average ± uncertainty)."
       },
-      "protocol": null,
-      "provenanceType": "documented",
+      "protocol": "Thermoluminescence dating of heated flint artefacts found with the Homo sapiens remains at Jebel Irhoud (Morocco); weighted average and ±34 ka as stated by the authors.",
+      "provenanceType": "measured",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-richter-2017-irhoud"
@@ -17355,24 +17528,40 @@
       "locator": "Abstract",
       "quote": null,
       "era": 2017,
-      "uncertainty": null,
+      "uncertainty": {
+        "type": "unspecified-plus-minus",
+        "value": 34,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": null,
+        "statement": null,
+        "locator": "Abstract"
+      },
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#geo-age-homo-sapiens",
-      "notes": "Low/high from ±34 ka. A tooth from the site gives 286 ± 32 ka (same abstract). Smithsonian Human Origins rounds to 'About 300,000 years ago'. Classifying these fossils as H. sapiens is debated by some researchers.",
+      "notes": "Low/high from ±34 ka. A tooth from the site gives 286 ± 32 ka (same abstract). Smithsonian Human Origins rounds to 'About 300,000 years ago'. Classifying these fossils as H. sapiens is debated by some researchers. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a peer-reviewed measurement, so its provenance is measured (it was documented); protocol written from the record. The published ± is recorded as a structured uncertainty of unstated nature (ADR-0009); low/high keep the same span.",
       "quantityKind": "duration",
       "valueSI": 9940644000000,
       "lowSI": 8867685600000,
       "highSI": 11013602400000,
       "quantilesSI": null,
-      "uncertaintySI": null,
+      "uncertaintySI": {
+        "value": 1072958400,
+        "low": null,
+        "high": null
+      },
       "excerpt": {
         "status": "withheld",
         "reason": "redistribution-not-established",
         "redacted": [
-          "quote"
+          "quote",
+          "uncertainty.statement"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "mean"
     },
     {
       "id": "geo-age-great-pyramid-m1",
@@ -17417,7 +17606,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "geo-time-since-cuneiform-m1",
@@ -17462,7 +17653,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "geo-time-since-gutenberg-bible-m1",
@@ -17539,7 +17732,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound"
     },
     {
       "id": "cog-short-term-memory-decay-m1",
@@ -17566,7 +17761,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#cog-short-term-memory-decay",
-      "notes": "Textbook account of the 1959 study; the original was not opened (paywalled). 18 s is the longest delay tested, not a measured 'lifetime'. The same page notes Keppel & Underwood (1962) attributed much of the loss to interference, not decay, and gives a general STM duration of 15 to 30 seconds. Source is CC BY-NC-SA: reference only.",
+      "notes": "Textbook account of the 1959 study; the original was not opened (paywalled). 18 s is the longest delay tested, not a measured 'lifetime'. The same page notes Keppel & Underwood (1962) attributed much of the loss to interference, not decay, and gives a general STM duration of 15 to 30 seconds. Source is CC BY-NC-SA: reference only. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): 18 s is the longest delay tested by Peterson & Peterson, not the lifetime of a memory; the label is now what was measured.",
       "quantityKind": "duration",
       "valueSI": 18,
       "lowSI": null,
@@ -17619,7 +17814,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "cog-reading-fixation-m1",
@@ -17696,7 +17893,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "median"
     },
     {
       "id": "cog-conversation-turn-gap-m1",
@@ -17710,8 +17909,8 @@
         "fr": "Écart médian entre la fin d'une question fermée et le début de la réponse, dans 10 langues (enregistrements vidéo de conversations naturelles). Bornes = plage des médianes par langue.",
         "en": "Median gap between the end of a yes/no question and the start of the answer, across 10 languages (video recordings of natural conversation). Low/high = range of the language medians."
       },
-      "protocol": null,
-      "provenanceType": "documented",
+      "protocol": "Video recordings of natural conversations in 10 languages; gap measured between the end of a yes/no question and the start of the answer; medians per language as reported by the authors.",
+      "provenanceType": "measured",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-stivers-2009-turn"
@@ -17723,7 +17922,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-11-27-R1-F_history_geology_cognition.json#cog-conversation-turn-gap",
-      "notes": "Overall mode is 0 ms; language means range from +7 ms (Japanese) to +469 ms (Danish). The popular '~200 ms' summary matches the reported mode window (0–200 ms), not the median. Question–answer pairs only.",
+      "notes": "Overall mode is 0 ms; language means range from +7 ms (Japanese) to +469 ms (Danish). The popular '~200 ms' summary matches the reported mode window (0–200 ms), not the median. Question–answer pairs only. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a peer-reviewed measurement, so its provenance is measured (it was documented); protocol written from the record.",
       "quantityKind": "duration",
       "valueSI": 0.1,
       "lowSI": 0,
@@ -17736,7 +17935,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "median"
     },
     {
       "id": "day-sleep-us-2025-m1",
@@ -17993,7 +18194,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "day-physical-activity-week-who-m1",
@@ -18033,7 +18236,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound"
     },
     {
       "id": "day-school-year-france-m1",
@@ -18048,7 +18253,7 @@
         "en": "Legal minimum of 36 weeks of school per year (Code de l'éducation, article L. 521-1), split into five work periods separated by four holiday periods. Counted here in calendar days (36 × 7)."
       },
       "protocol": null,
-      "provenanceType": "calculated",
+      "provenanceType": "conventional",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-eurydice-fr-primaire"
@@ -18065,7 +18270,7 @@
         ]
       },
       "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-school-year-france",
-      "notes": "Legal rule (conventional), converted to days. The law text on Légifrance could not be opened (Cloudflare); the wording was read on Eurydice (European Commission), consistent with National Assembly answers seen in search results (not opened). Actual school days are fewer (no school on weekends, 24 hours of teaching per week in primary school per the same page).",
+      "notes": "Legal rule (conventional), converted to days. The law text on Légifrance could not be opened (Cloudflare); the wording was read on Eurydice (European Commission), consistent with National Assembly answers seen in search results (not opened). Actual school days are fewer (no school on weekends, 24 hours of teaching per week in primary school per the same page). | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the label read as 252 school days; it is a legal minimum of 36 weeks counted in calendar days. A rule, so its provenance is conventional.",
       "quantityKind": "duration",
       "valueSI": 21772800,
       "lowSI": 21772800,
@@ -18078,7 +18283,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound"
     },
     {
       "id": "physio-whole-gut-transit-m1",
@@ -18114,7 +18321,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "median"
     },
     {
       "id": "physio-small-intestine-transit-m1",
@@ -18154,7 +18363,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "bio-hair-growth-phase-m1",
@@ -18190,7 +18401,9 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "midpoint"
     },
     {
       "id": "bio-skin-outer-layer-renewal-m1",
@@ -18205,7 +18418,7 @@
         "en": "Time for the whole stratum corneum (the dead, outermost layer of the epidermis) to be shed and replaced, textbook value of 'about 4 weeks'."
       },
       "protocol": null,
-      "provenanceType": "calculated",
+      "provenanceType": "documented",
       "verificationStatus": "qualified",
       "sourceIds": [
         "src-openstax-ap2e-5-1"
@@ -18222,7 +18435,7 @@
         ]
       },
       "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#bio-skin-outer-layer-renewal",
-      "notes": "Textbook approximation, no primary study cited. Depends on body site and age (slower in older people); search results quoted figures of about 20 to 28 days from studies that were not opened. Treat as an order of magnitude.",
+      "notes": "Textbook approximation, no primary study cited. Depends on body site and age (slower in older people); search results quoted figures of about 20 to 28 days from studies that were not opened. Treat as an order of magnitude. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): a figure of about four weeks converted to days is a unit conversion of a documented figure, like the marathon mark, not a calculation.",
       "quantityKind": "duration",
       "valueSI": 2419200,
       "lowSI": null,
@@ -18315,7 +18528,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "representative"
     },
     {
       "id": "chem-ch-stretch-vibration-period-methane-m1",
@@ -18360,7 +18575,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "uncertainty",
+      "centralKind": "published"
     },
     {
       "id": "geo-time-since-last-magnetic-reversal-m1",
@@ -18463,7 +18680,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-homo-erectus",
-      "notes": "Museum summary of the fossil record ('about'); the same page also says earliest fossils date […]. Bounds move with new finds.",
+      "notes": "Museum summary of the fossil record ('about'); the same page also says earliest fossils date […]. Bounds move with new finds. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the label promised the earliest Homo erectus, but this museum summary gives the time range of the species; the oldest known cranium (DNH 134, about 2.04 Ma) is now a separate value.",
       "quantityKind": "duration",
       "valueSI": 59643864000000,
       "lowSI": null,
@@ -18528,8 +18745,8 @@
       "low": null,
       "high": null,
       "conditions": {
-        "fr": "Âge du site archéologique de Lomekwi 3 (Turkana occidental, Kenya), où des pierres taillées ont été trouvées en place. Environ 700 000 ans de plus que les outils de l'Oldowayen.",
-        "en": "Age of the Lomekwi 3 archaeological site, West Turkana, Kenya, where knapped stone artefacts were found in place. About 700 000 years older than the Oldowan tools."
+        "fr": "Âge du site archéologique de Lomekwi 3 (Turkana occidental, Kenya), où des pierres taillées ont été trouvées en place. Environ 700 000 ans de plus que les outils de l’Oldowayen. Contesté : l’origine humaine des pierres et leur position dans les couches datées sont discutées.",
+        "en": "Age of the Lomekwi 3 archaeological site, West Turkana, Kenya, where knapped stone artefacts were found in place. About 700 000 years older than the Oldowan tools. Contested: the human origin of the stones and their position in the dated layers are debated."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -18544,7 +18761,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-oldest-stone-tools-lomekwi",
-      "notes": "Single site, one peer-reviewed report; the abstract gives no uncertainty. The 'oldest' status and the human-made origin of the artefacts have been debated in later literature (not reviewed here).",
+      "notes": "Single site, one peer-reviewed report; the abstract gives no uncertainty. The 'oldest' status and the human-made origin of the artefacts have been debated in later literature (not reviewed here). | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the human-made origin and context of the artefacts are contested; the caveat was only in the English notes.",
       "quantityKind": "duration",
       "valueSI": 104140080000000,
       "lowSI": null,
@@ -18665,19 +18882,21 @@
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "geo-time-since-pangaea-breakup-m1",
       "phenomenonId": "geo-time-since-pangaea-breakup",
       "configuration": null,
-      "value": 200000000,
+      "value": 225000000,
       "unit": "a",
       "low": 200000000,
       "high": 225000000,
       "conditions": {
-        "fr": "Début de la fragmentation de la Pangée en continents actuels, située par l'USGS vers 225–200 millions d'années.",
-        "en": "Beginning of the break-up of Pangaea into today's continents, given by USGS as about 225–200 million years ago."
+        "fr": "Début de la fragmentation de la Pangée en continents actuels, située par l’USGS vers 225–200 millions d’années ; la valeur retenue est l’extrémité la plus ancienne (règle commune aux débuts d’événements).",
+        "en": "Start of the break-up of Pangaea into today’s continents, placed by the USGS at about 225–200 million years ago; the value is the older end (the rule used for every onset value)."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -18692,28 +18911,30 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-pangaea-breakup",
-      "notes": "Value is the younger end of the stated range (also Wegener's 'around 200 million years ago' on the same page), not a midpoint. Popular-science USGS text. For reference, the ICS chart v2026/06 puts the base of the Jurassic at 201.4 ± 0.2 Ma.",
+      "notes": "Value is the younger end of the stated range (also Wegener's 'around 200 million years ago' on the same page), not a midpoint. Popular-science USGS text. For reference, the ICS chart v2026/06 puts the base of the Jurassic at 201.4 ± 0.2 Ma. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): an onset is placed at the older end of its stated range, as for the Himalaya value; the value was the younger end.",
       "quantityKind": "duration",
-      "valueSI": 6311520000000000,
+      "valueSI": 7100460000000000,
       "lowSI": 6311520000000000,
       "highSI": 7100460000000000,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
         "status": "published"
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "geo-time-since-great-oxidation-event-m1",
       "phenomenonId": "geo-time-since-great-oxidation-event",
       "configuration": null,
-      "value": 2426000000,
+      "value": 2460000000,
       "unit": "a",
       "low": 2426000000,
       "high": 2460000000,
       "conditions": {
-        "fr": "Début de la Grande Oxydation, située entre environ 2460 et 2426 millions d'années ; 2426 ± 3 Ma est l'âge U–Pb du magmatisme de la formation d'Ongeluk (Afrique du Sud), qui fixe la borne la plus récente.",
-        "en": "Onset of the Great Oxidation Event, placed between about 2460 and 2426 million years ago; 2426 ± 3 Ma is the U–Pb age of Ongeluk Formation magmatism (South Africa) that sets the younger bound."
+        "fr": "Début de la Grande Oxydation, situé entre environ 2460 et 2426 millions d’années ; la valeur retenue est l’extrémité la plus ancienne (règle commune aux débuts d’événements). 2426 ± 3 Ma est l’âge U–Pb du magmatisme de la formation d’Ongeluk (Afrique du Sud), qui fixe la borne la plus récente.",
+        "en": "Onset of the Great Oxidation Event, placed between about 2460 and 2426 million years ago; the value is the older end (the rule used for every onset value). 2426 ± 3 Ma is the U–Pb age of the Ongeluk Formation magmatism (South Africa), which sets the younger bound."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -18728,9 +18949,9 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#geo-time-since-great-oxidation-event",
-      "notes": "Value is the younger (minimum) bound, not a midpoint. Oxygen rise was oscillating and continued to ~2,250–2,060 Ma, so 'when' depends on definition. Single peer-reviewed study; other works give ~2.33 Ga for irreversible oxygenation (not reviewed here).",
+      "notes": "Value is the younger (minimum) bound, not a midpoint. Oxygen rise was oscillating and continued to ~2,250–2,060 Ma, so 'when' depends on definition. Single peer-reviewed study; other works give ~2.33 Ga for irreversible oxygenation (not reviewed here). | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): an onset is placed at the older end of its dated range, as for the Himalaya value (one rule for every onset value); the value was the younger end.",
       "quantityKind": "duration",
-      "valueSI": 76558737600000000,
+      "valueSI": 77631696000000000,
       "lowSI": 76558737600000000,
       "highSI": 77631696000000000,
       "quantilesSI": null,
@@ -18741,7 +18962,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "geo-earliest-evidence-of-life-m1",
@@ -18781,7 +19004,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound"
     },
     {
       "id": "astro-age-of-moon-m1",
@@ -18792,8 +19017,8 @@
       "low": null,
       "high": null,
       "conditions": {
-        "fr": "Âge minimal de la Lune d'après la datation U–Pb de zircons d'Apollo 14 : la croûte lunaire était différenciée il y a 4,51 milliards d'années, moins de 60 millions d'années après la naissance du Système solaire.",
-        "en": "Minimum age of the Moon from U–Pb dating of Apollo 14 zircons: the lunar crust had differentiated by 4.51 billion years ago, within ~60 Myr of the birth of the Solar System."
+        "fr": "Âge minimal de la Lune d’après la datation U–Pb de zircons d’Apollo 14 : la croûte lunaire était différenciée il y a 4,51 milliards d’années, moins de 60 millions d’années après la naissance du Système solaire. Âge débattu : d’autres études proposent une Lune plus jeune.",
+        "en": "Minimum age of the Moon from U–Pb dating of Apollo 14 zircons: the lunar crust had differentiated by 4.51 billion years ago, within ~60 Myr of the birth of the Solar System. Debated: other studies argue for a younger Moon."
       },
       "protocol": null,
       "provenanceType": "documented",
@@ -18808,7 +19033,7 @@
       "statistics": null,
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-age-of-moon",
-      "notes": "Single peer-reviewed study giving a minimum ('by') age; other studies have argued for younger Moon ages (~4.35–4.45 Ga), not reviewed here. Close to the age of the Earth already in the atlas.",
+      "notes": "Single peer-reviewed study giving a minimum ('by') age; other studies have argued for younger Moon ages (~4.35–4.45 Ga), not reviewed here. Close to the age of the Earth already in the atlas. | Decision: Review 2026-12-01 (docs/revue-2026-12-01.md): the age of the Moon is debated; the caveat was only in the English notes.",
       "quantityKind": "duration",
       "valueSI": 142324776000000000,
       "lowSI": null,
@@ -18863,7 +19088,9 @@
           "conditions.en",
           "quote"
         ]
-      }
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
     },
     {
       "id": "trans-container-shanghai-rotterdam-m1",
@@ -18908,7 +19135,9 @@
         "redacted": [
           "quote"
         ]
-      }
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "median"
     },
     {
       "id": "trans-flight-paris-new-york-m1",
@@ -18945,6 +19174,130 @@
       "valueSI": 30750,
       "lowSI": 30300,
       "highSI": 31140,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      },
+      "rangeKind": "sample-extremes",
+      "centralKind": "median"
+    },
+    {
+      "id": "phys-shortest-attosecond-pulse-2026-m1",
+      "phenomenonId": "phys-shortest-attosecond-pulse-2026",
+      "configuration": null,
+      "value": 18,
+      "unit": "as",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Impulsion isolée d’ultraviolet extrême produite par génération d’harmoniques d’ordre élevé à partir d’un laser à ytterbium post-comprimé (Kansas State University et co-auteurs). Plus courte que l’unité atomique de temps (environ 24 as). Record tel que publié par les auteurs en 2026.",
+        "en": "Isolated extreme-ultraviolet pulse from high-order harmonic generation driven by a post-compressed ytterbium laser (Kansas State University and co-authors). Shorter than the atomic unit of time (about 24 as). Record as reported by the authors in 2026."
+      },
+      "protocol": "Isolated attosecond pulses characterised by the authors' attosecond metrology after high-order harmonic generation driven by a post-compressed Yb laser; duration as stated in the article title and by the authors.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-gao-2026-ncomms-18as"
+      ],
+      "locator": "Article title (Crossref record)",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-J_review_corrections.json#phys-shortest-attosecond-pulse-2026",
+      "notes": "Duration read in the title (publisher page not opened: login redirect). A 19.2 as soft X-ray pulse was reported by ICFO in November 2025 (Ultrafast Science). Records in this field move quickly; the 43 as pulse of 2017 stays in the atlas as an earlier step.",
+      "quantityKind": "duration",
+      "valueSI": 1.8000000000000003e-17,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "bio-earliest-homo-erectus-cranium-m1",
+      "phenomenonId": "bio-earliest-homo-erectus-cranium",
+      "configuration": null,
+      "value": 2040000,
+      "unit": "a",
+      "low": 1950000,
+      "high": 2040000,
+      "conditions": {
+        "fr": "Âge du dépôt contenant DNH 134, le plus ancien crâne présentant des affinités nettes avec Homo erectus, daté d’environ 2,04 à 1,95 millions d’années. La valeur est l’extrémité la plus ancienne de l’intervalle daté.",
+        "en": "Age of the deposit holding DNH 134, the oldest known cranium clearly related to Homo erectus, dated to about 2.04 to 1.95 million years ago. The value is the oldest end of the dated range."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-herries-2020-science-drimolen"
+      ],
+      "locator": "Abstract (PubMed)",
+      "quote": null,
+      "era": 2020,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-J_review_corrections.json#bio-earliest-homo-erectus-cranium",
+      "notes": "Primary peer-reviewed dating (combined methods). Complements the Smithsonian summary value (about 1.89 Ma), which describes the species' time range rather than its oldest fossil.",
+      "quantityKind": "duration",
+      "valueSI": 64377504000000,
+      "lowSI": 61537320000000,
+      "highSI": 64377504000000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      },
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound"
+    },
+    {
+      "id": "day-marathon-world-record-men-m1",
+      "phenomenonId": "day-marathon-world-record-men",
+      "configuration": null,
+      "value": 7170,
+      "unit": "s",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "1 h 59 min 30 s par Sabastian Sawe, Londres, 26 avril 2026 ; homologué comme record du monde par World Athletics (annonce du 23 juillet 2026). Exprimé en secondes.",
+        "en": "1:59:30 by Sabastian Sawe, London, 26 April 2026; ratified as the world record by World Athletics (announced 23 July 2026). Shown in seconds."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-wa-ratified-records-2026-07"
+      ],
+      "locator": "Ratified records list, men's marathon",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-J_review_corrections.json#day-marathon-world-record-men",
+      "notes": "Ratified mark converted to seconds (unit conversion). Supersedes the earlier entry for the fastest marathon, which predated the ratification.",
+      "quantityKind": "duration",
+      "valueSI": 7170,
+      "lowSI": null,
+      "highSI": null,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {
@@ -21045,21 +21398,6 @@
       "verificationStatus": "qualified"
     },
     {
-      "id": "src-wa-marathon-men",
-      "title": "All-time top lists: Marathon, men, senior",
-      "author": null,
-      "publisher": "World Athletics",
-      "url": "https://worldathletics.org/records/all-time-toplists/road-running/marathon/all/men/senior",
-      "doi": null,
-      "publishedDate": null,
-      "version": null,
-      "accessedAt": "2026-11-27",
-      "license": "2026 World Athletics. All Rights Reserved.",
-      "redistribution": "reference-only",
-      "accessNotes": "Opened with WebFetch on 2026-11-27; top row of the list.",
-      "verificationStatus": "qualified"
-    },
-    {
       "id": "src-cdc-clean-hands",
       "title": "About Handwashing (Clean Hands)",
       "author": null,
@@ -22112,6 +22450,51 @@
       "redistribution": "reference-only",
       "accessNotes": "Flight search results copied by the user from airfrance.fr on 2026-12-01 (7 direct flights: 5 Air France, 2 Delta) and pasted into the maintainer session.",
       "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-gao-2026-ncomms-18as",
+      "title": "Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers",
+      "author": "Gao et al.",
+      "publisher": "Nature Communications 17, 8810",
+      "url": "https://doi.org/10.1038/s41467-026-76827-3",
+      "doi": "10.1038/s41467-026-76827-3",
+      "publishedDate": "2026-08-21",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY-NC-ND 4.0 (Crossref licence record)",
+      "redistribution": "reference-only",
+      "accessNotes": "Publisher page behind a login redirect; title, volume, article number, date and licence read in the Crossref record on 2026-12-01. Press coverage (Laser Focus World) reports the same 18 as duration from the authors.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-herries-2020-science-drimolen",
+      "title": "Contemporaneity of Australopithecus, Paranthropus, and early Homo erectus in South Africa",
+      "author": "Herries AIR et al.",
+      "publisher": "Science 368(6486), eaaw7293",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32241925/",
+      "doi": "10.1126/science.aaw7293",
+      "publishedDate": "2020-04-03",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Publisher copyright; abstract on PubMed",
+      "redistribution": "reference-only",
+      "accessNotes": "Abstract read on PubMed (E-utilities) on 2026-12-01.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-wa-ratified-records-2026-07",
+      "title": "Ratified world records (Sawe, Ehammer, Charlton, McRae, Yan, Duplantis, Assefa)",
+      "author": null,
+      "publisher": "World Athletics (press release, 23 July 2026)",
+      "url": "https://worldathletics.org/news/press-releases/ratified-world-records-sawe-ehammer-charlton-mcrae-yan-duplantis-assefa",
+      "doi": null,
+      "publishedDate": "2026-07-23",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "© World Athletics; no open licence",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01; ratification list read in the page text.",
+      "verificationStatus": "qualified"
     }
   ],
   "groups": [
@@ -23057,6 +23440,15 @@
       },
       "status": "rejected",
       "reason": "Superseded (R1 lot 2, 2026-11-27) by cog-saccade-duration, sourced from a primary open-access study (Gibaldi & Sabatini 2021); the earlier value rested on Wikipedia only."
+    },
+    {
+      "id": "day-marathon-best-men-m1",
+      "label": {
+        "fr": "Marathon masculin le plus rapide",
+        "en": "Fastest men's marathon"
+      },
+      "status": "rejected",
+      "reason": "Review 2026-12-01 (docs/revue-2026-12-01.md): superseded by day-marathon-world-record-men, the same mark now ratified as the world record by World Athletics (23 July 2026); kept in the raw data, withheld from publication to avoid a duplicate."
     },
     {
       "id": "chem-water-hydrogen-bond-exchange-m1",

@@ -7,7 +7,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { simulate, scenarioFromDefinition } from '@chronosilicon/simulator';
 import {
   SCHEMA_VERSION, checkInvariants, checkScenarios, checkV2Invariants, normalize, resolveObservers,
-  type Corpus, type Evidence, type Group, type Measurement, type ObserverDef, type Phenomenon, type ScenarioDef, type Universe, universesOf, applyPublicationPolicy, type Finding, type TextDecision } from '@chronosilicon/ontology';
+  type Corpus, type Evidence, type Group, type Measurement, type ObserverDef, type Phenomenon, type ScenarioDef, type Universe, type RangeKind, type CentralKind, universesOf, applyPublicationPolicy, type Finding, type TextDecision } from '@chronosilicon/ontology';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const P = {
@@ -22,6 +22,7 @@ export const P = {
   rawManifest: 'data/raw/MANIFEST.sha256',
   textDecisions: 'data/publication/text-decisions.json',
   universes: 'data/editorial/universes.json',
+  ranges: 'data/editorial/ranges.json',
 } as const;
 
 export const sha256 = (buf: Buffer | string) => createHash('sha256').update(buf).digest('hex');
@@ -84,8 +85,9 @@ export function runPipeline(): PipelineResult {
   const sc = load<{ scenarios: ScenarioDef[] }>(P.scenarios, 'scenarios.schema.json');
   const td = load<{ decisions: TextDecision[] }>(P.textDecisions, 'text-decisions.schema.json');
   const un = load<{ overrides: Record<string, Universe[]> }>(P.universes, 'universes.schema.json');
+  const rg = load<{ ranges: Record<string, { rangeKind: RangeKind; centralKind: CentralKind }> }>(P.ranges, 'ranges.schema.json');
   errors.push(...checkRawManifest());
-  if (!s || !ph || !ms || !gr || !ob || !sc || !td || !un) return { errors, corpus: null, stats: {} };
+  if (!s || !ph || !ms || !gr || !ob || !sc || !td || !un || !rg) return { errors, corpus: null, stats: {} };
   errors.push(...checkInvariants({ sources: s.sources, phenomena: ph.phenomena, measurements: ms.measurements }));
   if (errors.length) return { errors, corpus: null, stats: {} };
 
@@ -109,11 +111,26 @@ export function runPipeline(): PipelineResult {
   const usedPh = new Set(qualified.map((m) => m.phenomenonId));
   const usedSrc = new Set(qualified.flatMap((m) => m.sourceIds));
   const inputs: Record<string, string> = {};
-  for (const rel of [P.sources, P.phenomena, P.measurements, P.groups, P.observers, P.scenarios, P.textDecisions, P.universes]) inputs[rel] = sha256(read(rel));
+  for (const rel of [P.sources, P.phenomena, P.measurements, P.groups, P.observers, P.scenarios, P.textDecisions, P.universes, P.ranges]) inputs[rel] = sha256(read(rel));
   // Editorial projection (directive R1 v2.1): universes per phenomenon, main first.
   const proj = un.overrides;
   for (const id of Object.keys(proj)) {
     if (!ph.phenomena.some((p) => p.id === id)) errors.push(`${P.universes}: unknown phenomenon ${id}`);
+  }
+  if (errors.length) return { errors, corpus: null, stats: {} };
+  // Every published value with a bound says what the range and the central value are (review 2026-12-01).
+  for (const m of normalized) {
+    const r = rg.ranges[m.id];
+    const ranged = m.low !== null || m.high !== null;
+    if (ranged && !r) errors.push(`${P.ranges}: ${m.id} has a range but no rangeKind/centralKind`);
+    if (!ranged && r) errors.push(`${P.ranges}: ${m.id} has no range`);
+    if (!r) continue;
+    if (r.centralKind === 'lower-bound' && m.low !== m.value && r.rangeKind !== 'one-sided') errors.push(`${P.ranges}: ${m.id} lower-bound but value ≠ low`);
+    if (r.centralKind === 'upper-bound' && m.high !== m.value) errors.push(`${P.ranges}: ${m.id} upper-bound but value ≠ high`);
+    if (r.rangeKind === 'one-sided' && m.low !== null && m.high !== null && m.low !== m.value && m.high !== m.value) errors.push(`${P.ranges}: ${m.id} one-sided but two distinct bounds`);
+  }
+  for (const id of Object.keys(rg.ranges)) {
+    if (!ms.measurements.some((m) => m.id === id)) errors.push(`${P.ranges}: unknown measurement ${id}`);
   }
   if (errors.length) return { errors, corpus: null, stats: {} };
   const notQualified = ms.measurements.filter((m) => m.verificationStatus !== 'qualified');
@@ -142,7 +159,10 @@ export function runPipeline(): PipelineResult {
     corpusVersion: `0.3.0+${sha256(Object.values(inputs).join('')).slice(0, 12)}`,
     inputs,
     phenomena: pub.phenomena,
-    measurements: pub.measurements,
+    measurements: pub.measurements.map((m) => {
+      const r = rg.ranges[m.id];
+      return r ? { ...m, rangeKind: r.rangeKind, centralKind: r.centralKind } : m;
+    }),
     sources: pub.sources,
     groups: pub.groups,
     observers: pub.observers,

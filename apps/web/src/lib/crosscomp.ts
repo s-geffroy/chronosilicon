@@ -11,8 +11,8 @@ export const CROSS_PAIRS: readonly CrossPair[] = [
   { id: 'cycle-heartbeat', a: 'cycle', b: 'physio-heartbeat-interval-m1' },
   { id: 'ram-reflex', a: 'intel-xeon5500-local-dram-latency-m1', b: 'human-simple-visual-reaction-time-m1' },
   { id: 'network-train', a: 'azure-rtt-westeurope-francecentral-m1', b: 'trans-tgv-paris-lyon-m1' },
-  { id: 'network-marathon', a: 'azure-rtt-eastus-westeurope-m1', b: 'day-marathon-best-men-m1' },
-  { id: 'pulse-cycle', a: 'phys-shortest-attosecond-pulse-2017-m1', b: 'cycle' },
+  { id: 'network-marathon', a: 'azure-rtt-eastus-westeurope-m1', b: 'day-marathon-world-record-men-m1' },
+  { id: 'pulse-cycle', a: 'phys-shortest-attosecond-pulse-2026-m1', b: 'cycle' },
   { id: 'mars-football', a: 'earth-mars-light-time-min-m1', b: 'day-football-match-m1' },
   { id: 'sleep-earth', a: 'physio-sleep-cycle-m1', b: 'astro-age-of-earth-m1' },
 ];

@@ -1,0 +1,516 @@
+{
+  "_comment": "What the range (low–high) and the central value of each ranged measurement are (review 2026-12-01, statistics finding 1–2). Classified from each record's own fields (conditions, notes, formula, quote); basis says which. Validated by schemas/ranges.schema.json; every published value with a bound must be listed.",
+  "schemaVersion": 1,
+  "ranges": {
+    "amd-zen4-l1d-load-to-use-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: '4 cycles for simple addressing modes, 5 for complex ones'; value 4 = low."
+    },
+    "amd-zen4-l2-load-to-use-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'no less than 14 cycles'; notes: lower bound, variable latency; high null."
+    },
+    "amd-zen5-l1d-load-to-use-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: '4 or 5 cycles integer', reason not stated in the record; value 4 = low."
+    },
+    "amd-zen5-l2-load-to-use-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'no less than 14 cycles'; notes: 'Lower bound'; high null."
+    },
+    "android-low-latency-rtl-max-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: round-trip latency ≤ 50 ms; 'upper bound, not a measurement'."
+    },
+    "android-pro-audio-rtl-max-analog-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: round-trip latency ≤ 20 ms; 'upper bound, not a measurement'."
+    },
+    "arm-cortex-a520-l1-hit-latency-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: '2 cycles best case, 4 cycles normal case; the value is the normal case' (= high)."
+    },
+    "arm-cortex-a520-l2-hit-latency-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 10 best case, 11-12 normal case; decision: value = top of normal case, 12 = high. Conditions text still says 'value 11'."
+    },
+    "astro-sun-lifetime-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Notes: 'Value 10 Gyr is the upper figure stated, not a midpoint; low 9 Gyr'."
+    },
+    "bio-earliest-homo-erectus-cranium-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Deposit dated to about 2.04 to 1.95 Ma; value is the oldest end of the dated range."
+    },
+    "bio-hair-growth-phase-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: 'anagen lasts about two to eight years'; notes: 5-year value is the midpoint of 2-8 years."
+    },
+    "bio-red-blood-cell-lifespan-m1": {
+      "rangeKind": "variability",
+      "centralKind": "mean",
+      "basis": "Conditions: 'Mean time a red blood cell circulates'; 'range is the variation between individual cells around that mean'."
+    },
+    "chem-broken-hydrogen-bond-water-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Curation: 'within 200 fs' is an upper bound: encoded as high; low null."
+    },
+    "chem-carbonic-anhydrase-turnover-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'up to 10^6–10^7 reactions per second'; value uses 10^6/s (1 µs = high); notes: 'not a midpoint'."
+    },
+    "chem-ch-stretch-vibration-period-methane-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "published",
+      "basis": "Conditions: ν1 = 2917 cm⁻¹; 'Range from the stated 0–1 cm⁻¹ uncertainty (rating A)'."
+    },
+    "chem-water-oh-stretch-vibration-period-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'Value: symmetric stretch at 3657 cm^-1; low: antisymmetric stretch at 3756 cm^-1'; value = high."
+    },
+    "cog-attentional-blink-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: missed if it comes '200–500 ms after'; notes: 'Value = upper end of the window'."
+    },
+    "cog-conversation-turn-gap-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "median",
+      "basis": "Conditions: 'Median gap'... across 10 languages; 'Low/high = range of the language medians'."
+    },
+    "cog-iconic-memory-decay-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound",
+      "basis": "Quote: time constant 'around 100 ms, although studies using other procedures observed ... up to 400 ms'; value = low."
+    },
+    "cog-saccade-duration-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "median",
+      "basis": "Formula: median of nine per-subject means = 44.94 ms; 'low/high = min/max' of subject means."
+    },
+    "day-espresso-extraction-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "published",
+      "basis": "Conditions: '25 s ± 5 s' certification parameter; notes: low/high from the stated ± 5 s tolerance (a tolerance, not uncertainty)."
+    },
+    "day-handwashing-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: 'Scrub your hands for at least 20 seconds'; notes: recommendation (minimum)."
+    },
+    "day-physical-activity-week-who-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'at least 150 to 300 minutes' per week; notes: 'Value set to the lower bound (150 min)'."
+    },
+    "day-school-year-france-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'Legal minimum of 36 weeks of school per year'; high null."
+    },
+    "day-sleep-recommended-adult-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: '7 or more hours'; notes: 'A minimum, not a typical value (high left null)'."
+    },
+    "earth-moon-light-time-one-way-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published",
+      "basis": "Value from published semimajor axis / c; notes: bounds 357e6/c and 407e6/c 'from the perigee and apogee of the input'."
+    },
+    "earth-moon-semimajor-axis-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published",
+      "basis": "Value: NASA semimajor axis 0.3844e6 km; bounds: distance 'roughly ranges' 357,000-407,000 km over orbit, locator 'footnote to perigee/apogee'."
+    },
+    "fdsoi28-ro101-frequency-296k-1v-m1": {
+      "rangeKind": "rounding",
+      "centralKind": "published",
+      "basis": "Decision: input stage delay rounded to 18 ps (±0.5 ps): interval 1/(202×18.5 ps) to 1/(202×17.5 ps); value from 18 ps."
+    },
+    "frame-time-144hz-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Formula 1/144 Hz from the ≥ 144 Hz threshold; high = value, low null."
+    },
+    "geo-age-great-pyramid-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Formula from Khufu's reign ca. 2551–2528 BC to 2026; 'value = midpoint'; notes: true chronological uncertainty larger."
+    },
+    "geo-age-homo-sapiens-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "mean",
+      "basis": "Conditions: thermoluminescence age, 'weighted average ± uncertainty'; notes: low/high from ±34 ka."
+    },
+    "geo-cambrian-duration-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "published",
+      "basis": "Formula: 538.8 - 486.85 Ma; 'low/high = worst-case sum of the two boundary uncertainties (±2.1 Ma)'."
+    },
+    "geo-earliest-evidence-of-life-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 3480 Myr generally accepted evidence; 'Up to 3700 Myr if the contested Isua stromatolites are biological'."
+    },
+    "geo-mesozoic-duration-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "published",
+      "basis": "Formula: 251.902 - 66.00 Ma; 'low/high from the ±0.024 Ma Triassic-base uncertainty only' (understated per notes)."
+    },
+    "geo-oldest-zircon-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "published",
+      "basis": "Notes: 'Low/high from the stated ±8 Myr'; U-Pb age of a single zircon."
+    },
+    "geo-time-since-cuneiform-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: earliest stage '3200–3000 BC'; 'Value uses the start of that stage' (5225 = high)."
+    },
+    "geo-time-since-great-oxidation-event-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Onset placed at the older end of the stated range (rule shared by every \"start of\" value)."
+    },
+    "geo-time-since-himalaya-collision-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Quote: 'between 40 and 50 million years ago'; notes: 'Value 50 Myr is the upper end of the USGS range'."
+    },
+    "geo-time-since-last-glacial-maximum-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Conditions: deglaciation began '19–20 ka'; notes: '19 500 is a midpoint we chose, not a value in the source'."
+    },
+    "geo-time-since-pangaea-breakup-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Onset placed at the older end of the stated range (rule shared by every \"start of\" value)."
+    },
+    "hbm3-samsung-stack-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: bandwidth ''reaches'' 819 GB/s (maximum stated); low null."
+    },
+    "hbm3e-micron-pin-speed-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'greater than 9.2Gbps': lower bound; high null."
+    },
+    "hbm3e-micron-stack-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: ''more than'' 1.2 TB/s: lower bound; high null."
+    },
+    "hbm3e-samsung-12h-stack-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: ''up to'' 1,180 GB/s: maximum stated; low null."
+    },
+    "hdmi21-max-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: configurations 'up to 48 Gbps'; low null."
+    },
+    "human-stylus-latency-jnd-large-box-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "median",
+      "basis": "Protocol: 'median across participants'; notes cite the source's 'range 2 - 16' without saying min/max of participants."
+    },
+    "human-stylus-latency-jnd-scribbling-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "median",
+      "basis": "Protocol: 'median across participants'; 10-70 ms range from Figure 11, nature of range not stated."
+    },
+    "human-stylus-latency-jnd-small-box-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "median",
+      "basis": "Protocol: 'median across participants'; range 2-7 from figure caption/abstract, not stated as min/max of participants."
+    },
+    "ihp-sg13g3-hbt-fmax-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: ''up to'' 650 GHz value; low null."
+    },
+    "imec-sot-mram-switching-time-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Decision: switching 'down to 210 ps': a best case, encoded as a lower bound; high null."
+    },
+    "ind-led-lamp-lifetime-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'Lower bound'; notes: 'It is a floor, not a rated life'; high null."
+    },
+    "ind-model-t-assembly-moving-line-m1": {
+      "rangeKind": "rounding",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: museum says 93 minutes; Ford's page 'rounds it to ninety minutes'; value 93 = high."
+    },
+    "ind-new-drug-development-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Quote: 'can take up to 15 years'; conditions: 'the value is a ceiling, not an average'."
+    },
+    "intel-sandybridge-c6-exit-latency-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound",
+      "basis": "Verifier: low/high correspond to two settings (MSR_POWER_CTL[4]=0: 181 µs; fast interrupt break: 104 µs), not uncertainty; value = 181."
+    },
+    "intel-sandybridge-llc-latency-m1": {
+      "rangeKind": "variability",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: '26 to 31 cycles depending on product segment and SKU'; notes: 'value is the lower bound'."
+    },
+    "linux-config-hz-default-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "published",
+      "basis": "Quote: 'default HZ_250'; conditions: Kconfig choices 100, 250 (default), 300 and 1000 Hz; bounds = smallest/largest choice."
+    },
+    "linux-kernel-entry-exit-no-kpti-haswell-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: overhead 'less than 100 cycles': 100 is an upper bound; low null."
+    },
+    "linux-kpti-entry-exit-cost-haswell-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Notes: 'Value = lower end of a stated range'; conditions: 'value 400 = low end of that range'; dispersion not reported."
+    },
+    "linux-minor-page-fault-sandybridge-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'most frequent' cost ≈1,000 to 4,000 cycles; 'value 1,000 = low end of that range'; no distribution given."
+    },
+    "lpddr5x-samsung-pin-speed-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: ''up to'' 10.7 Gbps (maximum stated); low null."
+    },
+    "mlperf-llama2-70b-interactive-tpot-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Pass/fail limit at the 99th percentile: an upper bound, not a measurement."
+    },
+    "mlperf-llama2-70b-interactive-ttft-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Pass/fail limit at the 99th percentile: an upper bound, not a measurement."
+    },
+    "mlperf-llama2-70b-server-tpot-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Pass/fail limit at the 99th percentile: an upper bound, not a measurement."
+    },
+    "mlperf-llama2-70b-server-ttft-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Pass/fail limit at the 99th percentile: an upper bound, not a measurement."
+    },
+    "motorola-mc68000-8mhz-max-frequency-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'frequency of operation 4.0 MHz min, 8.0 MHz max (value = max)'."
+    },
+    "nat-hummingbird-gulf-crossing-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: '18-20 hour migratory flight'; conditions: value is the midpoint of the 18-20 h range."
+    },
+    "nat-monarch-fall-migration-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Quote: 'it can take up to two months'; notes: 'Upper bound, not a typical duration'."
+    },
+    "nat-old-faithful-eruption-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: 'normally last between 1½ to 5 minutes'; conditions: value is the midpoint of the range."
+    },
+    "nat-old-faithful-interval-m1": {
+      "rangeKind": "variability",
+      "centralKind": "median",
+      "basis": "Notes: 'Value is a median from park monitoring'; conditions: 'observed intervals range from 54 to 118 min'."
+    },
+    "nat-thunderstorm-cell-lifetime-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: 'ranges from 30 to 60 minutes'; conditions: value is the midpoint, not a stated typical value."
+    },
+    "ntn-leo-user-plane-rtt-target-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: RTT target 'of up to 50 ms'; notes: target ceiling; low null."
+    },
+    "ntp-lan-typical-accuracy-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: accuracy 'typically less than' 1 ms on LANs (bound); low null."
+    },
+    "optane-p5800x-4k-qd1-p99-read-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: specified as '< 6 µs' (upper bound); notes: 'Upper bound, not a typical value'."
+    },
+    "pcie5-x16-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: PCIe 5.0 x16, ''up to'' figure; low null."
+    },
+    "pcie6-x16-bandwidth-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: PCIe 6.0 x16, ''up to'' figure; low null."
+    },
+    "phys-shortest-attosecond-pulse-2017-m1": {
+      "rangeKind": "uncertainty",
+      "centralKind": "published",
+      "basis": "Conditions: 'Range is the stated ±1 as uncertainty'; 43 as from the abstract."
+    },
+    "physio-breath-interval-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Normal resting rate 12-18 breaths/min (textbook reference range); notes: 'central value is the midpoint of the range'."
+    },
+    "physio-embryo-implantation-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "representative",
+      "basis": "Notes: 'low/high are the observed range' (all between day 6 and 12); 9 d = middle of most common days (8-10)."
+    },
+    "physio-heartbeat-interval-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Normal resting rate range 60-100 bpm (textbook definition); notes: 0.75 s 'is the midpoint of the range, not a measured mean'."
+    },
+    "physio-mayfly-dolania-adult-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'The value is an upper bound (less than five minutes)'; low null."
+    },
+    "physio-sleep-cycle-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: 'starts over every 80 to 100 minutes'; notes: 90 min 'is the midpoint of the source's range'."
+    },
+    "physio-small-intestine-transit-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Notes: textbook 3-5 h range; 'The 4 h value is the midpoint of the 3-5 h range, not stated by the source'."
+    },
+    "physio-whole-gut-transit-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "median",
+      "basis": "Quote: 'median gut transit time ... 28.7 hours'; low/high: 'normal' band 14-58 h from earlier normative data (authors' ref. 14)."
+    },
+    "slingshot-rosetta-switch-latency-m1": {
+      "rangeKind": "variability",
+      "centralKind": "published",
+      "basis": "Conditions: 'distribution between 300 and 400 ns except a few outliers'; 'mean and median' reported, record does not say which value is."
+    },
+    "tcp-isn-clock-tick-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Quote: increments 'at least once every roughly 4 microseconds'; low null."
+    },
+    "tcp-max-rto-floor-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: maximum on RTO 'provided it is at least 60 seconds'; notes: a floor for the cap; high null."
+    },
+    "tcp-min-rto-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: RTO less than 1 s 'SHOULD be rounded up to 1 second'; high null."
+    },
+    "trans-concorde-paris-new-york-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: Paris-NY 3 h 55 (2001 schedule) vs 3 h 45 (previous schedule / NY-Paris); value = 3 h 55 = high."
+    },
+    "trans-container-shanghai-rotterdam-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "median",
+      "basis": "Formula: median of the 10 scheduled transit times = 37 d; 'low = min = 35 d, high = max = 50 d'."
+    },
+    "trans-flight-paris-new-york-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "median",
+      "basis": "Formula: median of the 6 scheduled block times = 512.5 min; low/high = shortest and longest."
+    },
+    "trans-tgv-paris-lyon-m1": {
+      "rangeKind": "sample-extremes",
+      "centralKind": "lower-bound",
+      "basis": "Curation: 20 timetabled trains; 'value = min (116 min), low = min, high = max (130 min)'."
+    },
+    "usb-fs-interrupt-min-period-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'requested period 1 to 255 ms' (spec-allowed range); value 1 = low."
+    },
+    "usb-hs-max-polling-rate-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: bInterval = 1, 125 µs period; 'upper bound'; notes: 'Upper bound set by the spec'; low null."
+    },
+    "usb-ls-interrupt-min-period-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'requested period 10 to 255 ms' (spec-allowed range); value 10 = low."
+    },
+    "usb4-80g-rate-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'up to 80 Gbps'; low null."
+    },
+    "vesa-adaptivesync-g2g-average-max-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: average of 64 grey-to-grey transitions ≤ 5 ms; notes: certification upper bound."
+    },
+    "vesa-adaptivesync-min-max-refresh-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: Adaptive-Sync operating maximum ≥ 144 Hz (certification threshold); high null."
+    },
+    "white-rabbit-sync-accuracy-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Conditions: 'Upper bound: sub-nanosecond accuracy'; low null."
+    },
+    "wifi7-max-throughput-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: maximum throughput of 'at least' 30 Gbps; lower bound of a design target; high null."
+    },
+    "x86-div-r64-latency-alderlake-p-m1": {
+      "rangeKind": "variability",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: '14 to 18 cycles depending on the operand-result pair'; value 14 = low."
+    },
+    "x86-div-r64-latency-skylake-m1": {
+      "rangeKind": "variability",
+      "centralKind": "published",
+      "basis": "Value 35 is the low end of the main 35–90 entry; stored low 32 comes from other operand pairs."
+    },
+    "x86-div-r64-latency-zen4-m1": {
+      "rangeKind": "variability",
+      "centralKind": "lower-bound",
+      "basis": "Conditions: 'depends on operand values; 10-18 cycles (Agner Fog)'; value 10 = low."
+    }
+  }
+}

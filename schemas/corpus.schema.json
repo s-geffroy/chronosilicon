@@ -332,6 +332,12 @@
                 }
               }
             ]
+          },
+          "rangeKind": {
+            "$ref": "common.schema.json#/$defs/rangeKind"
+          },
+          "centralKind": {
+            "$ref": "common.schema.json#/$defs/centralKind"
           }
         }
       }

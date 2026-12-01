@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronosilicon.local/schemas/ranges.schema.json",
+  "title": "Meaning of ranges and central values (review 2026-12-01)",
+  "type": "object",
+  "required": ["schemaVersion", "ranges"],
+  "additionalProperties": false,
+  "properties": {
+    "_comment": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "ranges": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["rangeKind", "centralKind", "basis"],
+        "additionalProperties": false,
+        "properties": {
+          "rangeKind": { "$ref": "common.schema.json#/$defs/rangeKind" },
+          "centralKind": { "$ref": "common.schema.json#/$defs/centralKind" },
+          "basis": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

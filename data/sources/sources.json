@@ -2356,7 +2356,7 @@
       "license": "2026 World Athletics. All Rights Reserved.",
       "redistribution": "reference-only",
       "accessNotes": "Opened with WebFetch on 2026-11-27; top row of the list.",
-      "verificationStatus": "qualified"
+      "verificationStatus": "pending"
     },
     {
       "id": "src-cdc-clean-hands",
@@ -3515,6 +3515,51 @@
       "license": "not stated (commercial timetable)",
       "redistribution": "reference-only",
       "accessNotes": "Flight search results copied by the user from airfrance.fr on 2026-12-01 (7 direct flights: 5 Air France, 2 Delta) and pasted into the maintainer session.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-gao-2026-ncomms-18as",
+      "title": "Bright isolated light pulses reaching 18 attoseconds from high-order harmonic generation by post-compressed Yb lasers",
+      "author": "Gao et al.",
+      "publisher": "Nature Communications 17, 8810",
+      "url": "https://doi.org/10.1038/s41467-026-76827-3",
+      "doi": "10.1038/s41467-026-76827-3",
+      "publishedDate": "2026-08-21",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "CC BY-NC-ND 4.0 (Crossref licence record)",
+      "redistribution": "reference-only",
+      "accessNotes": "Publisher page behind a login redirect; title, volume, article number, date and licence read in the Crossref record on 2026-12-01. Press coverage (Laser Focus World) reports the same 18 as duration from the authors.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-herries-2020-science-drimolen",
+      "title": "Contemporaneity of Australopithecus, Paranthropus, and early Homo erectus in South Africa",
+      "author": "Herries AIR et al.",
+      "publisher": "Science 368(6486), eaaw7293",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32241925/",
+      "doi": "10.1126/science.aaw7293",
+      "publishedDate": "2020-04-03",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "Publisher copyright; abstract on PubMed",
+      "redistribution": "reference-only",
+      "accessNotes": "Abstract read on PubMed (E-utilities) on 2026-12-01.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-wa-ratified-records-2026-07",
+      "title": "Ratified world records (Sawe, Ehammer, Charlton, McRae, Yan, Duplantis, Assefa)",
+      "author": null,
+      "publisher": "World Athletics (press release, 23 July 2026)",
+      "url": "https://worldathletics.org/news/press-releases/ratified-world-records-sawe-ehammer-charlton-mcrae-yan-duplantis-assefa",
+      "doi": null,
+      "publishedDate": "2026-07-23",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "© World Athletics; no open licence",
+      "redistribution": "reference-only",
+      "accessNotes": "Opened on 2026-12-01; ratification list read in the page text.",
       "verificationStatus": "qualified"
     }
   ]

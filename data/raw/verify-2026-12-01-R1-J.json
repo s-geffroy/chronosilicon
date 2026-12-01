@@ -1,0 +1,43 @@
+{
+ "verifiedFile": "m00-2026-12-01-R1-J_review_corrections.json",
+ "verifiedAt": "2026-12-01",
+ "verifier": "maintainer (proportionate check, ADR-0012): quote located in the fetched record (Crossref metadata, PubMed abstract, World Athletics press release)",
+ "verdicts": [
+  {
+   "id": "phys-shortest-attosecond-pulse-2026",
+   "verdict": "confirmed",
+   "checkedUrl": "https://api.crossref.org/works/10.1038/s41467-026-76827-3",
+   "evidence": "Quote located in the source on 2026-12-01.",
+   "fix": null,
+   "labelFr": "Plus courte impulsion de lumière attoseconde isolée publiée (2026)",
+   "labelEn": "Shortest isolated attosecond light pulse reported (2026)",
+   "conditionsFr": "Impulsion isolée d’ultraviolet extrême produite par génération d’harmoniques d’ordre élevé à partir d’un laser à ytterbium post-comprimé (Kansas State University et co-auteurs). Plus courte que l’unité atomique de temps (environ 24 as). Record tel que publié par les auteurs en 2026.",
+   "conditionsEn": "Isolated extreme-ultraviolet pulse from high-order harmonic generation driven by a post-compressed ytterbium laser (Kansas State University and co-authors). Shorter than the atomic unit of time (about 24 as). Record as reported by the authors in 2026.",
+   "notes": ""
+  },
+  {
+   "id": "bio-earliest-homo-erectus-cranium",
+   "verdict": "confirmed",
+   "checkedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32241925&rettype=abstract",
+   "evidence": "Quote located in the source on 2026-12-01.",
+   "fix": null,
+   "labelFr": "Temps écoulé depuis le plus ancien crâne connu d’Homo erectus (DNH 134, Drimolen, Afrique du Sud)",
+   "labelEn": "Time since the oldest known Homo erectus cranium (DNH 134, Drimolen, South Africa)",
+   "conditionsFr": "Âge du dépôt contenant DNH 134, le plus ancien crâne présentant des affinités nettes avec Homo erectus, daté d’environ 2,04 à 1,95 millions d’années. La valeur est l’extrémité la plus ancienne de l’intervalle daté.",
+   "conditionsEn": "Age of the deposit holding DNH 134, the oldest known cranium clearly related to Homo erectus, dated to about 2.04 to 1.95 million years ago. The value is the oldest end of the dated range.",
+   "notes": ""
+  },
+  {
+   "id": "day-marathon-world-record-men",
+   "verdict": "confirmed",
+   "checkedUrl": "https://worldathletics.org/news/press-releases/ratified-world-records-sawe-ehammer-charlton-mcrae-yan-duplantis-assefa",
+   "evidence": "Quote located in the source on 2026-12-01.",
+   "fix": null,
+   "labelFr": "Record du monde du marathon masculin",
+   "labelEn": "Men's marathon world record",
+   "conditionsFr": "1 h 59 min 30 s par Sabastian Sawe, Londres, 26 avril 2026 ; homologué comme record du monde par World Athletics (annonce du 23 juillet 2026). Exprimé en secondes.",
+   "conditionsEn": "1:59:30 by Sabastian Sawe, London, 26 April 2026; ratified as the world record by World Athletics (announced 23 July 2026). Shown in seconds.",
+   "notes": ""
+  }
+ ]
+}

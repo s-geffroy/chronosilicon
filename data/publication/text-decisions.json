@@ -861,24 +861,6 @@
    "basis": "rule:locator-label"
   },
   {
-   "scope": "measurement:day-marathon-best-men-m1",
-   "field": "notes",
-   "text": "'fastest'",
-   "kind": "quoted",
-   "decision": "publish",
-   "ground": "term",
-   "basis": "rule:short-term"
-  },
-  {
-   "scope": "measurement:day-marathon-best-men-m1",
-   "field": "notes",
-   "text": "'world record'",
-   "kind": "quoted",
-   "decision": "publish",
-   "ground": "term",
-   "basis": "rule:short-term"
-  },
-  {
    "scope": "measurement:day-physical-activity-week-who-m1",
    "field": "conditions.en",
    "text": "300 minutes of moderate-intensity aerobic",

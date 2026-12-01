@@ -39,8 +39,9 @@
       <dt>{t('sheet.value')}</dt>
       <dd data-testid="sheet-value">{formatValue(m.value, m.unit, lang, dig)}</dd>
       {#if m.low !== null || m.high !== null}
-        <dt>{t('sheet.interval')}</dt>
+        <dt>{m.rangeKind ? t(`range.${m.rangeKind}`) : t('sheet.interval')}</dt>
         <dd data-testid="sheet-interval">{#if m.low !== null && m.high !== null}{formatValue(m.low, m.unit, lang, dig)} – {formatValue(m.high, m.unit, lang, dig)}{:else if m.low !== null}≥ {formatValue(m.low, m.unit, lang, dig)}{:else if m.high !== null}≤ {formatValue(m.high, m.unit, lang, dig)}{/if}</dd>
+        {#if m.centralKind}<dd class="help" data-testid="sheet-central">{t('central.label')}{colon}{t(`central.${m.centralKind}`)}</dd>{/if}
       {/if}
       {#if sub}
         <dt>{t('sheet.subjective', { f: formatFrequency(app.s.frequencyHz, lang) })}</dt>
