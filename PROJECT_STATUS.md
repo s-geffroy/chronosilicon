@@ -4,14 +4,9 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 
 ## En ligne
 
-- **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`e48db4e`**, c'est-à-dire R1 v2.1 avec le statut de prototype de PUBLICATION-01. Publié le 2026-11-27 par deux avances rapides de `main` (rc5, puis R1 v2.1), runs Pages 46023767047 et 46023822104 en succès.
-- **Vérifié après déploiement** :
-  - `version.json` ;
-  - fichiers servis identiques à une reconstruction du même commit ;
-  - `publication:check` OK sur les fichiers servis ;
-  - parcours FR/EN sans erreur de console.
-
-  Rapport : `docs/publication/PUBLICATION-01/PUBLICATION-01_REPORT.md`.
+- **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`23edcf9`**, avec R1 v2.1 et les lots 2 et 3 : 353 valeurs, 12 univers. Publié le 2026-12-01 par l'utilisateur ; run Pages 46648190293 en succès.
+- **Vérifié après déploiement** : fichiers servis identiques à une reconstruction du même commit, PUB-1 OK sur les fichiers servis, parcours FR/EN sans erreur de console. Bilan : `docs/publication/R1/BILAN_2026-12-01.md`.
+- **Historique** : PUBLICATION-01 (rc5) puis R1 v2.1 (`e48db4e`) le 2026-11-27 ; rapport dans `docs/publication/PUBLICATION-01/PUBLICATION-01_REPORT.md`.
 
 ## Publié : R1 v2.1 (branche `editorial-r1c`)
 
@@ -28,7 +23,7 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 - **Corpus publié** : 279 valeurs qualifiées, dont 41 nouvelles hors informatique : physique, astronomie, biologie, physiologie, industrie, vie quotidienne. Chacune a été vérifiée contre sa source par le mainteneur. Deux doublons ont été écartés ; une valeur reste en attente (saccade, source primaire non lue).
 - **Contrôles** : 324 tests unitaires, 116 e2e sur l'artefact, `publication:check` OK, `audit:gate` OK.
 
-## En cours : branche `r1-lot2` (traitement des limites)
+## Publié : lot 2 (traitement des limites)
 
 - **Lot 2** : 43 valeurs supplémentaires, vérifiées contre leurs sources (curl, pdftotext, API Europe PMC, navigateur).
   - **Chimie et physique ultrarapide** : impulsion attoseconde record, unité atomique de temps, vibration O–H de l'eau, rupture de liaison (Zewail), isomérisation du rétinal, photosynthèse, enzymes.
@@ -42,7 +37,7 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 - **Deux comparaisons de plus** : réseau et TGV, impulsion attoseconde et cycle. La fiche affiche les univers de la valeur.
 - **ESLint 10.15.0** appliqué : 7 avis modérés au lieu de 8, en développement seulement.
 
-## En cours : branche `r1-lot3` (au-dessus de `r1-lot2`)
+## Publié : lot 3
 
 - **Interface** :
   - entrée guidée « Et si chaque cycle d'un processeur à 4 GHz durait une seconde ? », calculée à partir du corpus et de la fréquence ;
