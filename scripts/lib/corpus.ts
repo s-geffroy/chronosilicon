@@ -169,6 +169,13 @@ export function runPipeline(): PipelineResult {
     scenarios: pub.scenarios,
     withheld: pub.withheld,
   } as Corpus;
+  // The spaces assume a non-empty corpus (first duration, comparison group, scenario): guaranteed here
+  // rather than by a crash in the browser (review 2026-12-01).
+  if (!corpus.measurements.some((m) => m.quantityKind === 'duration' && m.valueSI > 0)) errors.push('corpus: no published duration');
+  if (!corpus.groups.some((g) => g.kind === 'comparison')) errors.push('corpus: no comparison group');
+  if (!corpus.groups.some((g) => g.kind === 'hierarchy')) errors.push('corpus: no hierarchy group');
+  if (!corpus.scenarios.length) errors.push('corpus: no scenario');
+  if (errors.length) return { errors, corpus: null, stats: {}, findings: pub.findings };
   // The published data product has a schema of its own (review 2026-12-01).
   const validateCorpus = ajv.getSchema('https://chronosilicon.local/schemas/corpus.schema.json')!;
   if (!validateCorpus(JSON.parse(JSON.stringify(corpus)))) {
