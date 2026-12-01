@@ -60,14 +60,16 @@
 
   // ---------- strata ----------
   /** Thirteen layer tones, pale and fine at the top, dark and deep at the bottom. */
+  // An even ramp, pale to deep, without the old jump between layers 7 and 8 (review 2026-12-01).
   // Light layers carry dark ink, dark layers light ink; each pair clears WCAG AA (≥ 4.5:1).
-  const LAYERS = ['#f3efe2', '#ece3c8', '#e5d6ad', '#dcc58f', '#d4b57a', '#cca86a', '#c49a5b', '#7a5230', '#6b462d', '#5a3c29', '#4a3325', '#3b2b21', '#2b231d'];
+  const LAYERS = ['#f3efe2', '#ebe1cc', '#e3d3b5', '#dcc49e', '#d4b688', '#cca872', '#c49a5b', '#aa8651', '#836640', '#785e3c', '#5e4b32', '#453727', '#2b231d'];
+  const INK = ['#26302b', '#26302b', '#26302b', '#26302b', '#26302b', '#26302b', '#26302b', '#14110d', '#f3efe2', '#f3efe2', '#f3efe2', '#f3efe2', '#f3efe2'];
   const strata = BANDS.map((b, i) => {
     const inBand = durations.filter((m) => bandOf(m.valueSI) === b.id);
     const center = b.hi === Infinity ? Math.log10(b.lo) + 2 : (Math.log10(b.lo) + Math.log10(b.hi)) / 2;
     const pool = inBand.filter((m) => UNIVERSE_OF[phenomenonOf(m).domain] !== 'computing');
     const ex = (pool.length ? pool : inBand).slice().sort((a, b2) => Math.abs(Math.log10(a.valueSI) - center) - Math.abs(Math.log10(b2.valueSI) - center))[0] ?? null;
-    return { band: b, n: inBand.length, ex, bg: LAYERS[i]!, fg: i < 7 ? '#26302b' : '#f3efe2' };
+    return { band: b, n: inBand.length, ex, bg: LAYERS[i]!, fg: INK[i]! };
   });
   const win: [number, number] = [WINDOW[0], WINDOW[1]];
 </script>

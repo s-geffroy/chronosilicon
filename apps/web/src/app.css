@@ -265,3 +265,15 @@ dialog header { position: sticky; top: -1rem; z-index: 2; background: var(--pane
 .chart figcaption { margin: 0 0 0.5rem; }
 .legend-more summary { cursor: pointer; font-size: 0.8rem; }
 .legend-more p { max-width: 68ch; }
+.interval.cut-left { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.interval.cut-right { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.interval.one-sided { border: 0; background: none; }
+.interval.open-low { background: linear-gradient(to left, var(--interval-edge, var(--muted)), transparent); }
+.interval.open-high { background: linear-gradient(to right, var(--interval-edge, var(--muted)), transparent); }
+.legend .interval.one-sided { width: 1.4rem; height: 0.35rem; }
+.cross-line .prov { font-size: 0.75rem; color: var(--muted); }
+.gantt tr.critical .gantt-bar { background: var(--focus); } /* critical-path steps stand out; the badge says it in words */
+/* Sheet rows without their own label stay in the value column (they used to shift the grid). */
+dialog dd.flag { grid-column: 1 / -1; }
+dialog dd[data-testid='sheet-central'] { grid-column: 2; }
+@media (max-width: 40rem) { dialog dd[data-testid='sheet-central'] { grid-column: 1; } }

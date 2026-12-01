@@ -215,6 +215,7 @@
             <li><span class="dot prov-conventional"></span>{t('prov.conventional')}</li>
             <li><span class="dot prov-illustrative"></span>{t('prov.illustrative')}</li>
             <li><span class="interval"></span>{t('legend.interval')}</li>
+          <li><span class="interval one-sided open-low"></span>{t('legend.oneSided')}</li>
           </ul>
           <details class="legend-more"><summary>{t('legend.more')}</summary><p>{t('legend.explain')}</p></details>
         </figcaption>
@@ -240,8 +241,15 @@
                   <span class="meta">{t(`universe.${universeOf(m)}`)} · <span class:flag={m.provenanceType === 'conventional' || m.provenanceType === 'illustrative'}>{t(`prov.${m.provenanceType}`)}</span></span>
                 </span>
                 <span class="track" style:--dec={zoom[1] - zoom[0]}>
-                  {#if m.lowSI !== null && m.highSI !== null && m.lowSI > 0}
-                    <span class="interval" style:left="{pos(m.lowSI)}%" style:width="{Math.max(0.5, pos(m.highSI) - pos(m.lowSI))}%" title={t('timeline.interval', { low: fmtAxis(m.lowSI), high: fmtAxis(m.highSI) })}></span>
+                  {#if m.lowSI !== null && m.highSI !== null && m.lowSI > 0 && m.lowSI < m.highSI}
+                    {@const a = pos(m.lowSI)}
+                    {@const b = pos(m.highSI)}
+                    <!-- A range cut by the zoom shows an open (dashed) end (review 2026-12-01). -->
+                    <span class="interval" class:cut-left={a < 0} class:cut-right={b > 100} style:left="{Math.max(0, a)}%" style:width="{Math.max(0.5, Math.min(100, b) - Math.max(0, a))}%" title={t('timeline.interval', { low: fmtAxis(m.lowSI), high: fmtAxis(m.highSI) })}></span>
+                  {:else if boundPrefix(m) !== ''}
+                    <!-- One-sided bound: a fading bar towards the open side (≤ to the left, ≥ to the right). -->
+                    <span class="interval one-sided" class:open-low={boundPrefix(m) === '≤ '} class:open-high={boundPrefix(m) === '≥ '}
+                      style:left={boundPrefix(m) === '≤ ' ? `${Math.max(0, pos(m.valueSI) - 6)}%` : `${pos(m.valueSI)}%`} style:width="{Math.min(6, boundPrefix(m) === '≤ ' ? pos(m.valueSI) : 100 - pos(m.valueSI))}%" title={boundPrefix(m) + fmtAxis(m.valueSI)}></span>
                   {/if}
                   <span class="dot prov-{m.provenanceType}" style:left="{pos(m.valueSI)}%"></span>
                   <span class="val" style:left={pos(m.valueSI) <= 50 ? `${pos(m.valueSI)}%` : null} style:right={pos(m.valueSI) > 50 ? `${100 - pos(m.valueSI)}%` : null} style:max-width={`${pos(m.valueSI) <= 50 ? 100 - pos(m.valueSI) : pos(m.valueSI)}%`}>{boundPrefix(m)}{app.s.axis === 'physical' ? `${formatPhysicalDuration(m.valueSI, lang)} · ${formatCalendar(subj(m.valueSI), lang)}` : `${formatCalendar(subj(m.valueSI), lang)} · ${formatPhysicalDuration(m.valueSI, lang)}`}</span>
@@ -268,7 +276,7 @@
             {#each shown as m (m.id)}
               <tr>
                 <th scope="row"><button type="button" class="link" onclick={() => open(m)}>{label(m)}</button></th>
-                <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}{#if m.uncertainty}<span class="unc" data-testid="table-uncertainty">{uncText(m)}</span>{/if}{#if m.low !== null && m.high !== null} ({formatValue(m.low, m.unit, lang, digitsFor(m))} – {formatValue(m.high, m.unit, lang, digitsFor(m))}){/if}</td>
+                <td>{boundPrefix(m)}{formatValue(m.value, m.unit, lang, digitsFor(m))}{#if m.uncertainty}<span class="unc" data-testid="table-uncertainty">{uncText(m)}</span>{/if}{#if m.low !== null && m.high !== null} ({formatValue(m.low, m.unit, lang, digitsFor(m))} – {formatValue(m.high, m.unit, lang, digitsFor(m))}){/if}</td>
                 <td>{formatPhysicalDuration(m.valueSI, lang)}</td>
                 <td>{formatCalendar(subj(m.valueSI), lang)}</td>
                 <td>{domainName(m)}</td>

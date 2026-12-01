@@ -7,6 +7,7 @@ const corpus = JSON.parse(readFileSync('data/validated/corpus.json', 'utf8')) as
   withheld: unknown[];
 };
 const firstDuration = corpus.measurements.find((m) => m.quantityKind === 'duration');
+const corpusVersion = (JSON.parse(readFileSync('data/validated/corpus.json', 'utf8')) as { corpusVersion: string }).corpusVersion;
 
 async function noConsoleErrors(page: Page) {
   const errors: string[] = [];
@@ -259,7 +260,7 @@ test('V3 simulation: dependent vs independent reads, capacity, critical path, ex
   const json = JSON.parse(readFileSync((await dl.path())!, 'utf8'));
   expect(json.result.scenarioId).toBe('sc-dram-independent-reads');
   expect(json.result.makespan).toBe('640000000'); // femtoseconds, decimal string
-  expect(json.corpusVersion).toMatch(/^0\.3\.0\+/);
+  expect(json.corpusVersion).toBe(corpusVersion);
   expect(json.capacity).toBe(1);
 });
 
@@ -348,7 +349,10 @@ test('excerpts are withheld when redistribution is not established (AUD-012/017)
 test('table view shows every dispersion with its type (review of uncertainty, M1)', async ({ page }) => {
   await page.goto('./#/timeline?lang=en&view=table');
   const cells = page.getByTestId('table-uncertainty');
-  await expect(cells).toHaveCount(3);
+  // Derived from the corpus (review 2026-12-01: a hard-coded count broke when a dispersion was added).
+  const expected = corpus.measurements.filter((m) => m.quantityKind === 'duration' && (m as { uncertainty?: unknown }).uncertainty
+    && m.valueSI >= 1e-18 && m.valueSI <= 1e18).length;
+  await expect(cells).toHaveCount(expected);
   await expect(page.getByTestId('duration-table')).toContainText('± 2 ms (standard error)');
   await expect(page.getByTestId('duration-table')).toContainText('± 25 ms (unspecified ±)');
 });
@@ -385,7 +389,7 @@ test('universal chronology: bands zoom, search and universes are shareable', asy
   await expect(page.locator('[data-testid="chart-rows"] button').first()).toContainText(/heart/i);
   await page.getByTestId('search').fill('');
   await page.getByTestId('universe-biology').click();
-  await expect(page).toHaveURL(/u=biology&/);
+  await expect(page).toHaveURL(/[?&]u=biology(&|$)/);
   const shown = Number((await page.getByTestId('count').textContent())!.match(/\d+/)![0]);
   expect(shown).toBeGreaterThan(0);
   expect(shown).toBeLessThan(total);

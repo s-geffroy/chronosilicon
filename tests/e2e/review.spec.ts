@@ -4,6 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures';
+import AxeBuilder from '@axe-core/playwright';
 
 interface M { id: string; quantityKind: string; valueSI: number; provenanceType: string; phenomenonId: string }
 const corpus = JSON.parse(readFileSync('data/validated/corpus.json', 'utf8')) as {
@@ -129,4 +130,22 @@ test('open data files are served next to the site', async ({ request }) => {
   expect(csv.status()).toBe(200);
   const og = await request.get('./og-image.png');
   expect(og.status()).toBe(200);
+});
+
+test('static pages: one per space and language, indexable, with the values and a link to the atlas', async ({ page, request }) => {
+  await page.goto('./fr/timeline/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chronologie logarithmique des durées');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr\/timeline\/$/);
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', /\/en\/timeline\/$/);
+  const n = corpus.measurements.filter((m) => m.quantityKind === 'duration' && m.valueSI > 0).length;
+  await expect(page.locator('ol.values > li')).toHaveCount(n);
+  const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(res.violations.map((v) => `${v.id} (${v.nodes.length})`)).toEqual([]);
+  await page.getByRole('link', { name: 'Ouvrir la vue interactive' }).click();
+  await expect(page.getByTestId('timeline')).toBeVisible();
+  await page.goto('./en/simulation/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Discrete-event');
+  const sitemap = await (await request.get('./sitemap.xml')).text();
+  expect(sitemap.match(/<loc>/g)).toHaveLength(19);
 });

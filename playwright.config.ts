@@ -27,7 +27,8 @@ export default defineConfig({
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: PREBUILT ? PREVIEW : `BASE_PATH=${BASE_PATH} npm run -w @chronosilicon/web build && ${PREVIEW}`,
+    // Without E2E_PREBUILT the site is rebuilt with the same steps as `npm run build` (open data, static pages).
+    command: PREBUILT ? PREVIEW : `npm run export:data && BASE_PATH=${BASE_PATH} npm run -w @chronosilicon/web build && npm run prerender && ${PREVIEW}`,
     url: `http://127.0.0.1:${PORT}${BASE_PATH}`,
     reuseExistingServer: false,
     timeout: 180_000,
