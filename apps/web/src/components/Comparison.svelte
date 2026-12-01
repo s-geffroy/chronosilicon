@@ -21,13 +21,14 @@
     </select>
   </label>
   <div class="notice" role="note" data-testid="cmp-note">
-    <p><strong>{t('cmp.comparability')} :</strong> {t(`cmp.${group.comparability}`)}.</p>
+    <p><strong>{t('cmp.comparability')}{lang === 'fr' ? '\u00a0' : ''}:</strong> {t(`cmp.${group.comparability}`)}.</p>
     <p>{group.note[lang]}</p>
     {#if group.quantityKind === 'frequency'}<p><strong>{t('cmp.freqWarning')}</strong></p>{/if}
     {#if group.quantityKind === 'duration'}<p>{t('cmp.commonObserver', { f: formatFrequency(app.s.frequencyHz, lang) })}</p>{/if}
   </div>
+  <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-  <div class="table-wrap" tabindex="0" role="region" aria-label={t('view.table')}>
+  <div class="table-wrap" tabindex="0" role="region" aria-label={group.label[lang]}>
     <table data-testid="cmp-table">
       <caption>{group.label[lang]}</caption>
       <thead>

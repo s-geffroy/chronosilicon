@@ -45,7 +45,7 @@ export interface JournalLine {
 }
 
 /** Phrases are fixed templates: the journal cannot say anything the events do not say. */
-export function narrate(result: SimulationResult, observer: Observer, lang: Lang, label: (taskId: string) => string): JournalLine[] {
+export function narrate(result: SimulationResult, observer: Observer, lang: Lang, label: (taskId: string) => string, resLabel: (resourceId: string) => string = (id) => id): JournalLine[] {
   const lines: JournalLine[] = [];
   // Subjective time at an absolute instant: ∫ over [0, s].
   const at = (s: number) => toSubjective(s, observer, 0);
@@ -98,7 +98,7 @@ export function narrate(result: SimulationResult, observer: Observer, lang: Lang
       gapSubjective: null,
       incomplete: now.incomplete,
       seq: e.seq,
-      text: translate(lang, `journal.${e.kind}`, { task: label(e.taskId), res: e.resourceId ?? '—' }),
+      text: translate(lang, `journal.${e.kind}`, { task: label(e.taskId), res: e.resourceId === null || e.resourceId === undefined ? '—' : resLabel(e.resourceId) }),
     });
     prev = e.time;
   }

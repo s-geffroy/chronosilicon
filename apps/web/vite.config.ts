@@ -37,6 +37,9 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
     __COMMIT__: JSON.stringify(commit),
   },
-  build: { outDir: 'dist', emptyOutDir: true, sourcemap: true, target: 'es2022' },
+  // JSON imports as JSON.parse('…'): faster to parse than an object literal (review 2026-12-01).
+  json: { stringify: true },
+  // No public source map (ADR-0014): the published bundle is the reviewed artifact; maps stay local.
+  build: { outDir: 'dist', emptyOutDir: true, sourcemap: false, target: 'es2022' },
   server: { fs: { allow: ['../..'] } },
 });

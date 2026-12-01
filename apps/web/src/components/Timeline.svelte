@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DOMAINS, UNIVERSES, UNIVERSE_OF, type Domain, type NormalizedMeasurement, type ProvenanceType, type Universe } from '@chronosilicon/ontology';
+  import { DOMAINS, UNIVERSES, type Domain, type NormalizedMeasurement, type ProvenanceType, type Universe } from '@chronosilicon/ontology';
   import { clockedObserver, toSubjective } from '@chronosilicon/observers';
   import { app } from '../lib/app.svelte';
   import { corpus, phenomenonOf } from '../lib/corpus';
@@ -10,6 +10,7 @@
   import CrossComparisons from './CrossComparisons.svelte';
   import GuidedIntro from './GuidedIntro.svelte';
   import TimeHero from './TimeHero.svelte';
+  import { filterMeasurements, universesOfPhenomenon } from '../lib/filter';
   import { BANDS, WINDOW, axisWindow, bandOf, bandWindow, clampZoom, decades, labelStep, position } from '../lib/timescale';
 
   const t = app.t;
@@ -18,7 +19,7 @@
 
   const presentDomains: Domain[] = DOMAINS.filter((d) => corpus.measurements.some((m) => phenomenonOf(m).domain === d));
   // ADR-0012 / R1 v2.1: twelve universes; a phenomenon may belong to several (editorial projection), the first is its colour.
-  const universesOfM = (m: NormalizedMeasurement): readonly Universe[] => phenomenonOf(m).universes ?? [UNIVERSE_OF[phenomenonOf(m).domain]];
+  const universesOfM = (m: NormalizedMeasurement): readonly Universe[] => universesOfPhenomenon(phenomenonOf(m));
   const universeOf = (m: NormalizedMeasurement) => universesOfM(m)[0]!;
   const presentUniverses: Universe[] = UNIVERSES.filter((u) => corpus.measurements.some((m) => universesOfM(m).includes(u)));
   const presentProv: ProvenanceType[] = PROVENANCES.filter((p) => corpus.measurements.some((m) => m.provenanceType === p));
@@ -26,16 +27,13 @@
   const activeDomains = $derived(app.s.domains ?? presentDomains);
   const activeProv = $derived(app.s.provenance ?? presentProv);
   const activeUniverses = $derived(app.s.universes ?? presentUniverses);
-  /** Accent- and case-insensitive search on both languages. */
-  const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const query = $derived(fold(app.s.query));
-
-  const filtered = $derived(
-    corpus.measurements.filter((m) =>
-      activeDomains.includes(phenomenonOf(m).domain) && activeProv.includes(m.provenanceType)
-      && universesOfM(m).some((u) => activeUniverses.includes(u))
-      && (!query || fold(`${phenomenonOf(m).label.fr} ${phenomenonOf(m).label.en}`).includes(query))),
-  );
+  const filtered = $derived(filterMeasurements(corpus.measurements, phenomenonOf, {
+    domains: app.s.domains, provenance: app.s.provenance, universes: app.s.universes, query: app.s.query,
+  }));
+  const filtering = $derived(app.s.domains !== null || app.s.provenance !== null || app.s.universes !== null || app.s.query !== '');
+  const clearFilters = () => app.set({ query: '', domains: null, provenance: null, universes: null });
+  /** In-page jumps without touching the hash (the hash holds the app state). */
+  const jump = (id: string) => { const el = document.getElementById(id); if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); } };
   const durations = $derived(filtered.filter((m) => m.quantityKind === 'duration').sort((a, b) => a.valueSI - b.valueSI));
   const positive = $derived(durations.filter((m) => m.valueSI > 0));
 
@@ -47,6 +45,19 @@
   const zoom = $derived(app.s.zoom ? clampZoom(app.s.zoom, win) : home);
   const inZoom = (sec: number) => sec >= 10 ** zoom[0] && sec <= 10 ** zoom[1];
   const shown = $derived(positive.filter((m) => inZoom(m.valueSI)));
+  /**
+   * Rows are rendered in batches after the first paint (review 2026-12-01: laying out all rows at
+   * boot cost ~0.6 s on a mid-range phone, though they sit several screens below the fold).
+   * Filters, counts and exports always use the full list.
+   */
+  const BATCH = 60;
+  let rendered = $state(BATCH);
+  $effect(() => {
+    if (rendered >= shown.length) return;
+    const id = setTimeout(() => { rendered += BATCH; }, 16);
+    return () => clearTimeout(id);
+  });
+  const visibleRows = $derived(shown.slice(0, rendered));
   const pos = (sec: number) => position(sec, zoom);
   const decs = $derived(decades(zoom));
   const step = $derived(labelStep(zoom));
@@ -98,14 +109,13 @@
 
 <section aria-labelledby="tl-h" data-testid="timeline">
   <h1 id="tl-h">{t('timeline.heading')}</h1>
-  <p>{t('timeline.intro')}</p>
+  <p>{t('timeline.intro')} <button type="button" class="link" onclick={() => jump('explore-h')} data-testid="jump-chronology">{t('timeline.jump')}</button></p>
 
   <TimeHero />
 
   <GuidedIntro />
 
-  <CrossComparisons />
-
+  <h2 id="explore-h" class="explore-h">{t('timeline.explore')}</h2>
   <div class="toolbar">
     <ObserverControl />
     <fieldset class="seg">
@@ -184,27 +194,45 @@
   <p class="count" aria-live="polite" data-testid="count">{t('filter.count', { n: filtered.length, total: corpus.measurements.length })}</p>
 
   {#if filtered.length === 0}
-    <p class="notice">{t('filter.empty')}</p>
+    <p class="notice" data-testid="empty">{t('filter.empty')} <button type="button" class="link" onclick={clearFilters} data-testid="clear-filters">{t('filter.clear')}</button></p>
+  {:else if filtering}
+    <p class="help"><button type="button" class="link" onclick={clearFilters} data-testid="clear-filters">{t('filter.clear')}</button></p>
   {/if}
 
   {#if positive.length > 0}
     {#if app.s.view === 'chart'}
       <p class="zoom-status" tabindex="-1" aria-live="polite" data-testid="zoom-status">{t('timeline.window', { from: physLabel(zoom[0]), to: physLabel(zoom[1]), n: shown.length })}</p>
-      <figure class="chart" aria-describedby="axis-cap">
+      <figure class="chart">
+        <!-- Read before the rows: what the axis and the marks mean (review 2026-12-01). -->
+        <figcaption id="axis-cap">
+          {t('timeline.caption', { from: physLabel(zoom[0]), to: physLabel(zoom[1]), f: formatFrequency(app.s.frequencyHz, lang), step })}
+          {#if shown.length < positive.length}<span data-testid="outside"> {t('timeline.outside', { n: positive.length - shown.length })}</span>{/if}
+          <ul class="legend" aria-label={t('legend.label')}>
+            <li><span class="dot prov-documented"></span>{t('prov.documented')}</li>
+            <li><span class="dot prov-measured"></span>{t('prov.measured')}</li>
+            <li><span class="dot prov-calculated"></span>{t('prov.calculated')}</li>
+            <li><span class="dot prov-estimated"></span>{t('prov.estimated')}</li>
+            <li><span class="dot prov-conventional"></span>{t('prov.conventional')}</li>
+            <li><span class="dot prov-illustrative"></span>{t('prov.illustrative')}</li>
+            <li><span class="interval"></span>{t('legend.interval')}</li>
+          </ul>
+          <details class="legend-more"><summary>{t('legend.more')}</summary><p>{t('legend.explain')}</p></details>
+        </figcaption>
         <div class="bands" role="group" aria-label={t('timeline.bands')} data-testid="bands">
           {#each bandsShown as b (b.id)}
             <button type="button" class="band band-{b.id}" style:left="{b.a}%" style:width="{b.z - b.a}%" title={t(`band.${b.id}`)}
               onclick={() => setZoom(bandWindow(b, win))} data-testid={`band-${b.id}`}><span class="full sr-only">{t(`band.${b.id}`)}</span><span class="short" aria-hidden="true">{t(`band.short.${b.id}`)}</span></button>
           {/each}
         </div>
-        <div class="axis" aria-hidden="true">
+        <div class="axis" aria-hidden="true" data-name={t('axis.physical')}>
           {#each decs as e (e)}{#if (e - zoom[0]) % step === 0}<span class="tick" style:left="{pos(10 ** e)}%">{physLabel(e)}</span>{/if}{/each}
         </div>
-        <div class="axis axis-subj" aria-hidden="true">
+        <div class="axis axis-subj" aria-hidden="true" data-name={t('axis.subjective')}>
           {#each decs as e (e)}{#if (e - zoom[0]) % step === 0}<span class="tick" style:left="{pos(10 ** e)}%">{subjLabel(e)}</span>{/if}{/each}
         </div>
+        <button type="button" class="link skip-list" onclick={() => jump('after-list')} data-testid="skip-list">{t('timeline.skipList', { n: shown.length })}</button>
         <ol class="rows" data-testid="chart-rows">
-          {#each shown as m (m.id)}
+          {#each visibleRows as m (m.id)}
             <li>
               <button type="button" class="row dom-{phenomenonOf(m).domain} uni-{universeOf(m)}" onclick={() => open(m)} data-id={m.id} data-band={bandOf(m.valueSI)}>
                 <span class="row-label">
@@ -223,23 +251,11 @@
             </li>
           {/each}
         </ol>
-        <ul class="legend" aria-label={t('legend.label')}>
-          <li><span class="dot prov-documented"></span>{t('prov.documented')}</li>
-          <li><span class="dot prov-measured"></span>{t('prov.measured')}</li>
-          <li><span class="dot prov-calculated"></span>{t('prov.calculated')}</li>
-          <li><span class="dot prov-estimated"></span>{t('prov.estimated')}</li>
-          <li><span class="dot prov-conventional"></span>{t('prov.conventional')}</li>
-          <li><span class="dot prov-illustrative"></span>{t('prov.illustrative')}</li>
-          <li><span class="interval"></span>{t('legend.interval')}</li>
-        </ul>
-        <figcaption id="axis-cap">
-          {t('timeline.caption', { from: physLabel(zoom[0]), to: physLabel(zoom[1]), f: formatFrequency(app.s.frequencyHz, lang) })}
-          {#if shown.length < positive.length}<span data-testid="outside"> {t('timeline.outside', { n: positive.length - shown.length })}</span>{/if}
-        </figcaption>
       </figure>
     {:else}
+      <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div class="table-wrap" tabindex="0" role="region" aria-label={t('view.table')}>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="explore-h">
         <table data-testid="duration-table">
           <caption>{t('timeline.heading')}</caption>
           <thead>
@@ -271,10 +287,11 @@
   {/if}
 
   {#if cycles.length > 0}
-    <h2>{t('cycles.heading')}</h2>
+    <h2 id="cycles-h">{t('cycles.heading')}</h2>
     <p>{t('cycles.intro')}</p>
+    <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <div class="table-wrap" tabindex="0" role="region" aria-label={t('view.table')}>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cycles-h">
       <table data-testid="cycles-table">
         <thead><tr><th scope="col">{t('col.phenomenon')}</th><th scope="col">{t('col.value')}</th><th scope="col">{t('col.configuration')}</th><th scope="col">{t('col.provenance')}</th></tr></thead>
         <tbody>
@@ -290,10 +307,11 @@
   {/if}
 
   {#if others.length > 0}
-    <h2>{t('other.heading')}</h2>
+    <h2 id="other-h">{t('other.heading')}</h2>
     <p>{t('other.intro')}</p>
+    <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <div class="table-wrap" tabindex="0" role="region" aria-label={t('view.table')}>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="other-h">
       <table data-testid="other-table">
         <thead><tr><th scope="col">{t('col.phenomenon')}</th><th scope="col">{t('col.value')}</th><th scope="col">{t('col.domain')}</th><th scope="col">{t('col.provenance')}</th></tr></thead>
         <tbody>
@@ -307,6 +325,10 @@
       </table>
     </div>
   {/if}
+
+  <p id="after-list" class="help"><button type="button" class="link" onclick={() => jump('explore-h')}>{t('timeline.backToFilters')}</button></p>
+
+  <CrossComparisons />
 
   <ExportPanel measurements={filtered} />
 </section>

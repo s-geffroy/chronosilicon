@@ -9,15 +9,17 @@
   const t = app.t;
   const lang = $derived(app.s.lang);
   const scenarios = corpus.scenarios;
-  const def = $derived(scenarios.find((s) => s.id === app.s.scenario) ?? scenarios[0]!);
+  const def = $derived(scenarios.find((s) => s.id === app.s.scenario) ?? scenarios.find((s) => s.id === 'sc-dram-independent-reads') ?? scenarios[0]!);
   const firstRes = $derived(def.resources[0] ?? null);
   const capacity = $derived(firstRes ? (app.s.capacity ?? firstRes.capacity) : null);
   const run = $derived(runScenario(def, firstRes && capacity !== null ? { [firstRes.id]: capacity } : {}));
   const label = (taskId: string) => {
     const tk = def.tasks.find((x) => x.id === taskId)!;
-    return `${taskId} (${phenomenonOf(measurementById.get(tk.measurementId)!).label[lang]})`;
+    const n = def.tasks.findIndex((x) => x.id === taskId) + 1;
+    return `${t('sim.step', { n })} (${phenomenonOf(measurementById.get(tk.measurementId)!).label[lang]})`;
   };
-  const lines = $derived(narrate(run.result, clockedObserver(app.s.frequencyHz), lang, label));
+  const resLabel = (id: string) => (def.resources.find((r) => r.id === id)?.kind === 'ram' ? t('sim.resource.ram') : id);
+  const lines = $derived(narrate(run.result, clockedObserver(app.s.frequencyHz), lang, label, resLabel));
 </script>
 
 <section aria-labelledby="imm-h" data-testid="immersion">

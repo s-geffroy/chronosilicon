@@ -79,7 +79,7 @@
 
 <section class="hero hero-{app.s.style}" aria-labelledby="hero-h" data-testid="hero">
   {#if app.s.style === 'signal'}
-    <h2 id="hero-h" class="hero-title">{t('hero.signal.title')}</h2>
+    <h2 id="hero-h" class="hero-title">{t('hero.signal.title', { f: formatFrequency(f, lang) })}</h2>
     <p class="hero-lede">{t('hero.signal.lede', { f: formatFrequency(f, lang), c: formatPhysicalDuration(1 / f, lang) })}</p>
     <div class="scope">
       <svg viewBox="0 0 {W} 274" role="group" aria-labelledby="scope-desc" data-testid="scope">
@@ -95,9 +95,9 @@
           {@const px = x(m.valueSI)}
           {@const row = [150, 189, 228][i % 3]!}
           {@const short = t(`hero.mark.${m.id}` as MessageKey)}
-          <a href={app.href({ selected: m.id })} onclick={(e) => { e.preventDefault(); open(m); }}>
+          <a href={app.href({ selected: m.id })} onclick={(e) => { e.preventDefault(); open(m); }} aria-label={`${short} ${formatPhysicalDuration(m.valueSI, lang)}`}>
             <text class="mark-label" x={px} y={row} text-anchor={px < 80 ? 'start' : px > 920 ? 'end' : 'middle'}>{short}</text>
-            <text class="mark-val" x={px} y={row + 16} text-anchor={px < 80 ? 'start' : px > 920 ? 'end' : 'middle'}>{formatPhysicalDuration(m.valueSI, lang)}</text>
+            <text class="mark-val" x={px} y={row + 16} text-anchor={px < 80 ? 'start' : px > 920 ? 'end' : 'middle'}>{` ${formatPhysicalDuration(m.valueSI, lang)}`}</text>
           </a>
         {/each}
         {#each [-18, -12, -6, 0, 6, 12, 18] as e (e)}
@@ -119,11 +119,12 @@
       <div class="ribbon-ticks" aria-hidden="true">
         {#each [-18, -12, -6, 0, 6, 12, 18] as e (e)}<span style:left="{pct(e)}%">{formatDecade(e, lang)}</span>{/each}
       </div>
-      <label class="sr-only" for="ribbon-range">{t('hero.ribbon.range')}</label>
+      <label class="ribbon-label" for="ribbon-range">{t('hero.ribbon.range')}</label>
       <input id="ribbon-range" class="ribbon-range" type="range" min={WINDOW[0]} max={WINDOW[1]} step="0.05" bind:value={cursor}
         aria-valuetext={`${formatPhysicalDuration(cursorS, lang)} ; ${subj(cursorS)}`} data-testid="ribbon-range" />
     </div>
-    <div class="ribbon-readout" aria-live="polite" data-testid="ribbon-readout">
+    <!-- Not a live region: the slider's aria-valuetext already speaks each position (review 2026-12-01). -->
+    <div class="ribbon-readout" data-testid="ribbon-readout">
       <span class="big">{formatPhysicalDuration(cursorS, lang)}</span>
       <span>{t('hero.ribbon.subjective', { f: formatFrequency(f, lang), s: subj(cursorS) })}</span>
       {#if nearest}<span class="near">{t('hero.ribbon.near')} <button type="button" class="link" onclick={() => open(nearest!)}>{label(nearest)}</button> ({formatPhysicalDuration(nearest.valueSI, lang)})</span>{/if}

@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 
@@ -159,25 +159,29 @@ test('share link reproduces the state', async ({ page, context }) => {
   await expect(p2.getByTestId('frequency')).toHaveValue('3');
 });
 
-test('accessibility: no axe violations (WCAG 2.1 AA) on main views', async ({ page }) => {
-  // Scans 9 views plus the sheet sequentially: 25.4 s of 30 s in Firefox at the audit baseline, and over 30 s
-  // under host load (REMEDIATION-01 gate, load average 14). Timeout raised; the expectations are unchanged.
-  test.setTimeout(90_000);
-  for (const r of ['timeline', 'converter', 'about', 'simulation', 'architecture', 'comparison', 'observers', 'immersion', 'laboratory']) {
+// One test per view, each in a fresh page (review 2026-12-01): long same-page sequences of axe scans
+// timed out under load and crashed Firefox in the container (seen on the original build too).
+const A11Y_VIEWS = ['timeline', 'converter', 'about', 'simulation', 'architecture', 'comparison', 'observers', 'immersion', 'laboratory'] as const;
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+async function ready(page: Page) {
+  await expect(page.locator('main h1')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}
+for (const r of A11Y_VIEWS) {
+  test(`accessibility: no axe violations (WCAG 2.1 AA) on ${r}`, async ({ page }) => {
     await page.goto(`./#/${r}?lang=fr`);
-    // Deterministic readiness instead of 'networkidle', which became flaky in Firefox once the
-    // self-hosted fonts load on demand (design identity, ADR-0013). Expectations are unchanged.
-    await expect(page.locator('main h1')).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
-    const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    await ready(page);
+    const res = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(res.violations.map((v) => `${r}: ${v.id} (${v.nodes.length})`)).toEqual([]);
-  }
-  if (firstDuration) {
-    await page.goto(`./#/timeline?lang=en&level=scientific&sel=${firstDuration.id}`);
-    await expect(page.getByTestId('sheet')).toBeVisible();
-    const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    expect(res.violations.map((v) => `sheet: ${v.id} (${v.nodes.length})`)).toEqual([]);
-  }
+  });
+}
+test('accessibility: no axe violations (WCAG 2.1 AA) on an open sheet', async ({ page }) => {
+  expect(firstDuration).toBeDefined();
+  await page.goto(`./#/timeline?lang=en&level=scientific&sel=${firstDuration!.id}`);
+  await expect(page.getByTestId('sheet')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const res = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(res.violations.map((v) => `sheet: ${v.id} (${v.nodes.length})`)).toEqual([]);
 });
 
 test('internal navigation links all resolve', async ({ page }) => {
@@ -238,7 +242,7 @@ test('V3 simulation: dependent vs independent reads, capacity, critical path, ex
   await page.goto('./#/simulation?lang=en&sc=sc-dram-dependent-reads');
   await expect(page.getByTestId('sim-excluded')).toContainText('Not modelled');
   await expect(page.getByTestId('sim-makespan')).toHaveText('640 ns');
-  await expect(page.getByTestId('sim-critical')).toHaveText('r1 → r2 → r3 → r4 → r5 → r6 → r7 → r8');
+  await expect(page.getByTestId('sim-critical')).toHaveText('1 → 2 → 3 → 4 → 5 → 6 → 7 → 8');
   await page.getByTestId('sim-select').selectOption('sc-dram-independent-reads');
   await expect(page.getByTestId('sim-makespan')).toHaveText('160 ns');
   await page.getByTestId('sim-capacity').fill('100');
@@ -248,7 +252,7 @@ test('V3 simulation: dependent vs independent reads, capacity, critical path, ex
   await page.getByTestId('sim-capacity').press('Enter');
   await expect(page.getByTestId('sim-makespan')).toHaveText('640 ns');
   await expect(page).toHaveURL(/cap=1/);
-  await expect(page.getByTestId('sim-overlap')).toHaveText('0 %');
+  await expect(page.getByTestId('sim-overlap')).toHaveText('0%');
   await page.reload();
   await expect(page.getByTestId('sim-makespan')).toHaveText('640 ns');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('sim-export').click()]);
@@ -267,7 +271,7 @@ test('V4 immersion: journal derived from the simulated events, labelled as a met
   await expect(items.nth(2)).toContainText('The model does not say what I do meanwhile');
   await page.getByTestId('imm-select').selectOption('sc-tcp-first-response');
   await expect(page).toHaveURL(/sc=sc-tcp-first-response/);
-  await expect(items.first()).toContainText('handshake');
+  await expect(items.first()).toContainText('step 1 (');
 });
 
 test('V5 laboratory: browser measurement labelled as such, raw samples exported; withheld data listed', async ({ page }) => {
@@ -300,14 +304,14 @@ test('no horizontal page overflow on any view (responsive)', async ({ page }) =>
 
 test('sheet shows one-sided bounds as ≥ / ≤ (review lot 2, m1)', async ({ page }) => {
   await page.goto('./#/timeline?lang=en&level=scientific&sel=hbm3e-micron-stack-bandwidth-m1');
-  await expect(page.getByTestId('sheet-interval')).toHaveText(/^≥ 1\.2 TB\/s$/);
+  await expect(page.getByTestId('sheet-interval')).toHaveText(/^≥ 1\.2\sTB\/s$/);
   await page.goto('./#/timeline?lang=en&level=scientific&sel=android-pro-audio-rtl-max-analog-m1');
-  await expect(page.getByTestId('sheet-interval')).toHaveText(/^≤ 20 ms$/);
+  await expect(page.getByTestId('sheet-interval')).toHaveText(/^≤ 20\sms$/);
 });
 
 test('sheet shows structured uncertainty with its type and the source wording (ADR-0009)', async ({ page }) => {
   await page.goto('./#/timeline?lang=en&level=scientific&sel=human-voluntary-blink-closing-phase-m1');
-  await expect(page.getByTestId('sheet-uncertainty')).toContainText(/± 2 ms \(standard error\)\s*· n = 25/);
+  await expect(page.getByTestId('sheet-uncertainty')).toContainText(/± 2\sms \(standard error\)\s*· n = 25/);
   await expect(page.getByTestId('sheet-uncertainty')).toContainText('mean ± s.e.');
   await expect(page.getByTestId('sheet-uncertainty')).not.toContainText('source excerpt');
   await expect(page.getByTestId('sheet-protocol')).not.toContainText('curation text');
@@ -316,14 +320,14 @@ test('sheet shows structured uncertainty with its type and the source wording (A
   await expect(page.getByTestId('sheet-uncertainty')).toContainText('non précisée par la source');
   // FR interface: English source excerpt and curation text are announced, never silently mixed (final review, 1 and 3)
   await expect(page.getByTestId('sheet-uncertainty')).toContainText('(extrait de la source, en anglais)');
-  await expect(page.getByTestId('sheet-protocol')).toContainText('(texte de curation en anglais)');
+  await expect(page.getByTestId('sheet-protocol')).toContainText('(notes de curation, en anglais pour l’essentiel)');
   await expect(page.getByTestId('sheet-statistics')).toHaveCount(0);
   await page.goto('./#/timeline?lang=en&level=scientific&sel=tcp-min-rto-m1');
   await expect(page.getByTestId('sheet-uncertainty')).toHaveText('Unknown (not published by the source).');
   await page.goto('./#/timeline?lang=en&level=scientific&sel=gps-zenith-one-way-light-time-m1');
   await expect(page.getByTestId('sheet-uncertainty')).toContainText('Not propagated');
   await page.goto('./#/timeline?lang=en&level=scientific&sel=cuda-null-kernel-launch-h100-m1');
-  await expect(page.getByTestId('sheet-statistics')).toContainText(/P5 4\.26 µs · P50 4\.578 µs · P95 5\.396 µs\s*· n = 150/);
+  await expect(page.getByTestId('sheet-statistics')).toContainText(/P5 4\.26\sµs · P50 4\.578\sµs · P95 5\.396\sµs\s*· n = 150/);
   await page.goto('./#/timeline?lang=en&level=scientific&sel=mlperf-v50-h200x8-llama2-70b-server-ttft-mean-m1');
   await expect(page.getByTestId('sheet-statistics')).toContainText('n not published');
 });
@@ -353,10 +357,10 @@ test('table view shows every dispersion with its type (review of uncertainty, M1
 test('experimental prototype status is visible on every view, in French and English', async ({ page }) => {
   await page.goto('./#/timeline?lang=fr');
   const banner = page.getByTestId('status-banner');
-  await expect(banner).toContainText('Prototype scientifique et pédagogique expérimental');
-  await expect(banner).toContainText('non certifiées');
+  await expect(banner).toContainText('Prototype pédagogique');
+  await expect(banner).toContainText('aucune n’est certifiée');
   await page.goto('./#/simulation?lang=en');
-  await expect(banner).toContainText('Experimental scientific and educational prototype');
+  await expect(banner).toContainText('Teaching prototype');
   await banner.getByRole('link').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
   await expect(page.getByTestId('prototype-status')).toContainText('without external human validation or certification');
@@ -417,7 +421,6 @@ test('guided entry explains the 4 GHz convention with corpus examples, and follo
 
 // Design identity: three selectable styles, each with its hero built from corpus values.
 test('style selector: signal (default), ribbon and strata, shareable and accessible', async ({ page }) => {
-  test.setTimeout(90_000);
   await page.goto('./#/timeline?lang=en');
   await expect(page.locator('html')).toHaveAttribute('data-style', 'signal');
   await expect(page.getByTestId('scope')).toBeVisible();
@@ -430,26 +433,29 @@ test('style selector: signal (default), ribbon and strata, shareable and accessi
   await expect(page.getByTestId('strata').getByRole('button')).toHaveCount(13);
   await page.getByTestId('stratum-nanosecond').click();
   await expect(page).toHaveURL(/z=-9_-6/);
-  for (const st of ['signal', 'ribbon', 'strata']) {
-    await page.goto(`./#/timeline?lang=en&st=${st}`);
-    await expect(page.getByTestId('hero')).toBeVisible();
-    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    expect(r.violations.map((v) => `${st}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
-  }
 });
 
-test('every space keeps WCAG 2.1 AA in the three styles (converter, simulation, immersion, comparison)', async ({ page }) => {
-  // 12 axe scans: desktop projects only, so the heavy scans do not starve the other a11y tests on 4 CPUs.
-  // Styles change colours and fonts only; mobile layout is covered by the responsive and a11y tests.
-  test.skip(test.info().project.name.startsWith('mobile'), 'desktop projects only');
-  test.setTimeout(150_000);
-  for (const st of ['signal', 'ribbon', 'strata']) {
-    for (const r of ['converter', 'simulation', 'immersion', 'comparison']) {
+for (const st of ['signal', 'ribbon', 'strata'] as const) {
+  test(`style ${st}: the chronology keeps WCAG 2.1 AA`, async ({ page }) => {
+    await page.goto(`./#/timeline?lang=en&st=${st}`);
+    await expect(page.getByTestId('hero')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const r = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    expect(r.violations.map((v) => `${st}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+  });
+}
+
+for (const st of ['signal', 'ribbon', 'strata'] as const) {
+  for (const r of ['converter', 'simulation', 'immersion', 'comparison'] as const) {
+    test(`style ${st}: ${r} keeps WCAG 2.1 AA`, async ({ page }) => {
+      // Styles change colours and fonts only; mobile layout is covered by the responsive and a11y tests.
+      test.skip(test.info().project.name.startsWith('mobile'), 'desktop projects only');
       await page.goto(`./#/${r}?lang=fr&st=${st}`);
       await expect(page.getByTestId(r)).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-style', st);
-      const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      await page.evaluate(() => document.fonts.ready);
+      const res = await new AxeBuilder({ page }).withTags(WCAG).analyze();
       expect(res.violations.map((v) => `${st}/${r}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(' | ')}`)).toEqual([]);
-    }
+    });
   }
-});
+}

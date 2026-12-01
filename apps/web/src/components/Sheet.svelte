@@ -4,7 +4,7 @@
   import { measurementById, phenomenonOf, sourceById } from '../lib/corpus';
   import { clockedObserver, toSubjective } from '@chronosilicon/observers';
   import { BASE_UNIT } from '@chronosilicon/metrology';
-  import { digitsFor, formatCalendar, formatFrequency, formatLevel, formatNumber, formatPhysicalDuration, formatSI, formatValue } from '../lib/format';
+  import { digitsFor, formatDate, formatCalendar, formatFrequency, formatLevel, formatNumber, formatPhysicalDuration, formatSI, formatValue } from '../lib/format';
 
   const t = app.t;
   let dialog: HTMLDialogElement | undefined = $state();
@@ -49,7 +49,7 @@
           <span class="help">{t('sheet.cycles', { n: formatNumber(sub.referenceUnits, lang, 3) })}</span>
         </dd>
         {#if level === 'explore'}
-          <dd class="analogy">{t('sheet.analogy', { t: formatCalendar(sub.subjectiveSeconds, lang) })}</dd>
+          <dd class="analogy" data-testid="sheet-analogy">{t('sheet.analogy', { t: formatCalendar(sub.subjectiveSeconds, lang) })}</dd>
         {/if}
       {/if}
       <dt>{t('sheet.conditions')}</dt><dd>{m.conditions[lang]}</dd>
@@ -61,7 +61,7 @@
       {#if m.era !== null}<dt>{t('sheet.era')}</dt><dd>{m.era}</dd>{/if}
       {#if level !== 'explore'}
         <dt>{t('sheet.si')}</dt>
-        <dd class="mono">{m.quantityKind === 'duration' ? formatPhysicalDuration(m.valueSI, lang) + ' · ' : ''}{formatSI(m.valueSI, m.value, BASE_UNIT[m.quantityKind], lang, dig)}</dd>
+        <dd class="mono" data-testid="sheet-si">{m.quantityKind === 'duration' ? formatPhysicalDuration(m.valueSI, lang) + ' · ' : ''}{formatSI(m.valueSI, m.value, BASE_UNIT[m.quantityKind], lang, dig)}</dd>
         {#if m.calculation}<dt>{t('sheet.calculation')}</dt><dd class="mono">{m.calculation.formula}</dd>{/if}
       {/if}
       {#if level === 'scientific'}
@@ -95,7 +95,7 @@
         <div class="source" data-testid="sheet-source">
           <p><cite lang={s.language ?? 'en'}>{s.title}</cite>{s.author ? ` — ${s.author}` : ''} · <span lang={s.language ?? 'en'}>{s.publisher}</span>{s.publishedDate ? ` · ${s.publishedDate}` : ''}{s.version ? ` · ${s.version}` : ''}</p>
           <p>{t('sheet.locator')}{colon}<span lang="en">{m.locator}</span></p>
-          <p>{t('sheet.accessed')} {s.accessedAt} · {t('sheet.license')}{colon}<span lang="en">{s.license}</span></p>
+          <p>{t('sheet.accessed')} <time datetime={s.accessedAt}>{formatDate(s.accessedAt, lang)}</time> · {t('sheet.license')}{colon}<span lang="en">{s.license}</span></p>
           <p><a href={s.url} rel="noopener noreferrer" target="_blank">{t('sheet.link')}</a>{s.doi ? ` · DOI ${s.doi}` : ''}</p>
         </div>
       {/if}

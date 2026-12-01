@@ -7,7 +7,8 @@
   const t = app.t;
   let msg = $state('');
   const ctx = $derived({ appVersion: APP_VERSION, commit: COMMIT, frequencyHz: app.s.frequencyHz, lang: app.s.lang });
-  const shareUrl = $derived(`${location.origin}${location.pathname}${app.href({})}`);
+  // The link carries the state but not the language: the recipient reads in their own (review 2026-12-01).
+  const shareUrl = $derived(`${location.origin}${location.pathname}${app.href({}).replace(/([?&])lang=(?:fr|en)(&|$)/, (_, a: string, b: string) => (b ? a : ''))}`);
   const base = $derived(`chronosilicon-${corpus.corpusVersion.replace(/[^\w.-]/g, '_')}`);
   async function copy() {
     try {

@@ -52,7 +52,7 @@ a { color: var(--accent); }
 .status-banner { max-width: 72rem; margin: 0.75rem auto 0; padding: 0.4rem max(1rem, env(safe-area-inset-left)); border-left: 4px solid currentColor; font-size: 0.95em; }
 .global-controls { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
 .global-controls label { display: grid; font-size: 0.85rem; color: var(--muted); }
-nav { flex-basis: 100%; border-bottom: 1px solid var(--line); }
+nav { flex-basis: 100%; min-width: 0; max-width: 100%; border-bottom: 1px solid var(--line); }
 nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 nav a { display: inline-block; padding: 0.5rem 0; text-decoration: none; color: var(--fg); border-bottom: 3px solid transparent; }
 nav a[aria-current='page'] { border-bottom-color: var(--accent); font-weight: 650; }
@@ -247,3 +247,21 @@ label.block input[type='number'] { width: 8rem; }
   .interval, .legend .interval { forced-color-adjust: none; background: GrayText; border-color: CanvasText; }
   .band { border-left-color: CanvasText; }
 }
+
+/* Review 2026-12-01: in-page jumps, sticky sheet header, compact mobile navigation. */
+.skip-list:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.explore-h { margin-top: 1.5rem; }
+.zoom-status { font-size: 0.85rem; color: var(--muted); margin: 0.25rem 0; }
+dialog header { position: sticky; top: -1rem; z-index: 2; background: var(--panel); padding-top: 0.25rem; margin-top: -0.25rem; }
+@media (max-width: 40rem) {
+  nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.15rem; }
+  nav li { flex: 0 0 auto; }
+  .intro-card:not([open]) { padding-block: 0.4rem; }
+}
+.intro-card > summary { cursor: pointer; list-style-position: outside; }
+.intro-card > summary h2 { display: inline; }
+.axis[data-name]::before { content: attr(data-name); position: absolute; right: calc(100% + 0.5rem); bottom: 0.25rem; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 40rem) { .axis[data-name]::before { content: none; } }
+.chart figcaption { margin: 0 0 0.5rem; }
+.legend-more summary { cursor: pointer; font-size: 0.8rem; }
+.legend-more p { max-width: 68ch; }

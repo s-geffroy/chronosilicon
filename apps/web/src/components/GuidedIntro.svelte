@@ -13,11 +13,13 @@
   const EXAMPLES = ['intel-xeon5500-local-dram-latency-m1', 'human-voluntary-blink-duration-m1', 'physio-heartbeat-interval-m1'];
   const examples = EXAMPLES.map((id) => corpus.measurements.find((m) => m.id === id)).filter((m) => m !== undefined);
   const subj = (s: number) => formatCalendar(toSubjective(s, clockedObserver(app.s.frequencyHz)).subjectiveSeconds, lang);
+  let open = $state(typeof window === 'undefined' || window.matchMedia('(min-width: 40rem)').matches);
   const cycle = $derived(formatPhysicalDuration(1 / app.s.frequencyHz, lang));
 </script>
 
-<section class="intro-card" aria-labelledby="intro-h" data-testid="guided-intro">
-  <h2 id="intro-h">{t('intro.heading', { f: formatFrequency(app.s.frequencyHz, lang) })}</h2>
+<!-- Open on wide screens, folded on phones so the chronology comes sooner (review 2026-12-01). -->
+<details class="intro-card" bind:open data-testid="guided-intro">
+  <summary><h2 id="intro-h">{t('intro.heading', { f: formatFrequency(app.s.frequencyHz, lang) })}</h2></summary>
   <p>{t('intro.cycle', { f: formatFrequency(app.s.frequencyHz, lang), c: cycle })}</p>
   <ul>
     <li>{t('intro.second', { s: subj(1) })}</li>
@@ -26,4 +28,4 @@
     {/each}
   </ul>
   <p class="help">{t('intro.note')}</p>
-</section>
+</details>

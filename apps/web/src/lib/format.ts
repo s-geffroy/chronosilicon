@@ -209,3 +209,11 @@ export function formatCount(n: number, lang: Lang): string {
   }
   return formatNumber(n, lang, 2);
 }
+
+/** ISO date (YYYY-MM-DD) in the reader's language: "1 décembre 2026" / "1 December 2026" (review 2026-12-01). */
+export function formatDate(iso: string, lang: Lang): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+}

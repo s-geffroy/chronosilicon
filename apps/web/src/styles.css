@@ -142,7 +142,7 @@ h1, h2 { font-family: var(--font-display, var(--font)); }
 .scope-list .mark-val-html { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
 /* On small screens the SVG text would shrink below legibility: labels move to the list. */
 @media (max-width: 40rem) {
-  .scope a { display: none; } /* the list below carries the same links, readable */
+  .scope a, .scope .readout, .scope .axis-label { display: none; } /* the list below carries the same links, readable */
   .scope-list { display: block; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -152,8 +152,9 @@ h1, h2 { font-family: var(--font-display, var(--font)); }
 
 /* Ribbon: 36 decades as a continuous spectrum, with a cursor. */
 .ribbon-wrap { position: relative; }
-.ribbon { height: 3.25rem; border-radius: 0.5rem; background: linear-gradient(90deg,
-  #4b2a8c 0%, #3446c9 14%, #1f8fd6 28%, #18a89a 42%, #5cb846 54%, #d8c22e 66%, #f08a24 78%, #c8402a 89%, #6b2a1d 100%); }
+/* One-hue sequential ramp, pale (short) to deep (long): a rainbow read as a light spectrum (review 2026-12-01). */
+.ribbon { height: 3.25rem; border-radius: 0.5rem; background: linear-gradient(90deg, #eef2ff 0%, #b9c6f4 25%, #7a8fe0 50%, #3f53c4 75%, #1b2466 100%); border: 1px solid var(--muted); }
+.ribbon-label { display: block; font-weight: 600; margin: 0.5rem 0 0.15rem; }
 .ribbon-ticks { position: relative; height: 1.4rem; font-size: 0.75rem; color: var(--muted); }
 .ribbon-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .ribbon-ticks span:first-child { transform: none; }

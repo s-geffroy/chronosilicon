@@ -1,23 +1,25 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, type Component } from 'svelte';
   import { app, APP_VERSION } from './lib/app.svelte';
   import { corpus } from './lib/corpus';
   import { ROUTES, LEVELS, STYLES, type Route } from './lib/url-state';
-  import { formatFrequency } from './lib/format';
   import Timeline from './components/Timeline.svelte';
-  import Converter from './components/Converter.svelte';
   import Unavailable from './components/Unavailable.svelte';
-  import About from './components/About.svelte';
-  import Architecture from './components/Architecture.svelte';
-  import Comparison from './components/Comparison.svelte';
-  import Observers from './components/Observers.svelte';
-  import Simulation from './components/Simulation.svelte';
-  import Immersion from './components/Immersion.svelte';
-  import Laboratory from './components/Laboratory.svelte';
   import Sheet from './components/Sheet.svelte';
   import type { MessageKey } from './lib/i18n';
 
   const PLANNED: Partial<Record<Route, string>> = {};
+  type Lazy = () => Promise<{ default: Component }>;
+  const LAZY: Partial<Record<Route, Lazy>> = {
+    converter: () => import('./components/Converter.svelte'),
+    architecture: () => import('./components/Architecture.svelte'),
+    comparison: () => import('./components/Comparison.svelte'),
+    observers: () => import('./components/Observers.svelte'),
+    simulation: () => import('./components/Simulation.svelte'),
+    immersion: () => import('./components/Immersion.svelte'),
+    laboratory: () => import('./components/Laboratory.svelte'),
+    about: () => import('./components/About.svelte'),
+  };
   const t = app.t;
   let route = $derived(app.s.route);
 
@@ -39,8 +41,14 @@
         if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); return; }
       }
       window.scrollTo(0, 0);
-      const h = document.querySelector<HTMLElement>('main h1');
-      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      // Spaces load on demand: wait (a few frames at most) for the heading to exist.
+      let frames = 0;
+      const focusHeading = () => {
+        const h = document.querySelector<HTMLElement>('main h1');
+        if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+        else if (frames++ < 120) requestAnimationFrame(focusHeading);
+      };
+      focusHeading();
     });
   });
 
@@ -72,9 +80,11 @@
         {#each STYLES as st (st)}<option value={st}>{t(`style.${st}`)}</option>{/each}
       </select>
     </label>
-    <button type="button" class="lang" lang={app.s.lang === 'fr' ? 'en' : 'fr'} onclick={() => app.set({ lang: app.s.lang === 'fr' ? 'en' : 'fr' })} data-testid="lang-switch" aria-label={`${t('lang.label')}: ${t('lang.switch')}`}>
-      {t('lang.switch')}
+    <!-- The visible name is in the other language (marked lang); the description stays in the page language. -->
+    <button type="button" class="lang" onclick={() => app.set({ lang: app.s.lang === 'fr' ? 'en' : 'fr' })} data-testid="lang-switch" aria-describedby="lang-desc">
+      <span lang={app.s.lang === 'fr' ? 'en' : 'fr'}>{t('lang.switch')}</span>
     </button>
+    <span id="lang-desc" class="sr-only">{t('lang.describe')}</span>
   </div>
   <nav aria-label={t('nav.label')}>
     <ul>
@@ -94,25 +104,15 @@
 </p>
 
 <main id="main" tabindex="-1">
-  <p class="metaphor">{t('app.metaphor', { f: formatFrequency(app.s.frequencyHz, app.s.lang) })}</p>
   {#if route === 'timeline'}
     <Timeline />
-  {:else if route === 'converter'}
-    <Converter />
-  {:else if route === 'architecture'}
-    <Architecture />
-  {:else if route === 'comparison'}
-    <Comparison />
-  {:else if route === 'observers'}
-    <Observers />
-  {:else if route === 'simulation'}
-    <Simulation />
-  {:else if route === 'immersion'}
-    <Immersion />
-  {:else if route === 'laboratory'}
-    <Laboratory />
-  {:else if route === 'about'}
-    <About />
+  {:else if LAZY[route]}
+    <!-- Other spaces load on demand: the first visit only pays for the chronology (review 2026-12-01). -->
+    {#await LAZY[route]!() then mod}
+      <mod.default />
+    {:catch}
+      <p class="error" role="alert">{t('app.loadFailed')}</p>
+    {/await}
   {:else}
     <Unavailable version={PLANNED[route] ?? 'V2'} space={route} />
   {/if}
@@ -121,5 +121,5 @@
 <Sheet />
 
 <footer class="site-footer">
-  <p>{t('footer.version', { app: APP_VERSION, corpus: corpus.corpusVersion })} · {t('app.provisionalName')}</p>
+  <p>{t('footer.version', { app: APP_VERSION, corpus: corpus.corpusVersion })} · <a href={app.href({ route: 'about', selected: null })}>{t('nav.about')}</a> · <a href="https://github.com/s-geffroy/chronosilicon" rel="noopener">GitHub</a> · <a href="data/corpus.json">{t('footer.data')}</a></p>
 </footer>

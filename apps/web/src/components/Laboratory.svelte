@@ -42,7 +42,7 @@
     <button type="button" disabled={busy} onclick={() => run('now')} data-testid="lab-run-now">{t('lab.runNow')}</button>
   </div>
   <div aria-live="polite">
-    {#if failure}<p class="error" role="alert">{t('lab.failed')} <span lang="en">{failure}</span></p>{/if}
+    {#if failure}<p class="error" role="alert">{t('lab.failed')} {t('lab.failedHint')} <span class="help">({t('lab.technical')}{lang === 'fr' ? '\u00a0' : ''}: <span lang="en">{failure}</span>)</span></p>{/if}
     {#if result}
       <dl class="result" data-testid="lab-result">
         {#if result.kind === 'timer-granularity'}
@@ -70,6 +70,7 @@
 
   <h2>{t('lab.withheld')}</h2>
   <p>{t('lab.withheldIntro')}</p>
+  <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="table-wrap" tabindex="0" role="region" aria-label={t('lab.withheld')}>
     <table data-testid="lab-withheld">
@@ -84,6 +85,7 @@
 
   <h2>{t('lab.sources')}</h2>
   <p>{t('lab.sourcesIntro', { n: corpus.sources.length })}</p>
+  <!-- Scrollable region: keyboard users must be able to scroll it (WCAG 2.1.1). -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="table-wrap" tabindex="0" role="region" aria-label={t('lab.sources')}>
     <table data-testid="lab-sources">
