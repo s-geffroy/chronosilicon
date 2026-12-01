@@ -2,7 +2,7 @@
 
 Format inspiré de Keep a Changelog. Versionnement sémantique : aucun tag tant qu'une version n'est pas validée par sa porte et publiée.
 
-## [Non publié] — Identité visuelle (branche `design-identity`, ADR-0013)
+## [Publié 2026-12-01, `b7cb5e8`] — Identité visuelle (ADR-0013)
 
 ### Ajouté
 - Sélecteur de style : Signal d'horloge (par défaut), Ruban spectral, Strates géologiques. Chaque style a son héros construit à partir du corpus.
