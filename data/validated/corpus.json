@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+0d503a3a40fa",
+  "corpusVersion": "0.3.0+2e1f4a420afc",
   "inputs": {
     "data/sources/sources.json": "88a09e1b379d240f0215e685adda80638eadb662ff13e2b30d0a4950a9cfe473",
     "data/curated/phenomena.json": "28a0525598faa0dbc55b2092a59d2e1aad13efbb5d86a802ec966bd3f2608952",
-    "data/curated/measurements.json": "00e8ae9c023a43e49a4b51d0b702fadecd8df2d3c38217a3e8f6529899bcd720",
+    "data/curated/measurements.json": "a5b0453270283be91e50b022f9dac896f7239384f44287c37b9365b644cf337d",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
     "data/curated/observers.json": "16d7b09cf5d838bfe153241917bbf4054df8f57f3a7a354d4638a0bdb20b55bd",
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
@@ -4941,8 +4941,8 @@
       "configuration": null,
       "value": 1.2822203819416964,
       "unit": "s",
-      "low": 1.1908,
-      "high": 1.3576,
+      "low": 1.1908238198574028,
+      "high": 1.3576058674564788,
       "conditions": {
         "fr": "Dans le vide, distance égale au demi-grand axe ; bornes tirées de la plage 357 000-407 000 km.",
         "en": "In vacuum, distance equal to the semimajor axis; bounds from the 357,000-407,000 km range."
@@ -4966,11 +4966,11 @@
         ]
       },
       "rawRef": "data/raw/m00-2026-11-26-A_physics_space_human_network.json#earth-moon-light-time-one-way",
-      "notes": "Round trip = 2.5644 s. No primary Apollo communications document was consulted for a measured round-trip value.",
+      "notes": "Round trip = 2.5644 s. No primary Apollo communications document was consulted for a measured round-trip value. | Decision: Interval bounds stored at full precision, as the value is (CS-03): 357e6 m / c and 407e6 m / c, from the perigee and apogee of the input; the extraction had rounded them to 1.1908 s and 1.3576 s (review 2026-12-01, interval oracle).",
       "quantityKind": "duration",
       "valueSI": 1.2822203819416964,
-      "lowSI": 1.1908,
-      "highSI": 1.3576,
+      "lowSI": 1.1908238198574028,
+      "highSI": 1.3576058674564788,
       "quantilesSI": null,
       "uncertaintySI": null,
       "excerpt": {

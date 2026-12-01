@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronosilicon.local/schemas/decisions.schema.json",
+  "title": "Manual curation decisions (ADR-0005)",
+  "description": "Every key is declared: a misspelt patch key or a null label is refused instead of being ignored or turned into the string \"null\" (review 2026-12-01).",
+  "type": "object",
+  "required": ["schemaVersion", "decisions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "_comment": { "type": "string" },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reason"],
+        "additionalProperties": false,
+        "properties": {
+          "status": { "$ref": "common.schema.json#/$defs/verificationStatus" },
+          "reason": { "type": "string", "minLength": 10 },
+          "patch": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "protocol": { "type": ["string", "null"] },
+              "configuration": { "type": ["string", "null"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "value": { "type": "number" },
+              "low": { "type": ["number", "null"] },
+              "high": { "type": ["number", "null"] },
+              "locator": { "type": "string", "minLength": 1 },
+              "era": { "type": ["integer", "null"] },
+              "quote": { "type": ["string", "null"] },
+              "uncertainty": { "type": ["object", "null"] },
+              "statistics": { "type": ["object", "null"] },
+              "quantityKind": { "$ref": "common.schema.json#/$defs/quantityKind" },
+              "domain": { "$ref": "common.schema.json#/$defs/domain" },
+              "provenanceType": { "$ref": "common.schema.json#/$defs/provenanceType" },
+              "labelFr": { "type": "string", "minLength": 1 },
+              "labelEn": { "type": "string", "minLength": 1 },
+              "conditionsFr": { "type": "string", "minLength": 1 },
+              "conditionsEn": { "type": "string", "minLength": 1 },
+              "confidenceNotes": { "type": ["string", "null"] },
+              "calculationFormula": { "type": "string", "minLength": 1 },
+              "calculationInputs": { "type": "array", "items": { "type": "string", "pattern": "^(src:)?[a-z0-9][a-z0-9.-]*$" } },
+              "boundChecked": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "sourcePatches": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reason"],
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string", "pattern": "^https?://" },
+          "version": { "type": "string" },
+          "language": { "enum": ["fr", "en"] },
+          "reason": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

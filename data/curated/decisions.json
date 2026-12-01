@@ -829,6 +829,13 @@
         "conditionsEn": "Average for people aged 15 and over who worked on the day considered (all jobs, full-time and part-time together), United States, 2025; work as the main activity, excluding travel.",
         "quote": "Working … 7.65"
       }
+    },
+    "earth-moon-light-time-one-way": {
+      "reason": "Interval bounds stored at full precision, as the value is (CS-03): 357e6 m / c and 407e6 m / c, from the perigee and apogee of the input; the extraction had rounded them to 1.1908 s and 1.3576 s (review 2026-12-01, interval oracle).",
+      "patch": {
+        "low": 1.1908238198574028,
+        "high": 1.3576058674564788
+      }
     }
   },
   "sourcePatches": {

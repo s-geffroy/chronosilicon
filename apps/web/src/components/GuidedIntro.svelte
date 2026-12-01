@@ -7,11 +7,11 @@
   import { corpus, phenomenonOf } from '../lib/corpus';
   import { formatCalendar, formatFrequency, formatPhysicalDuration } from '../lib/format';
   import { clockedObserver, toSubjective } from '@chronosilicon/observers';
+  import { GUIDED_EXAMPLES } from '../lib/landmarks';
 
   const t = app.t;
   const lang = $derived(app.s.lang);
-  const EXAMPLES = ['intel-xeon5500-local-dram-latency-m1', 'human-voluntary-blink-duration-m1', 'physio-heartbeat-interval-m1'];
-  const examples = EXAMPLES.map((id) => corpus.measurements.find((m) => m.id === id)).filter((m) => m !== undefined);
+  const examples = GUIDED_EXAMPLES.map((id) => corpus.measurements.find((m) => m.id === id)).filter((m) => m !== undefined);
   const subj = (s: number) => formatCalendar(toSubjective(s, clockedObserver(app.s.frequencyHz)).subjectiveSeconds, lang);
   let open = $state(typeof window === 'undefined' || window.matchMedia('(min-width: 40rem)').matches);
   const cycle = $derived(formatPhysicalDuration(1 / app.s.frequencyHz, lang));

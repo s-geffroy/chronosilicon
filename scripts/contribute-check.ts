@@ -19,9 +19,20 @@ export interface CheckOptions {
 
 const KIND_ALIASES: Record<string, string> = { cycles: 'cycle_count', 'GT/s': 'transfer_rate', 'MT/s': 'transfer_rate' };
 
+/** Legacy M00 extraction files (2026-11-26), checked non-strictly: an explicit list, not a name prefix. */
+export const LEGACY_EXTRACTIONS: readonly string[] = [
+  'm00-2026-11-26-A_physics_space_human_network.json',
+  'm00-2026-11-26-B_cpu_memory_os_hpc.json',
+  'm00-2026-11-26-C_storage_interconnect_gpu_ai.json',
+];
+
+/** Schemas are compiled once per process (review 2026-12-01: once per file before). */
+let validator: ReturnType<ReturnType<typeof makeAjv>['getSchema']> | undefined;
+
 export function checkExtraction(data: unknown, { strict = true }: CheckOptions = {}): string[] {
   const errors: string[] = [];
-  const v = makeAjv().getSchema('https://chronosilicon.local/schemas/raw-extraction.schema.json')!;
+  validator ??= makeAjv().getSchema('https://chronosilicon.local/schemas/raw-extraction.schema.json')!;
+  const v = validator!;
   if (!v(data)) return (v.errors ?? []).map((e) => `${e.instancePath}: ${e.message ?? 'invalid'}`);
   const d = data as {
     sources: Array<{ id: string; url: string }>;
@@ -54,7 +65,9 @@ if (process.argv[1]?.endsWith('contribute-check.ts')) {
   if (!files.length) { console.error('usage: npm run contribute:check -- <file.json> [...]'); process.exit(2); }
   let bad = 0;
   for (const f of files) {
-    const errs = checkExtraction(JSON.parse(readFileSync(f, 'utf8')));
+    let data: unknown;
+    try { data = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { console.log(`FAIL ${f}\n  - not readable JSON: ${(e as Error).message}`); bad += 1; continue; }
+    const errs = checkExtraction(data);
     console.log(`${errs.length ? 'FAIL' : 'OK  '} ${f}`);
     for (const e of errs) console.log('  - ' + e);
     bad += errs.length ? 1 : 0;

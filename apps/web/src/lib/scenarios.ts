@@ -2,32 +2,18 @@
  * Builds simulator scenarios from curated definitions: every duration is a
  * qualified corpus value (fixed durations, no invented distribution).
  */
-import { simulate, SIMULATOR_MODEL_VERSION, fsToSeconds, type Scenario, type SimulationResult } from '@chronosilicon/simulator';
+import { simulate, scenarioFromDefinition, fsToSeconds, type Scenario, type SimulationResult } from '@chronosilicon/simulator';
 import type { ScenarioDef } from '@chronosilicon/ontology';
 import { measurementById } from './corpus';
 
 export const SCENARIO_SEED = 1;
 
 export function buildScenario(def: ScenarioDef, capacities: Readonly<Record<string, number>> = {}): Scenario {
-  return {
-    id: def.id,
-    modelVersion: SIMULATOR_MODEL_VERSION,
-    seed: SCENARIO_SEED,
-    resources: def.resources.map((r) => ({ id: r.id, kind: r.kind, capacity: capacities[r.id] ?? r.capacity })),
-    tasks: def.tasks.map((t, i) => {
-      const m = measurementById.get(t.measurementId);
-      if (!m || m.quantityKind !== 'duration') throw new Error(`scenario ${def.id}: ${t.measurementId} is not a qualified duration`);
-      return {
-        id: t.id,
-        label: t.id,
-        actor: def.id,
-        resourceId: t.resourceId,
-        duration: { kind: 'fixed', seconds: m.valueSI, measurementId: m.id },
-        priority: i,
-        dependencies: t.dependsOn.map((p) => ({ predecessor: p, relation: 'finish-to-start' as const, lagSeconds: 0 })),
-      };
-    }),
-  };
+  return scenarioFromDefinition(def, (id) => {
+    const m = measurementById.get(id);
+    if (!m || m.quantityKind !== 'duration') throw new Error(`scenario ${def.id}: ${id} is not a qualified duration`);
+    return m.valueSI;
+  }, { seed: SCENARIO_SEED, capacities });
 }
 
 export interface ScenarioSummary {

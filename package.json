@@ -28,7 +28,8 @@
     "audit:gate": "tsx scripts/audit-gate.ts",
     "dist:manifest": "tsx scripts/dist-manifest.ts",
     "sbom": "npm sbom --sbom-format cyclonedx --sbom-type application",
-    "publication:check": "tsx scripts/check-public-text.ts"
+    "publication:check": "tsx scripts/check-public-text.ts",
+    "publication:findings": "tsx scripts/publication-findings.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

@@ -212,8 +212,8 @@
       "configuration": null,
       "value": 1.2822203819416964,
       "unit": "s",
-      "low": 1.1908,
-      "high": 1.3576,
+      "low": 1.1908238198574028,
+      "high": 1.3576058674564788,
       "conditions": {
         "fr": "Dans le vide, distance égale au demi-grand axe ; bornes tirées de la plage 357 000-407 000 km.",
         "en": "In vacuum, distance equal to the semimajor axis; bounds from the 357,000-407,000 km range."
@@ -237,7 +237,7 @@
         ]
       },
       "rawRef": "data/raw/m00-2026-11-26-A_physics_space_human_network.json#earth-moon-light-time-one-way",
-      "notes": "Round trip = 2.5644 s. No primary Apollo communications document was consulted for a measured round-trip value."
+      "notes": "Round trip = 2.5644 s. No primary Apollo communications document was consulted for a measured round-trip value. | Decision: Interval bounds stored at full precision, as the value is (CS-03): 357e6 m / c and 407e6 m / c, from the perigee and apogee of the input; the extraction had rounded them to 1.1908 s and 1.3576 s (review 2026-12-01, interval oracle)."
     },
     {
       "id": "earth-mars-distance-min-m1",

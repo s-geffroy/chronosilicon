@@ -55,7 +55,8 @@ export function universesOf(domain: Domain, override: readonly Universe[] | unde
  * concrete test); `illustrative`: a typical everyday order of magnitude, given with a range (ADR-0012).
  * Both stay sourced and are flagged as such in the interface.
  */
-export type ProvenanceType = 'measured' | 'documented' | 'calculated' | 'estimated' | 'conventional' | 'illustrative';
+export const PROVENANCE_TYPES = ['measured', 'documented', 'calculated', 'estimated', 'conventional', 'illustrative'] as const;
+export type ProvenanceType = (typeof PROVENANCE_TYPES)[number];
 export type VerificationStatus = 'pending' | 'qualified' | 'contested' | 'rejected';
 export type Redistribution = 'allowed' | 'reference-only' | 'unknown';
 
@@ -152,7 +153,7 @@ export interface NormalizedMeasurement extends Measurement {
   readonly uncertaintySI: { readonly value: number | null; readonly low: number | null; readonly high: number | null } | null;
   /** SI-normalised quantiles of published statistics, null if none. */
   readonly quantilesSI: ReadonlyArray<{ readonly p: number; readonly value: number }> | null;
-  /** Set by publicView (AUD-012/017): whether verbatim third-party text is published. */
+  /** Set by applyPublicationPolicy (PUB-1, AUD-012/017): whether verbatim third-party text is published. */
   readonly excerpt?: ExcerptStatus;
 }
 

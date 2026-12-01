@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { simulate, SIMULATOR_MODEL_VERSION } from '@chronosilicon/simulator';
+import { simulate, scenarioFromDefinition } from '@chronosilicon/simulator';
 import {
   SCHEMA_VERSION, checkInvariants, checkScenarios, checkV2Invariants, normalize, resolveObservers,
   type Corpus, type Evidence, type Group, type Measurement, type ObserverDef, type Phenomenon, type ScenarioDef, type Universe, universesOf, applyPublicationPolicy, type Finding, type TextDecision } from '@chronosilicon/ontology';
@@ -98,15 +98,8 @@ export function runPipeline(): PipelineResult {
     const dur = new Map(normalized.map((m) => [m.id, m.valueSI]));
     for (const def of sc.scenarios) {
       try {
-        simulate({
-          id: def.id, modelVersion: SIMULATOR_MODEL_VERSION, seed: 1,
-          resources: def.resources.map((r) => ({ id: r.id, kind: r.kind, capacity: r.capacity })),
-          tasks: def.tasks.map((t, i) => ({
-            id: t.id, label: t.id, actor: def.id, resourceId: t.resourceId, priority: i,
-            duration: { kind: 'fixed' as const, seconds: dur.get(t.measurementId)!, measurementId: t.measurementId },
-            dependencies: t.dependsOn.map((p) => ({ predecessor: p, relation: 'finish-to-start' as const, lagSeconds: 0 })),
-          })),
-        });
+        // Same mapping as the app (scenarioFromDefinition), so the build checks what users run.
+        simulate(scenarioFromDefinition(def, (id) => dur.get(id)!, { seed: 1 }));
       } catch (e) {
         errors.push(`scenario ${def.id}: ${(e as Error).message}`);
       }
@@ -156,6 +149,12 @@ export function runPipeline(): PipelineResult {
     scenarios: pub.scenarios,
     withheld: pub.withheld,
   } as Corpus;
+  // The published data product has a schema of its own (review 2026-12-01).
+  const validateCorpus = ajv.getSchema('https://chronosilicon.local/schemas/corpus.schema.json')!;
+  if (!validateCorpus(JSON.parse(JSON.stringify(corpus)))) {
+    for (const e of (validateCorpus.errors ?? []).slice(0, 20)) errors.push(`corpus${e.instancePath}: ${e.message ?? 'invalid'}`);
+    return { errors, corpus: null, stats: {}, findings: pub.findings };
+  }
   const count = (st: string) => ms.measurements.filter((m) => m.verificationStatus === st).length;
   return {
     errors,

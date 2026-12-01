@@ -12,6 +12,7 @@
   import { corpus, phenomenonOf } from '../lib/corpus';
   import { BANDS, WINDOW, bandOf, bandWindow, type BandId } from '../lib/timescale';
   import type { MessageKey } from '../lib/i18n';
+  import { HERO_LANDMARKS } from '../lib/landmarks';
   import { formatCalendar, formatDecade, formatFrequency, formatPhysicalDuration, pow10 } from '../lib/format';
 
   const t = app.t;
@@ -24,13 +25,7 @@
 
   const durations = corpus.measurements.filter((m) => m.quantityKind === 'duration' && m.valueSI > 0);
   const byId = new Map(durations.map((m) => [m.id, m]));
-  /** Landmarks shared by the signal style: one per universe of experience, from attoseconds to deep time. */
-  const LANDMARKS = [
-    'phys-shortest-attosecond-pulse-2017-m1', 'intel-xeon5500-local-dram-latency-m1', 'human-simple-visual-reaction-time-m1',
-    'physio-heartbeat-interval-m1', 'trans-flight-paris-new-york-m1', 'physio-life-expectancy-us-2024-m1',
-    'geo-age-great-pyramid-m1', 'astro-age-of-earth-m1',
-  ];
-  const landmarks = LANDMARKS.map((id) => byId.get(id)).filter((m): m is NormalizedMeasurement => !!m);
+  const landmarks = HERO_LANDMARKS.map((id) => byId.get(id)).filter((m): m is NormalizedMeasurement => !!m);
 
   // ---------- signal ----------
   const W = 1000;

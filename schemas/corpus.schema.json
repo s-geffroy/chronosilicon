@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronosilicon.local/schemas/corpus.schema.json",
+  "title": "Published corpus (data/validated/corpus.json, CC0)",
+  "description": "Shape of the open data product: the public view of the qualified values after publication policy PUB-1, with SI-normalised fields. Checked by build:data and validate:data (review 2026-12-01).",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "corpusVersion",
+    "inputs",
+    "phenomena",
+    "measurements",
+    "sources",
+    "groups",
+    "observers",
+    "scenarios",
+    "withheld"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "corpusVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+\\+[0-9a-f]{12}$"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "quantityKind",
+          "label",
+          "description",
+          "universes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "domain": {
+            "$ref": "common.schema.json#/$defs/domain"
+          },
+          "quantityKind": {
+            "$ref": "common.schema.json#/$defs/quantityKind"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/i18nText"
+          },
+          "description": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/i18nText"
+              }
+            ]
+          },
+          "universes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/universe"
+            }
+          }
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "phenomenonId",
+          "quantityKind",
+          "configuration",
+          "value",
+          "unit",
+          "low",
+          "high",
+          "valueSI",
+          "lowSI",
+          "highSI",
+          "conditions",
+          "protocol",
+          "provenanceType",
+          "verificationStatus",
+          "sourceIds",
+          "locator",
+          "quote",
+          "era",
+          "uncertainty",
+          "uncertaintySI",
+          "statistics",
+          "quantilesSI",
+          "calculation",
+          "rawRef",
+          "notes",
+          "excerpt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "measurements.schema.json#/$defs/measurement/properties/id"
+          },
+          "phenomenonId": {
+            "$ref": "measurements.schema.json#/$defs/measurement/properties/phenomenonId"
+          },
+          "quantityKind": {
+            "$ref": "common.schema.json#/$defs/quantityKind"
+          },
+          "configuration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "valueSI": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lowSI": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "highSI": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "conditions": {
+            "$ref": "common.schema.json#/$defs/i18nText"
+          },
+          "protocol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenanceType": {
+            "$ref": "common.schema.json#/$defs/provenanceType"
+          },
+          "verificationStatus": {
+            "const": "qualified"
+          },
+          "sourceIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^src-[a-z0-9-]+$"
+            }
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "era": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "uncertainty": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "uncertaintySI": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "value",
+                  "low",
+                  "high"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "low": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "high": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "statistics": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "quantilesSI": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "p",
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "p": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "exclusiveMaximum": 1
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "calculation": {
+            "$ref": "measurements.schema.json#/$defs/measurement/properties/calculation"
+          },
+          "rawRef": {
+            "type": "string",
+            "pattern": "^data/raw/m00-[^#]+\\.json#.+$"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "excerpt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "const": "published"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "status",
+                  "reason",
+                  "redacted"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "const": "withheld"
+                  },
+                  "reason": {
+                    "const": "redistribution-not-established"
+                  },
+                  "redacted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "sources.schema.json#/$defs/evidence"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "groups.schema.json#/properties/groups/items"
+      }
+    },
+    "observers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "scenarios.schema.json#/properties/scenarios/items"
+      }
+    },
+    "withheld": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/i18nText"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "contested",
+              "rejected"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

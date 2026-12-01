@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """REMEDIATION-02, AUD02-002: one-off draft of data/publication/text-decisions.json.
 
-Input: the findings of policy PUB-1 (scripts/lib/corpus.ts, dumped to .cache/r02/findings.json).
+Input: the findings of policy PUB-1, written by `npm run publication:findings` to .cache/r02/findings.json.
 Each finding gets a PROPOSED decision from the rules below, tagged `basis: rule:<name>`;
-the maintainer then reviews the list and overrides by hand (`basis: review`) where needed
-(REVIEW below). Re-running keeps the reviewed entries. This is not a legal review.
-Usage: python3 -I scripts/draft-text-decisions.py  (findings dumped by the corpus pipeline to .cache/r02/findings.json)
+case-by-case decisions (`basis: review`) live in the REVIEW table below, not in the JSON:
+the script rewrites the whole output file, so a decision edited by hand in the JSON is lost
+on the next run. Overlap findings without a REVIEW entry get no proposal and must be added
+to REVIEW. This is not a legal review.
+Usage: npm run publication:findings && python3 -I scripts/draft-text-decisions.py
 History: written for REMEDIATION-02 (archived copy: docs/audits/AUDIT-02/remediation/); maintained here since R1.
 """
 import json, re, sys
@@ -60,7 +62,8 @@ def rule(f):
   if n >= 6:
     return ('redact', 'third-party-excerpt', 'rule:quoted-6-words')
   return ('publish', 'term', 'rule:short-term')
-findings = json.load(open(FINDINGS))['findings']
+with open(FINDINGS, encoding='utf-8') as fh:
+    findings = json.load(fh)['findings']
 out, missing = [], []
 for f in findings:
   k = (f['scope'], f['field'], f['text'])
@@ -81,5 +84,7 @@ doc = {
   'schemaVersion': 1, 'policy': 'PUB-1', 'decidedAt': '2026-11-27',
   'decisions': sorted(uniq, key=lambda e: (e['scope'], e['field'], e['text'])),
 }
-json.dump(doc, open(OUT, 'w'), ensure_ascii=False, indent=1); open(OUT, 'a').write('\n')
+with open(OUT, 'w', encoding='utf-8') as fh:
+    json.dump(doc, fh, ensure_ascii=False, indent=1)
+    fh.write('\n')
 print('decisions', len(uniq), 'missing', missing)

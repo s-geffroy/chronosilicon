@@ -3,7 +3,7 @@
  * parameters are read back; anything invalid falls back to the default and is
  * never trusted (CS-10). No personal data.
  */
-import { DOMAINS, UNIVERSES, type Domain, type ProvenanceType, type Universe } from '@chronosilicon/ontology';
+import { DOMAINS, PROVENANCE_TYPES, UNIVERSES, type Domain, type ProvenanceType, type Universe } from '@chronosilicon/ontology';
 import { LANGS, type Lang } from './i18n';
 
 export const ROUTES = ['timeline', 'converter', 'architecture', 'observers', 'simulation', 'immersion', 'comparison', 'laboratory', 'about'] as const;
@@ -15,7 +15,8 @@ export type View = 'chart' | 'table';
 /** Visual style (design identity): clock signal (default), spectral ribbon, geological strata. */
 export const STYLES = ['signal', 'ribbon', 'strata'] as const;
 export type Style = (typeof STYLES)[number];
-export const PROVENANCES: readonly ProvenanceType[] = ['measured', 'documented', 'calculated', 'estimated', 'conventional', 'illustrative'];
+/** Exhaustive by construction: the list comes from the ontology (review 2026-12-01). */
+export const PROVENANCES: readonly ProvenanceType[] = PROVENANCE_TYPES;
 
 export interface UrlState {
   route: Route;

@@ -473,3 +473,38 @@ export function simulate(s: Scenario): SimulationResult {
 export function serializeResult(r: SimulationResult): string {
   return JSON.stringify({ ...r, tasks: Object.fromEntries(r.tasks) }, (_k, v) => (typeof v === 'bigint' ? v.toString() : v));
 }
+
+/** Curated scenario definition, structurally (the ontology's ScenarioDef satisfies it). */
+export interface ScenarioDefinition {
+  readonly id: string;
+  readonly resources: readonly { readonly id: string; readonly kind: Resource['kind']; readonly capacity: number }[];
+  readonly tasks: readonly { readonly id: string; readonly measurementId: string; readonly resourceId: string | null; readonly dependsOn: readonly string[] }[];
+}
+
+/**
+ * The single mapping from a curated definition to a simulator scenario (review 2026-12-01: the build
+ * check and the app each had a copy). Fixed durations from the corpus, priority = order of the
+ * tasks, finish-to-start dependencies without lag. `durationOf` returns the SI duration of a
+ * qualified measurement, or throws.
+ */
+export function scenarioFromDefinition(
+  def: ScenarioDefinition,
+  durationOf: (measurementId: string) => number,
+  opts: { readonly seed: number; readonly capacities?: Readonly<Record<string, number>> },
+): Scenario {
+  return {
+    id: def.id,
+    modelVersion: SIMULATOR_MODEL_VERSION,
+    seed: opts.seed,
+    resources: def.resources.map((r) => ({ id: r.id, kind: r.kind, capacity: opts.capacities?.[r.id] ?? r.capacity })),
+    tasks: def.tasks.map((t, i) => ({
+      id: t.id,
+      label: t.id,
+      actor: def.id,
+      resourceId: t.resourceId,
+      duration: { kind: 'fixed' as const, seconds: durationOf(t.measurementId), measurementId: t.measurementId },
+      priority: i,
+      dependencies: t.dependsOn.map((p) => ({ predecessor: p, relation: 'finish-to-start' as const, lagSeconds: 0 })),
+    })),
+  };
+}

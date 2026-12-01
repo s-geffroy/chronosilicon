@@ -3,12 +3,13 @@
   import { corpus, phenomenonOf } from '../lib/corpus';
   import { formatCalendar, formatFrequency, formatNumber, formatPhysicalDuration } from '../lib/format';
   import { observeAll } from '../lib/v2';
+  import { OBSERVERS_DEFAULT } from '../lib/landmarks';
   const t = app.t;
   const lang = $derived(app.s.lang);
   const durations = corpus.measurements
     .filter((m) => m.quantityKind === 'duration' && m.valueSI > 0)
     .sort((a, b) => a.valueSI - b.valueSI);
-  const DEFAULT = 'earth-moon-light-time-one-way-m1';
+  const DEFAULT = OBSERVERS_DEFAULT;
   // Only durations can be observed: any other id falls back to the default (review M7).
   const observed = $derived(durations.find((m) => m.id === app.s.observed) ?? durations.find((m) => m.id === DEFAULT) ?? durations[0]!);
   const rows = $derived(observeAll(observed.valueSI, corpus.observers));

@@ -9,11 +9,13 @@ import { readFileSync } from 'node:fs';
 import type { Corpus } from '@chronosilicon/ontology';
 
 const corpus = JSON.parse(readFileSync('data/validated/corpus.json', 'utf8')) as Corpus;
-const si = (phen: string) => {
-  const m = corpus.measurements.find((x) => x.phenomenonId === phen);
-  if (!m) throw new Error(`missing input ${phen}`);
-  return m.valueSI;
+/** Exactly one published measurement per input phenomenon (review 2026-12-01: the first match was taken). */
+const one = (phen: string) => {
+  const ms = corpus.measurements.filter((x) => x.phenomenonId === phen);
+  if (ms.length !== 1) throw new Error(`input ${phen}: expected exactly one measurement, found ${ms.length}`);
+  return ms[0]!;
 };
+const si = (phen: string) => one(phen).valueSI;
 const c = () => si('speed-of-light-vacuum');
 
 const ORACLE: Record<string, () => number> = {
@@ -68,11 +70,54 @@ const ORACLE: Record<string, () => number> = {
   'frame-time-240hz': () => 1 / si('vesa-adaptivesync-display240-tier'),
 };
 
+const JY = 365.25 * 86_400;
+const cmInv = (nu: number) => 1 / (29_979_245_800 * nu); // period of a vibration of wavenumber ν̃ (cm⁻¹)
+/**
+ * Interval bounds of calculated values (review 2026-12-01: only the central value was recomputed).
+ * Each bound is recomputed from the inputs, or from the figures written in the formula and notes.
+ */
+const BOUNDS: Record<string, { low?: () => number; high?: () => number }> = {
+  'earth-moon-light-time-one-way': { low: () => one('earth-moon-semimajor-axis').lowSI! / c(), high: () => one('earth-moon-semimajor-axis').highSI! / c() },
+  'usb-hs-max-polling-rate': { high: () => 1 / si('usb-hs-microframe') },
+  // Stage delay rounded to 18 ps (±0.5 ps): 1/(202 × 18.5 ps) to 1/(202 × 17.5 ps).
+  'fdsoi28-ro101-frequency-296k-1v': { low: () => 1 / (202 * 18.5e-12), high: () => 1 / (202 * 17.5e-12) },
+  'frame-time-144hz': { high: () => 1 / si('vesa-adaptivesync-min-max-refresh') },
+  'chem-water-oh-stretch-vibration-period': { low: () => cmInv(3756), high: () => cmInv(3657) },
+  'chem-carbonic-anhydrase-turnover': { low: () => 1 / 1e7, high: () => 1 / 1e6 },
+  'geo-cambrian-duration': { low: () => (538.8 - 486.85 - 2.1) * 1e6 * JY, high: () => (538.8 - 486.85 + 2.1) * 1e6 * JY },
+  'geo-mesozoic-duration': { low: () => (251.902 - 66.0 - 0.024) * 1e6 * JY, high: () => (251.902 - 66.0 + 0.024) * 1e6 * JY },
+  'geo-age-great-pyramid': { low: () => (2026 + 2528 - 1) * JY, high: () => (2026 + 2551 - 1) * JY },
+  'geo-time-since-cuneiform': { low: () => (2026 + 3000 - 1) * JY, high: () => (2026 + 3200 - 1) * JY },
+  // Extremes of the per-subject means listed in the formula (Table 5 of the source).
+  'cog-saccade-duration': { low: () => 31.44e-3, high: () => 68.22e-3 },
+  'day-school-year-france': { low: () => 36 * 7 * 86_400 },
+  'chem-ch-stretch-vibration-period-methane': { low: () => cmInv(2918), high: () => cmInv(2916) },
+  'trans-container-shanghai-rotterdam': { low: () => 35 * 86_400, high: () => 50 * 86_400 },
+  'trans-flight-paris-new-york': { low: () => 505 * 60, high: () => 519 * 60 },
+};
+
 describe('calculated values are reproducible from their inputs', () => {
   const calculated = corpus.measurements.filter((m) => m.provenanceType === 'calculated');
-  it('every calculated value has an oracle', () => {
+  it('every calculated value has an oracle, and no oracle is left without its value', () => {
     expect(calculated.map((m) => m.phenomenonId).filter((id) => !ORACLE[id])).toEqual([]);
+    // An oracle may also cover a calculated value withheld from publication (kept for when it returns).
+    const withheld = new Set(corpus.withheld.map((w) => w.id.replace(/-m1$/, '')));
+    expect(Object.keys(ORACLE).filter((id) => !calculated.some((m) => m.phenomenonId === id) && !withheld.has(id))).toEqual([]);
   });
+  it('every calculated interval bound has an oracle', () => {
+    const missing = calculated.flatMap((m) => [
+      ...(m.lowSI !== null && !BOUNDS[m.phenomenonId]?.low ? [`${m.phenomenonId} low`] : []),
+      ...(m.highSI !== null && !BOUNDS[m.phenomenonId]?.high ? [`${m.phenomenonId} high`] : []),
+    ]);
+    expect(missing).toEqual([]);
+  });
+  for (const m of calculated.filter((x) => x.lowSI !== null || x.highSI !== null)) {
+    it(`${m.phenomenonId}: interval bounds`, () => {
+      const b = BOUNDS[m.phenomenonId]!;
+      if (m.lowSI !== null) expect(Math.abs(m.lowSI - b.low!()) / b.low!(), 'low').toBeLessThan(1e-9);
+      if (m.highSI !== null) expect(Math.abs(m.highSI - b.high!()) / b.high!(), 'high').toBeLessThan(1e-9);
+    });
+  }
   for (const m of calculated) {
     it(`${m.phenomenonId}`, () => {
       const expected = ORACLE[m.phenomenonId]!();
