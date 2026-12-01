@@ -24,6 +24,10 @@ Ouvrir une *issue* GitHub sans détail exploitable et demander un canal privé, 
 - **SBOM** : `npm run sbom` produit un inventaire CycloneDX 1.5 des dépendances. La CI l'écrit et en affiche le nombre de composants. Une copie datée accompagne chaque dossier de remédiation.
 - **Épinglage** : versions exactes dans `package.json` et `package-lock.json` (intégrité SHA-512), image Playwright épinglée par digest, actions GitHub épinglées par SHA de commit.
 - **Mises à jour** : uniquement des versions publiées depuis au moins deux semaines, chacune dans un commit dédié qui rejoue la porte complète.
+  - **Exception du 2026-12-01, décidée par l'utilisateur** : `cross-spawn` est forcé en **7.1.2** (`overrides` de `package.json`), publié le 2026-11-29, donc à moins de deux semaines.
+    - Motif : l'avis critique GHSA-ghv9-86vm-4v8m, une injection de commande sous Windows au lancement de fichiers batch, touche 7.0.0 à 7.0.6. Cette version, tirée par ESLint, n'est utilisée qu'en développement.
+    - Risque accepté : une version très récente (chaîne d'approvisionnement), contre un avis critique bloquant.
+    - À revoir après le 2026-12-12 : retirer l'override dès qu'ESLint dépend d'une version corrigée.
 
 ## Artefact publié (AUD-018)
 
