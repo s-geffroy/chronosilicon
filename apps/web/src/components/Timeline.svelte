@@ -8,6 +8,7 @@
   import ObserverControl from './ObserverControl.svelte';
   import ExportPanel from './ExportPanel.svelte';
   import CrossComparisons from './CrossComparisons.svelte';
+  import GuidedIntro from './GuidedIntro.svelte';
   import { BANDS, WINDOW, axisWindow, bandOf, bandWindow, clampZoom, decades, labelStep, position } from '../lib/timescale';
 
   const t = app.t;
@@ -98,6 +99,8 @@
   <h1 id="tl-h">{t('timeline.heading')}</h1>
   <p>{t('timeline.intro')}</p>
 
+  <GuidedIntro />
+
   <CrossComparisons />
 
   <div class="toolbar">
@@ -187,7 +190,7 @@
         <div class="bands" role="group" aria-label={t('timeline.bands')} data-testid="bands">
           {#each bandsShown as b (b.id)}
             <button type="button" class="band band-{b.id}" style:left="{b.a}%" style:width="{b.z - b.a}%" title={t(`band.${b.id}`)}
-              onclick={() => setZoom(bandWindow(b, win))} data-testid={`band-${b.id}`}><span>{t(`band.${b.id}`)}</span></button>
+              onclick={() => setZoom(bandWindow(b, win))} data-testid={`band-${b.id}`}><span class="full">{t(`band.${b.id}`)}</span><span class="short" aria-hidden="true">{t(`band.short.${b.id}`)}</span></button>
           {/each}
         </div>
         <div class="axis" aria-hidden="true">

@@ -213,3 +213,12 @@ label.block input[type='number'] { width: 8rem; }
 .cross-ratio { font-weight: 700; font-size: 1.15rem; margin: 0.2rem 0 !important; }
 .cross-line .dur { color: var(--muted); white-space: nowrap; }
 .cross-subj { font-size: 0.8rem; color: var(--muted); }
+
+/* Guided entry (directive v2.0 §6.1) and short band labels on small screens. */
+.intro-card { border: 1px solid var(--line); border-left: 4px solid #0072b2; border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0.75rem 0 1rem; background: var(--panel); }
+.intro-card h2 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+.intro-card p, .intro-card ul { margin: 0.3rem 0; }
+.intro-card ul { padding-left: 1.2rem; }
+.intro-card strong { white-space: nowrap; }
+.band .short { display: none; }
+@media (max-width: 40rem) { .band .full { display: none; } .band .short { display: block; text-align: center; } }

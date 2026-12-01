@@ -12,13 +12,15 @@
   const subj = (s: number) => formatCalendar(toSubjective(s, clockedObserver(app.s.frequencyHz)).subjectiveSeconds, lang);
   const name = (m: NormalizedMeasurement | null) => (m ? phenomenonOf(m).label[lang] : t('cross.cycle', { f: formatFrequency(app.s.frequencyHz, lang) }));
   const open = (m: NormalizedMeasurement | null) => { if (m) app.set({ selected: m.id }, true); };
+  let all = $state(false);
+  const shown = $derived(all ? pairs : pairs.slice(0, 4));
 </script>
 
 {#if pairs.length}
   <section class="cross" aria-labelledby="cross-h" data-testid="cross">
     <h2 id="cross-h">{t('cross.heading')}</h2>
     <ul class="cross-cards">
-      {#each pairs as p (p.id)}
+      {#each shown as p (p.id)}
         <li class="cross-card" data-testid={`cross-${p.id}`}>
           <p class="cross-line">{#if p.b}<button type="button" class="link" onclick={() => open(p.b)}>{name(p.b)}</button>{:else}{name(p.b)}{/if} <span class="dur">{formatPhysicalDuration(p.bSeconds, lang)}</span></p>
           <p class="cross-ratio">{t('cross.times', { n: formatCount(p.ratio, lang) })}</p>
@@ -27,5 +29,8 @@
         </li>
       {/each}
     </ul>
+    {#if pairs.length > 4}
+      <button type="button" class="link" aria-expanded={all} onclick={() => (all = !all)} data-testid="cross-more">{all ? t('cross.less') : t('cross.more', { n: pairs.length - 4 })}</button>
+    {/if}
   </section>
 {/if}

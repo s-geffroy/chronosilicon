@@ -386,6 +386,9 @@ test('universal chronology: bands zoom, search and universes are shareable', asy
 test('cross-universe comparisons are computed from the corpus and open sheets', async ({ page }) => {
   await page.goto('./#/timeline?lang=fr');
   await expect(page.getByTestId('cross-cycle-heartbeat')).toContainText('≈ 3 milliards ×');
+  await expect(page.getByTestId('cross-sleep-earth')).toHaveCount(0);
+  await page.getByTestId('cross-more').click();
+  await expect(page.getByTestId('cross-sleep-earth')).toBeVisible();
   await page.getByTestId('cross-ram-reflex').getByRole('button').first().click();
   await expect(page.getByTestId('sheet')).toBeVisible();
 });
@@ -396,4 +399,14 @@ test('new subtitle and signature, FR and EN', async ({ page }) => {
   await expect(page.locator('.signature')).toHaveText('Experience time through the eyes of a processor.');
   await page.goto('./#/timeline?lang=fr');
   await expect(page.locator('.tagline')).toHaveText('Un atlas ouvert des échelles du temps');
+});
+
+test('guided entry explains the 4 GHz convention with corpus examples, and follows the frequency', async ({ page }) => {
+  await page.goto('./#/timeline?lang=en');
+  const intro = page.getByTestId('guided-intro');
+  await expect(intro).toContainText('What if each cycle of a 4 GHz processor lasted one second?');
+  await expect(intro).toContainText('250 ps');
+  await expect(intro).toContainText('126 years');
+  await page.goto('./#/timeline?lang=en&f=2000000000');
+  await expect(intro).toContainText('500 ps');
 });
