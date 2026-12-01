@@ -167,6 +167,7 @@
     <summary>{t('filter.domains')} · {t('filter.provenance')}</summary>
     <fieldset>
       <legend>{t('filter.domains')}</legend>
+      <p class="help">{t('filter.domainsHelp')}</p>
       <button type="button" class="link" onclick={() => app.set({ domains: null })}>{t('filter.all')}</button>
       <button type="button" class="link" onclick={() => app.set({ domains: [] })}>{t('filter.none')}</button>
       <div class="chips">

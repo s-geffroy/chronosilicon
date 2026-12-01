@@ -277,3 +277,6 @@ dialog header { position: sticky; top: -1rem; z-index: 2; background: var(--pane
 dialog dd.flag { grid-column: 1 / -1; }
 dialog dd[data-testid='sheet-central'] { grid-column: 2; }
 @media (max-width: 40rem) { dialog dd[data-testid='sheet-central'] { grid-column: 1; } }
+dialog .terms { margin: 0 0 0.75rem; font-size: 0.9rem; }
+dialog .terms summary { cursor: pointer; color: var(--muted); }
+dialog .sheet-share { margin: 0 0 0.5rem; font-size: 0.85rem; }

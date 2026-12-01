@@ -4,6 +4,7 @@
   import { measurementById, phenomenonOf, sourceById } from '../lib/corpus';
   import { clockedObserver, toSubjective } from '@chronosilicon/observers';
   import { BASE_UNIT } from '@chronosilicon/metrology';
+  import { termsIn } from '../lib/glossary';
   import { digitsFor, formatDate, formatCalendar, formatFrequency, formatLevel, formatNumber, formatPhysicalDuration, formatSI, formatValue } from '../lib/format';
 
   const t = app.t;
@@ -24,6 +25,10 @@
     if (!m && dialog.open) dialog.close();
   });
   const close = () => app.closeSheet();
+  let copied = $state('');
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(location.href); copied = t('export.copied'); } catch { copied = t('export.copyFailed'); }
+  }
 </script>
 
 <dialog bind:this={dialog} onclose={() => { if (app.s.selected) close(); }} aria-labelledby="sheet-h" data-testid="sheet">
@@ -33,8 +38,15 @@
       <p class="kicker">{t('sheet.heading')} · {(p.universes ?? [UNIVERSE_OF[p.domain]]).map((u) => t(`universe.${u}`)).join(' · ')}</p>
       <h2 id="sheet-h">{p.label[lang]}</h2>
       <button type="button" class="close" onclick={close} aria-label={t('sheet.close')}>×</button>
+      <p class="sheet-share"><button type="button" class="link" onclick={copyLink} data-testid="sheet-copy">{t('sheet.copyLink')}</button> <span role="status">{copied}</span></p>
     </header>
     {#if p.description}<p>{p.description[lang]}</p>{/if}
+    {@const terms = termsIn(`${p.label.fr} ${p.label.en}`)}
+    {#if terms.length}
+      <details class="terms" data-testid="sheet-terms"><summary>{t('sheet.terms')}</summary>
+        <dl>{#each terms as g (g.term)}<dt>{g.term}</dt><dd>{g.def[lang]}</dd>{/each}</dl>
+      </details>
+    {/if}
     <dl>
       <dt>{t('sheet.value')}</dt>
       <dd data-testid="sheet-value">{formatValue(m.value, m.unit, lang, dig)}</dd>
