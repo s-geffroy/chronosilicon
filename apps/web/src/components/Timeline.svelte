@@ -194,7 +194,7 @@
         <div class="bands" role="group" aria-label={t('timeline.bands')} data-testid="bands">
           {#each bandsShown as b (b.id)}
             <button type="button" class="band band-{b.id}" style:left="{b.a}%" style:width="{b.z - b.a}%" title={t(`band.${b.id}`)}
-              onclick={() => setZoom(bandWindow(b, win))} data-testid={`band-${b.id}`}><span class="full">{t(`band.${b.id}`)}</span><span class="short" aria-hidden="true">{t(`band.short.${b.id}`)}</span></button>
+              onclick={() => setZoom(bandWindow(b, win))} data-testid={`band-${b.id}`}><span class="full sr-only">{t(`band.${b.id}`)}</span><span class="short" aria-hidden="true">{t(`band.short.${b.id}`)}</span></button>
           {/each}
         </div>
         <div class="axis" aria-hidden="true">
@@ -227,6 +227,7 @@
           <li><span class="dot prov-documented"></span>{t('prov.documented')}</li>
           <li><span class="dot prov-measured"></span>{t('prov.measured')}</li>
           <li><span class="dot prov-calculated"></span>{t('prov.calculated')}</li>
+          <li><span class="dot prov-estimated"></span>{t('prov.estimated')}</li>
           <li><span class="dot prov-conventional"></span>{t('prov.conventional')}</li>
           <li><span class="dot prov-illustrative"></span>{t('prov.illustrative')}</li>
           <li><span class="interval"></span>{t('legend.interval')}</li>

@@ -12,6 +12,7 @@
   --error: #a3171b;
   --dot: #1b1d22;
   --interval: rgb(31 79 184 / 0.28);
+  --interval-edge: #3f5a9a;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   color-scheme: light;
@@ -29,6 +30,7 @@
     --error: #ff8a8a;
     --dot: #e9e7e2;
     --interval: rgb(143 177 255 / 0.3);
+    --interval-edge: #8fb1ff;
     color-scheme: dark;
   }
 }
@@ -70,7 +72,9 @@ h2 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
 button, select, input { font: inherit; color: inherit; }
 button { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 0.3rem; padding: 0.45rem 0.9rem; cursor: pointer; min-height: 2.5rem; }
 button.link { background: none; color: var(--accent); padding: 0.1rem 0.25rem; text-decoration: underline; min-height: 0; text-align: left; }
-select, input[type='text'] { background: var(--panel); border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.4rem 0.5rem; min-height: 2.5rem; max-width: 100%; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.link:disabled { color: var(--muted); text-decoration: none; opacity: 1; }
+select, input:is([type='text'], [type='search'], [type='number']) { background: var(--panel); border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.4rem 0.5rem; min-height: 2.5rem; max-width: 100%; }
 input[aria-invalid='true'] { border-color: var(--error); border-width: 2px; }
 fieldset { border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.4rem 0.75rem 0.6rem; margin: 0; }
 legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.25rem; }
@@ -105,19 +109,26 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.25rem; }
   background-size: calc(100% / var(--dec, 36)) 100%; background-repeat: repeat-x; }
 .track::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: var(--line); }
 .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-.interval { position: absolute; top: 40%; height: 0.55rem; background: var(--interval); border-radius: 0.3rem; transform: translateY(-50%); }
+.interval { position: absolute; top: 40%; height: 0.55rem; background: var(--interval); border: 1px solid var(--interval-edge, var(--muted)); border-radius: 0.3rem; transform: translateY(-50%); }
 .dot { position: absolute; top: 40%; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; transform: translateY(-50%); background: var(--dot); border-radius: 50%; }
 .dot.prov-calculated { border-radius: 0; transform: translateY(-50%) rotate(45deg); }
 .dot.prov-measured { background: none; border: 2px solid var(--dot); }
-/* ADR-0012: one colour per universe (Okabe-Ito palette, colour-blind safe); shape still encodes provenance. */
-.uni-computing { --dot: #0072b2; } .uni-physics { --dot: #cc79a7; } .uni-chemistry { --dot: #882255; }
-.uni-biology { --dot: #009e73; } .uni-physiology { --dot: #d55e00; } .uni-cognition { --dot: #aa4499; }
-.uni-everyday { --dot: #e69f00; } .uni-transport { --dot: #44aa99; } .uni-industry { --dot: #6b6b6b; }
-.uni-nature { --dot: #117733; } .uni-history-geology { --dot: #8c6d31; } .uni-astronomy { --dot: #56b4e9; }
+/* Estimated: a triangle (review 2026-12-01: it was drawn like a documented value). */
+.dot.prov-estimated { width: 0.8rem; height: 0.75rem; margin-left: -0.4rem; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/*
+ * ADR-0012: one colour per universe; shape still encodes provenance and the universe is written on
+ * every row. Hues after Okabe-Ito, darkened on light grounds and lightened on dark ones so that
+ * every marker clears 3:1 against every background (WCAG 1.4.11; review 2026-12-01).
+ */
+.uni-computing { --dot: #0067a3; } .uni-physics { --dot: #a3457f; } .uni-chemistry { --dot: #882255; }
+.uni-biology { --dot: #00775a; } .uni-physiology { --dot: #b34700; } .uni-cognition { --dot: #8c3a8a; }
+.uni-everyday { --dot: #875c00; } .uni-transport { --dot: #1a7366; } .uni-industry { --dot: #595959; }
+.uni-nature { --dot: #2b6b1f; } .uni-history-geology { --dot: #7a5a20; } .uni-astronomy { --dot: #3b55b0; }
+
 .dot.prov-conventional { border-radius: 0.1rem; }
 .dot.prov-illustrative { background: none; border: 2px dashed var(--dot); }
 .universes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; }
-.uni-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); font-size: 0.9rem; }
+.uni-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border: 1px solid var(--muted); border-radius: 999px; background: none; color: var(--fg); font-size: 0.9rem; }
 .uni-btn[aria-pressed='true'] { border-color: var(--fg); font-weight: 600; }
 .uni-btn .swatch { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--dot); }
 .meta .flag, dd.flag { font-style: italic; }
@@ -196,7 +207,7 @@ label.block input[type='number'] { width: 8rem; }
 .tl-tools .zoom legend { font-weight: 600; padding: 0; }
 .chart { --label-w: 38%; }
 .bands { position: relative; height: 1.9rem; margin-left: var(--label-w); }
-.band { position: absolute; top: 0; height: 100%; padding: 0 0.15rem; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--panel); color: var(--muted); font-size: 0.68rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+.band { position: absolute; top: 0; height: 100%; padding: 0 0.15rem; border: 0; border-left: 1px solid var(--muted); border-radius: 0; background: var(--panel); color: var(--muted); font-size: 0.68rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
 .band:nth-child(even) { background: none; }
 .band span { display: block; overflow: hidden; text-overflow: ellipsis; }
 .band:hover, .band:focus-visible { color: var(--fg); }
@@ -224,5 +235,15 @@ label.block input[type='number'] { width: 8rem; }
 .intro-card p, .intro-card ul { margin: 0.3rem 0; }
 .intro-card ul { padding-left: 1.2rem; }
 .intro-card strong { white-space: nowrap; }
-.band .short { display: none; }
-@media (max-width: 40rem) { .band .full { display: none; } .band .short { display: block; text-align: center; } }
+/*
+ * Bands show their short label at every width (full labels were cut even at 1440 px); the full name
+ * is the accessible name. On narrow screens the "zoom to a band" list is the equivalent control
+ * with comfortable targets (WCAG 2.5.8 equivalent-control exception).
+ */
+.band .short { display: block; text-align: center; }
+@media (forced-colors: active) {
+  .dot, .uni-btn .swatch, .legend .dot { forced-color-adjust: none; background: CanvasText; }
+  .dot.prov-measured, .dot.prov-illustrative { background: Canvas; border-color: CanvasText; }
+  .interval, .legend .interval { forced-color-adjust: none; background: GrayText; border-color: CanvasText; }
+  .band { border-left-color: CanvasText; }
+}

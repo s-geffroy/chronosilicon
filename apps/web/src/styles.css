@@ -29,10 +29,10 @@
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
-/* Universe colours re-tuned for the dark screen (same hues, lighter). */
+/* Universe colours re-tuned for dark grounds (same hues, lighter; all >= 3:1, review 2026-12-01). */
 :root[data-style='signal'] .uni-computing { --dot: #6aa8ff; }
 :root[data-style='signal'] .uni-physics { --dot: #f0a3cf; }
-:root[data-style='signal'] .uni-chemistry { --dot: #e07aa8; }
+:root[data-style='signal'] .uni-chemistry { --dot: #e895bd; }
 :root[data-style='signal'] .uni-biology { --dot: #3ccf9b; }
 :root[data-style='signal'] .uni-physiology { --dot: #ff8a4c; }
 :root[data-style='signal'] .uni-cognition { --dot: #d38ee0; }
@@ -42,6 +42,27 @@
 :root[data-style='signal'] .uni-nature { --dot: #7bd389; }
 :root[data-style='signal'] .uni-history-geology { --dot: #d9b27c; }
 :root[data-style='signal'] .uni-astronomy { --dot: #9ad8ff; }
+@media (prefers-color-scheme: dark) {
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-computing { --dot: #6aa8ff; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-physics { --dot: #f0a3cf; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-chemistry { --dot: #e895bd; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-biology { --dot: #3ccf9b; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-physiology { --dot: #ff8a4c; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-cognition { --dot: #d38ee0; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-everyday { --dot: #ffd166; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-transport { --dot: #5fd3c3; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-industry { --dot: #b8c2cc; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-nature { --dot: #7bd389; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-history-geology { --dot: #d9b27c; }
+  :root:is([data-style='ribbon'], [data-style='strata'], :not([data-style])) .uni-astronomy { --dot: #9ad8ff; }
+}
+:root[data-style='signal'] { --interval-edge: #56ccf2; }
+:root[data-style='ribbon'] { --interval-edge: #5465c0; }
+:root[data-style='strata'] { --interval-edge: #8a6a3a; }
+@media (prefers-color-scheme: dark) {
+  :root[data-style='ribbon'] { --interval-edge: #9aa8ff; }
+  :root[data-style='strata'] { --interval-edge: #e0a85a; }
+}
 
 :root[data-style='ribbon'] {
   --bg: #eef1f4;

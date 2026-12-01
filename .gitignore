@@ -27,6 +27,7 @@ vendor/
 # Chaine Node (outil conteneur 'node')
 node_modules/
 dist/
+apps/web/public/data/
 .cache/
 playwright-report/
 test-results/
