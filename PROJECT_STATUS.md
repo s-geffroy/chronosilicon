@@ -8,6 +8,11 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 - **Vérifié après déploiement** : fichiers servis identiques à une reconstruction du même commit, PUB-1 OK sur les fichiers servis, parcours FR/EN sans erreur de console. Bilan : `docs/publication/R1/BILAN_2026-12-01.md`.
 - **Historique** : PUBLICATION-01 (rc5) puis R1 v2.1 (`e48db4e`) le 2026-11-27 ; rapport dans `docs/publication/PUBLICATION-01/PUBLICATION-01_REPORT.md`.
 
+## En cours : branche `design-identity` (ADR-0013)
+
+- Trois styles au choix : Signal d'horloge par défaut, Ruban spectral, Strates géologiques. Chacun a son héros construit à partir du corpus, ses polices auto-hébergées et sa palette, avec un contraste AA vérifié.
+- Tests : 342 unitaires et 124 e2e, dont axe sur les trois styles et sur mobile.
+
 ## Publié : R1 v2.1 (branche `editorial-r1c`)
 
 - **Atlas transversal**. Douze univers, avec une projection éditoriale qui permet plusieurs univers par phénomène, sans dupliquer de mesure. Nouveaux domaines : biologie, astronomie, industrie, vie quotidienne, chimie, cognition, transports, nature, géologie. Provenances `conventional` et `illustrative`, signalées dans l'interface.

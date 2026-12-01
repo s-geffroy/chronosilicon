@@ -2,6 +2,16 @@
 
 Format inspiré de Keep a Changelog. Versionnement sémantique : aucun tag tant qu'une version n'est pas validée par sa porte et publiée.
 
+## [Non publié] — Identité visuelle (branche `design-identity`, ADR-0013)
+
+### Ajouté
+- Sélecteur de style : Signal d'horloge (par défaut), Ruban spectral, Strates géologiques. Chaque style a son héros construit à partir du corpus.
+- Polices auto-hébergées, sous licence OFL.
+
+### Modifié
+- Grille de la chronologie dessinée en CSS : environ 13 000 éléments en moins.
+- Libellés de valeur bornés à la largeur disponible ; liens-boutons alignés à gauche.
+
 ## [Publié 2026-12-01, `23edcf9`] — R1 lot 3
 
 ### Ajouté

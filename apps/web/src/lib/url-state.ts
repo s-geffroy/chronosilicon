@@ -12,6 +12,9 @@ export type Level = 'explore' | 'technical' | 'scientific';
 export const LEVELS: readonly Level[] = ['explore', 'technical', 'scientific'];
 export type Axis = 'physical' | 'subjective';
 export type View = 'chart' | 'table';
+/** Visual style (design identity): clock signal (default), spectral ribbon, geological strata. */
+export const STYLES = ['signal', 'ribbon', 'strata'] as const;
+export type Style = (typeof STYLES)[number];
 export const PROVENANCES: readonly ProvenanceType[] = ['measured', 'documented', 'calculated', 'estimated', 'conventional', 'illustrative'];
 
 export interface UrlState {
@@ -29,6 +32,7 @@ export interface UrlState {
   zoom: [number, number] | null;
   /** Free-text search on labels (trimmed, at most 60 characters). */
   query: string;
+  style: Style;
   selected: string | null;
   /** Comparison/hierarchy group (validated id). */
   group: string | null;
@@ -52,6 +56,7 @@ export const DEFAULT_STATE: Readonly<UrlState> = Object.freeze({
   universes: null,
   zoom: null,
   query: '',
+  style: 'signal',
   selected: null,
   group: null,
   observed: null,
@@ -103,6 +108,7 @@ export function parseHash(hash: string, fallbackLang: Lang = 'fr'): UrlState {
     universes: pickList(q.get('u'), UNIVERSES),
     zoom: zoomOrNull(q.get('z')),
     query: queryOf(q.get('q')),
+    style: pick(q.get('st'), STYLES, DEFAULT_STATE.style),
     selected: sel !== null && ID.test(sel) ? sel : null,
     group: idOrNull(q.get('g')),
     observed: idOrNull(q.get('m')),
@@ -123,6 +129,7 @@ export function serializeHash(s: UrlState, appVersion: string): string {
   if (s.universes !== null) q.set('u', s.universes.join(','));
   if (s.zoom !== null) q.set('z', `${s.zoom[0]}_${s.zoom[1]}`);
   if (s.query) q.set('q', s.query);
+  if (s.style !== DEFAULT_STATE.style) q.set('st', s.style);
   if (s.selected) q.set('sel', s.selected);
   if (s.group) q.set('g', s.group);
   if (s.observed) q.set('m', s.observed);

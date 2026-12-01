@@ -1,7 +1,7 @@
 <script lang="ts">
   import { app, APP_VERSION } from './lib/app.svelte';
   import { corpus } from './lib/corpus';
-  import { ROUTES, LEVELS, type Route } from './lib/url-state';
+  import { ROUTES, LEVELS, STYLES, type Route } from './lib/url-state';
   import { formatFrequency } from './lib/format';
   import Timeline from './components/Timeline.svelte';
   import Converter from './components/Converter.svelte';
@@ -22,6 +22,7 @@
 
   $effect(() => {
     document.documentElement.lang = app.s.lang;
+    document.documentElement.dataset.style = app.s.style;
     document.title = `${t(`nav.${route}` as MessageKey)} — ${t('app.title')}`;
   });
 </script>
@@ -39,6 +40,12 @@
       <span>{t('level.label')}</span>
       <select value={app.s.level} onchange={(e) => app.set({ level: e.currentTarget.value as typeof app.s.level })} data-testid="level">
         {#each LEVELS as l (l)}<option value={l}>{t(`level.${l}`)}</option>{/each}
+      </select>
+    </label>
+    <label>
+      <span>{t('style.label')}</span>
+      <select value={app.s.style} onchange={(e) => app.set({ style: e.currentTarget.value as typeof app.s.style })} data-testid="style">
+        {#each STYLES as st (st)}<option value={st}>{t(`style.${st}`)}</option>{/each}
       </select>
     </label>
     <button type="button" class="lang" lang={app.s.lang === 'fr' ? 'en' : 'fr'} onclick={() => app.set({ lang: app.s.lang === 'fr' ? 'en' : 'fr' })} data-testid="lang-switch" aria-label={`${t('lang.label')}: ${t('lang.switch')}`}>

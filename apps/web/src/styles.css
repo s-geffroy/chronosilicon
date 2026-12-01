@@ -1,0 +1,154 @@
+/*
+ * Design identity: three selectable styles (data-style on <html>), set from the URL (st=).
+ * Tokens only: components read the same custom properties in every style.
+ *  - signal : measuring instrument. Night-blue screen, graticule, two oscilloscope channels
+ *             (yellow = the reference clock, cyan = phenomena). Barlow / Barlow Condensed,
+ *             IBM Plex Mono for instrument readouts only.
+ *  - ribbon : teaching sheet. Graph-paper light, navy ink, one spectral ribbon. Atkinson Hyperlegible.
+ *  - strata : field notebook. Grey-green paper, basalt ink, ochre and clay layers. Source Serif 4.
+ * Colour is never the only signal: universes and provenance stay written next to markers.
+ */
+
+:root[data-style='signal'] {
+  --bg: #0f1c2b;
+  --panel: #132437;
+  --fg: #dfe7ef;
+  --muted: #9fb1c4;
+  --line: #2a405a;
+  --accent: #56ccf2;
+  --accent-fg: #0f1c2b;
+  --focus: #f2c94c;
+  --error: #ff8a8a;
+  --dot: #dfe7ef;
+  --interval: rgb(86 204 242 / 0.32);
+  --ch1: #f2c94c;
+  --ch2: #56ccf2;
+  --grid: #1d3148;
+  --font: 'Barlow', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+/* Universe colours re-tuned for the dark screen (same hues, lighter). */
+:root[data-style='signal'] .uni-computing { --dot: #6aa8ff; }
+:root[data-style='signal'] .uni-physics { --dot: #f0a3cf; }
+:root[data-style='signal'] .uni-chemistry { --dot: #e07aa8; }
+:root[data-style='signal'] .uni-biology { --dot: #3ccf9b; }
+:root[data-style='signal'] .uni-physiology { --dot: #ff8a4c; }
+:root[data-style='signal'] .uni-cognition { --dot: #d38ee0; }
+:root[data-style='signal'] .uni-everyday { --dot: #ffd166; }
+:root[data-style='signal'] .uni-transport { --dot: #5fd3c3; }
+:root[data-style='signal'] .uni-industry { --dot: #b8c2cc; }
+:root[data-style='signal'] .uni-nature { --dot: #7bd389; }
+:root[data-style='signal'] .uni-history-geology { --dot: #d9b27c; }
+:root[data-style='signal'] .uni-astronomy { --dot: #9ad8ff; }
+
+:root[data-style='ribbon'] {
+  --bg: #eef1f4;
+  --panel: #ffffff;
+  --fg: #1a2433;
+  --muted: #4c5a6d;
+  --line: #cdd5de;
+  --accent: #3446c9;
+  --accent-fg: #ffffff;
+  --focus: #b3470d;
+  --dot: #1a2433;
+  --interval: rgb(52 70 201 / 0.26);
+  --grid: #dde3ea;
+  --font: 'Atkinson Hyperlegible', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-style='strata'] {
+  --bg: #e4e8e1;
+  --panel: #eff2ec;
+  --fg: #26302b;
+  --muted: #535e57;
+  --line: #c3cabf;
+  --accent: #7a4f12;
+  --accent-fg: #ffffff;
+  --focus: #1f5fa8;
+  --dot: #26302b;
+  --interval: rgb(122 79 18 / 0.24);
+  --grid: #d3d9cf;
+  --font: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='ribbon'] {
+    --bg: #141a24; --panel: #1b2330; --fg: #e6ebf2; --muted: #a9b5c5; --line: #313c4d;
+    --accent: #9aa8ff; --accent-fg: #141a24; --focus: #ffb37a; --dot: #e6ebf2;
+    --interval: rgb(154 168 255 / 0.3); --grid: #222b39; color-scheme: dark;
+  }
+  :root[data-style='strata'] {
+    --bg: #1b201d; --panel: #222924; --fg: #e3e7e0; --muted: #a8b2aa; --line: #38423b;
+    --accent: #e0a85a; --accent-fg: #1b201d; --focus: #8fb8ff; --dot: #e3e7e0;
+    --interval: rgb(224 168 90 / 0.3); --grid: #2a322c; color-scheme: dark;
+  }
+}
+
+/* Typography per style (Elements of Typographic Style scale: 1, 1.25, 1.5, 2). */
+h1, h2 { font-family: var(--font-display, var(--font)); }
+:root[data-style='signal'] h1 { font-weight: 700; font-size: 2rem; letter-spacing: 0.01em; line-height: 1.1; }
+:root[data-style='signal'] h2 { font-weight: 500; font-size: 1.35rem; }
+:root[data-style='signal'] .brand .name { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.2em; }
+:root[data-style='ribbon'] h1 { font-weight: 700; font-size: 1.9rem; line-height: 1.15; }
+:root[data-style='strata'] body { line-height: 1.6; }
+:root[data-style='strata'] h1 { font-weight: 600; font-size: 2rem; line-height: 1.15; }
+:root[data-style='strata'] .brand .name { font-variant: small-caps; letter-spacing: 0.08em; font-weight: 600; }
+:root[data-style='signal'] .val { font-family: var(--mono); font-size: 0.7rem; }
+
+/* ---------- Hero: one memorable element per style ---------- */
+.hero { margin: 0.5rem 0 1.25rem; }
+.hero-title { margin: 0 0 0.25rem; }
+.hero-lede { margin: 0 0 0.75rem; max-width: 68ch; color: var(--muted); }
+
+/* Signal: oscilloscope screen. */
+.scope { background: var(--panel); border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.5rem 0.5rem 0.25rem; }
+.scope svg { display: block; width: 100%; height: auto; }
+.scope .graticule line { stroke: var(--grid); stroke-width: 1; }
+.scope .clock { fill: none; stroke: var(--ch1); stroke-width: 2; }
+.scope .trace { fill: none; stroke: var(--ch2); stroke-width: 2; }
+.scope .readout { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+.scope .ch1 { fill: var(--ch1); }
+.scope .mark-label { font-family: var(--font); font-size: 14px; fill: var(--fg); }
+.scope .mark-val { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+.scope a:focus-visible .mark-label, .scope a:hover .mark-label { fill: var(--ch2); text-decoration: underline; }
+.scope .axis-label { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.scope-list { display: none; list-style: none; margin: 0.5rem 0 0.25rem; padding: 0; columns: 2; column-gap: 1rem; }
+.scope-list li { break-inside: avoid; margin-bottom: 0.25rem; }
+.scope-list .mark-val-html { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+/* On small screens the SVG text would shrink below legibility: labels move to the list. */
+@media (max-width: 40rem) {
+  .scope a { display: none; } /* the list below carries the same links, readable */
+  .scope-list { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scope .trace { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: sweep 1.6s ease-out 0.2s forwards; }
+  @keyframes sweep { to { stroke-dashoffset: 0; } }
+}
+
+/* Ribbon: 36 decades as a continuous spectrum, with a cursor. */
+.ribbon-wrap { position: relative; }
+.ribbon { height: 3.25rem; border-radius: 0.5rem; background: linear-gradient(90deg,
+  #4b2a8c 0%, #3446c9 14%, #1f8fd6 28%, #18a89a 42%, #5cb846 54%, #d8c22e 66%, #f08a24 78%, #c8402a 89%, #6b2a1d 100%); }
+.ribbon-ticks { position: relative; height: 1.4rem; font-size: 0.75rem; color: var(--muted); }
+.ribbon-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ribbon-ticks span:first-child { transform: none; }
+.ribbon-ticks span:last-child { transform: translateX(-100%); }
+.ribbon-cursor { position: absolute; top: -0.35rem; width: 0.25rem; height: 4rem; margin-left: -0.125rem; background: var(--fg); border-radius: 0.125rem; pointer-events: none; }
+.ribbon-range { width: 100%; margin: 0.25rem 0 0; accent-color: var(--accent); }
+.ribbon-readout { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: baseline; margin-top: 0.5rem; }
+.ribbon-readout .big { font-size: 1.5rem; font-weight: 700; }
+.ribbon-readout .near { color: var(--muted); }
+
+/* Strata: thirteen stacked layers, thin (fast) at the top, thick and dark (deep time) at the bottom. */
+.strata { list-style: none; margin: 0; padding: 0; border-radius: 0.4rem; overflow: hidden; border: 1px solid var(--line); }
+.stratum { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr auto; gap: 0.75rem; align-items: center; width: 100%;
+  padding: 0.45rem 0.9rem; border: 0; border-radius: 0; text-align: left; color: var(--s-fg); background: var(--s-bg); font: inherit; cursor: pointer; }
+.stratum:hover .s-name, .stratum:focus-visible .s-name { text-decoration: underline; }
+.stratum .s-name { font-weight: 600; }
+.stratum .s-ex { font-style: italic; }
+.stratum .s-n { font-size: 0.85rem; }
+@media (max-width: 40rem) { .stratum { grid-template-columns: 1fr auto; } .stratum .s-ex { grid-column: 1 / -1; } }

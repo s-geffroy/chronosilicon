@@ -69,7 +69,7 @@ h2 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
 
 button, select, input { font: inherit; color: inherit; }
 button { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 0.3rem; padding: 0.45rem 0.9rem; cursor: pointer; min-height: 2.5rem; }
-button.link { background: none; color: var(--accent); padding: 0.1rem 0.25rem; text-decoration: underline; min-height: 0; }
+button.link { background: none; color: var(--accent); padding: 0.1rem 0.25rem; text-decoration: underline; min-height: 0; text-align: left; }
 select, input[type='text'] { background: var(--panel); border: 1px solid var(--muted); border-radius: 0.3rem; padding: 0.4rem 0.5rem; min-height: 2.5rem; max-width: 100%; }
 input[aria-invalid='true'] { border-color: var(--error); border-width: 2px; }
 fieldset { border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.4rem 0.75rem 0.6rem; margin: 0; }
@@ -99,7 +99,11 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.25rem; }
 .row-label { display: grid; padding-right: 0.75rem; }
 .row-label .lbl { font-size: 0.92rem; line-height: 1.25; }
 .row-label .meta { font-size: 0.72rem; color: var(--muted); }
-.track { position: relative; display: block; min-height: 2rem; }
+.track { position: relative; display: block; min-height: 2rem;
+  /* One vertical line per decade, drawn by the background (not one element per decade and row). */
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--dec, 36)) 100%; background-repeat: repeat-x; }
+.track::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: var(--line); }
 .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
 .interval { position: absolute; top: 40%; height: 0.55rem; background: var(--interval); border-radius: 0.3rem; transform: translateY(-50%); }
 .dot { position: absolute; top: 40%; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; transform: translateY(-50%); background: var(--dot); border-radius: 50%; }
@@ -117,7 +121,7 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.25rem; }
 .uni-btn[aria-pressed='true'] { border-color: var(--fg); font-weight: 600; }
 .uni-btn .swatch { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--dot); }
 .meta .flag, dd.flag { font-style: italic; }
-.val { position: absolute; bottom: -0.1rem; font-size: 0.72rem; color: var(--muted); white-space: nowrap; padding-left: 0.5rem; }
+.val { position: absolute; bottom: -0.1rem; font-size: 0.72rem; color: var(--muted); white-space: nowrap; padding-left: 0.5rem; overflow: hidden; text-overflow: ellipsis; }
 figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
 
 .table-wrap { overflow-x: auto; }

@@ -410,3 +410,26 @@ test('guided entry explains the 4 GHz convention with corpus examples, and follo
   await page.goto('./#/timeline?lang=en&f=2000000000');
   await expect(intro).toContainText('500 ps');
 });
+
+// Design identity: three selectable styles, each with its hero built from corpus values.
+test('style selector: signal (default), ribbon and strata, shareable and accessible', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./#/timeline?lang=en');
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'signal');
+  await expect(page.getByTestId('scope')).toBeVisible();
+  await page.getByTestId('style').selectOption('ribbon');
+  await expect(page).toHaveURL(/st=ribbon/);
+  await expect(page.locator('html')).toHaveAttribute('data-style', 'ribbon');
+  await page.getByTestId('ribbon-range').fill('-9');
+  await expect(page.getByTestId('ribbon-readout')).toContainText('1 ns');
+  await page.getByTestId('style').selectOption('strata');
+  await expect(page.getByTestId('strata').getByRole('button')).toHaveCount(13);
+  await page.getByTestId('stratum-nanosecond').click();
+  await expect(page).toHaveURL(/z=-9_-6/);
+  for (const st of ['signal', 'ribbon', 'strata']) {
+    await page.goto(`./#/timeline?lang=en&st=${st}`);
+    await expect(page.getByTestId('hero')).toBeVisible();
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(r.violations.map((v) => `${st}: ${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+  }
+});

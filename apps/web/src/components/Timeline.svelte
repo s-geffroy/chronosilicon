@@ -9,6 +9,7 @@
   import ExportPanel from './ExportPanel.svelte';
   import CrossComparisons from './CrossComparisons.svelte';
   import GuidedIntro from './GuidedIntro.svelte';
+  import TimeHero from './TimeHero.svelte';
   import { BANDS, WINDOW, axisWindow, bandOf, bandWindow, clampZoom, decades, labelStep, position } from '../lib/timescale';
 
   const t = app.t;
@@ -98,6 +99,8 @@
 <section aria-labelledby="tl-h" data-testid="timeline">
   <h1 id="tl-h">{t('timeline.heading')}</h1>
   <p>{t('timeline.intro')}</p>
+
+  <TimeHero />
 
   <GuidedIntro />
 
@@ -207,13 +210,12 @@
                   <span class="lbl">{label(m)}</span>
                   <span class="meta">{t(`universe.${universeOf(m)}`)} · <span class:flag={m.provenanceType === 'conventional' || m.provenanceType === 'illustrative'}>{t(`prov.${m.provenanceType}`)}</span></span>
                 </span>
-                <span class="track">
-                  {#each decs as e (e)}<span class="grid" style:left="{pos(10 ** e)}%"></span>{/each}
+                <span class="track" style:--dec={zoom[1] - zoom[0]}>
                   {#if m.lowSI !== null && m.highSI !== null && m.lowSI > 0}
                     <span class="interval" style:left="{pos(m.lowSI)}%" style:width="{Math.max(0.5, pos(m.highSI) - pos(m.lowSI))}%" title={t('timeline.interval', { low: fmtAxis(m.lowSI), high: fmtAxis(m.highSI) })}></span>
                   {/if}
                   <span class="dot prov-{m.provenanceType}" style:left="{pos(m.valueSI)}%"></span>
-                  <span class="val" style:left={pos(m.valueSI) <= 50 ? `${pos(m.valueSI)}%` : null} style:right={pos(m.valueSI) > 50 ? `${100 - pos(m.valueSI)}%` : null}>{boundPrefix(m)}{app.s.axis === 'physical' ? `${formatPhysicalDuration(m.valueSI, lang)} · ${formatCalendar(subj(m.valueSI), lang)}` : `${formatCalendar(subj(m.valueSI), lang)} · ${formatPhysicalDuration(m.valueSI, lang)}`}</span>
+                  <span class="val" style:left={pos(m.valueSI) <= 50 ? `${pos(m.valueSI)}%` : null} style:right={pos(m.valueSI) > 50 ? `${100 - pos(m.valueSI)}%` : null} style:max-width={`${pos(m.valueSI) <= 50 ? 100 - pos(m.valueSI) : pos(m.valueSI)}%`}>{boundPrefix(m)}{app.s.axis === 'physical' ? `${formatPhysicalDuration(m.valueSI, lang)} · ${formatCalendar(subj(m.valueSI), lang)}` : `${formatCalendar(subj(m.valueSI), lang)} · ${formatPhysicalDuration(m.valueSI, lang)}`}</span>
                 </span>
                 <span class="sr-only">{rowDetails(m)}</span>
               </button>
