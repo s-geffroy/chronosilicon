@@ -836,6 +836,30 @@
       "url": "https://github.com/mlcommons/inference_policies/blob/ff7edba545fded369e7e7e3d5a2f0bab4a95eece/inference_rules.adoc",
       "version": "commit ff7edba545fded369e7e7e3d5a2f0bab4a95eece (2026-08-20)",
       "reason": "Permalink to the verified commit instead of the moving master branch (review m-12)."
+    },
+    "src-lnhb-c14": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-lnhb-u238": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-servicepublic-duree-travail": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-sncf-opendata-tgvmax": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-ratp-cp-l14-2026-01-29": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-insee-ip1417": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
     }
   }
 }

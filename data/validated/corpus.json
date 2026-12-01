@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+6d7b2143a60a",
+  "corpusVersion": "0.3.0+0d503a3a40fa",
   "inputs": {
-    "data/sources/sources.json": "d438c2906b15e6cd60d98c5a8978896a424cbeef6eac83ff060e1c32be7139f9",
+    "data/sources/sources.json": "88a09e1b379d240f0215e685adda80638eadb662ff13e2b30d0a4950a9cfe473",
     "data/curated/phenomena.json": "28a0525598faa0dbc55b2092a59d2e1aad13efbb5d86a802ec966bd3f2608952",
     "data/curated/measurements.json": "00e8ae9c023a43e49a4b51d0b702fadecd8df2d3c38217a3e8f6529899bcd720",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
@@ -20634,8 +20634,9 @@
       "accessedAt": "2026-11-27",
       "license": "not stated",
       "redistribution": "unknown",
-      "accessNotes": "WebFetch downloaded PDF, text extracted with pdftotext; section 2 Nuclear Data",
-      "verificationStatus": "qualified"
+      "accessNotes": "WebFetch downloaded PDF, text extracted with pdftotext; section 2 Nuclear Data | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-lnhb-u238",
@@ -20649,8 +20650,9 @@
       "accessedAt": "2026-11-27",
       "license": "not stated",
       "redistribution": "unknown",
-      "accessNotes": "WebFetch downloaded PDF, text extracted with pdftotext; section 2 Nuclear Data",
-      "verificationStatus": "qualified"
+      "accessNotes": "WebFetch downloaded PDF, text extracted with pdftotext; section 2 Nuclear Data | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-nssdc-earth",
@@ -21129,8 +21131,9 @@
       "accessedAt": "2026-11-27",
       "license": "Licence Ouverte etalab-2.0 (site footer)",
       "redistribution": "allowed",
-      "accessNotes": "Opened with WebFetch on 2026-11-27 (after redirect from service-public.fr).",
-      "verificationStatus": "qualified"
+      "accessNotes": "Opened with WebFetch on 2026-11-27 (after redirect from service-public.fr). | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-nws-spotter-tstorm-lifecycle",
@@ -21294,8 +21297,9 @@
       "accessedAt": "2026-11-27",
       "license": "Open Database License (ODbL)",
       "redistribution": "allowed",
-      "accessNotes": "Queried with curl on 2026-11-27 through the Explore API v2.1: records where date = 2026-12-04, origine_iata = FRPLY (Paris Gare de Lyon), destination_iata = FRLPD (Lyon Part-Dieu); 20 trains returned. ODbL requires attribution and share-alike for derived databases.",
-      "verificationStatus": "qualified"
+      "accessNotes": "Queried with curl on 2026-11-27 through the Explore API v2.1: records where date = 2026-12-04, origine_iata = FRPLY (Paris Gare de Lyon), destination_iata = FRLPD (Lyon Part-Dieu); 20 trains returned. ODbL requires attribution and share-alike for derived databases. | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-ratp-cp-l14-2026-01-29",
@@ -21309,8 +21313,9 @@
       "accessedAt": "2026-11-27",
       "license": "not stated (press release)",
       "redistribution": "reference-only",
-      "accessNotes": "PDF downloaded with curl on 2026-11-27, text extracted with pdftotext; page 1.",
-      "verificationStatus": "qualified"
+      "accessNotes": "PDF downloaded with curl on 2026-11-27, text extracted with pdftotext; page 1. | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-boeing-737ng-acap-revc",
@@ -21744,8 +21749,9 @@
       "accessedAt": "2026-12-01",
       "license": "Licence Ouverte / Open Licence 2.0 (Etalab), per the insee.fr legal notice https://insee.fr/fr/information/2008466 ('Source : Insee' required)",
       "redistribution": "allowed",
-      "accessNotes": "Opened with WebFetch on 2026-12-01. Data: Enquête Emploi du temps 2009-2010. Licence read on the insee.fr 'Mentions légales et crédits' page, not on the article itself. A new Emploi du temps survey (2025-2026) is in the field; no results yet.",
-      "verificationStatus": "qualified"
+      "accessNotes": "Opened with WebFetch on 2026-12-01. Data: Enquête Emploi du temps 2009-2010. Licence read on the insee.fr 'Mentions légales et crédits' page, not on the article itself. A new Emploi du temps survey (2025-2026) is in the field; no results yet. | Curation: Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2).",
+      "verificationStatus": "qualified",
+      "language": "fr"
     },
     {
       "id": "src-cdc-about-sleep",

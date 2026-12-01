@@ -25,9 +25,15 @@ describe('cross-universe comparisons (R1 v2.1)', () => {
     expect(crossComparisons(corpus.measurements, 2e9).find((x) => x.id === 'cycle-heartbeat')!.ratio).toBeCloseTo(hb.ratio / 2, 0);
   });
   it('counts read as words', () => {
-    expect(formatCount(3e9, 'fr')).toBe('3 milliards');
-    expect(formatCount(4.26e6, 'en')).toBe('4.3 million');
-    expect(formatCount(2.65e13, 'en')).toBe('27 trillion');
+    const w = (x: string) => x.replace(/[\u00a0\u202f]/g, ' ');
+    expect(w(formatCount(3e9, 'fr'))).toBe('3 milliards');
+    // One significant digit from a million up: the inputs are rounded or estimated (review 2026-12-01).
+    expect(w(formatCount(4.26e6, 'en'))).toBe('4 million');
+    expect(w(formatCount(1.2e6, 'fr'))).toBe('1 million');
+    expect(w(formatCount(9.996e8, 'fr'))).toBe('1 milliard');
+    expect(w(formatCount(2.65e13, 'en'))).toBe('30 trillion');
+    expect(w(formatCount(2.65e13, 'fr'))).toBe('30 000 milliards');
+    expect(w(formatCount(650, 'fr'))).toBe('650');
   });
   it('pairs never include a missing value silently', () => {
     expect(crossComparisons([], 4e9)).toEqual([]);

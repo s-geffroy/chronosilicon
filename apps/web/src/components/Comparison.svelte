@@ -2,7 +2,7 @@
   import { app } from '../lib/app.svelte';
   import { corpus, phenomenonOf } from '../lib/corpus';
   import { clockedObserver, toSubjective } from '@chronosilicon/observers';
-  import { formatCalendar, formatFrequency, formatPhysicalDuration, formatValue } from '../lib/format';
+  import { formatCalendar, formatFrequency, formatPhysicalDuration, formatValue, digitsFor } from '../lib/format';
   import { orderMembers } from '../lib/v2';
   const t = app.t;
   const lang = $derived(app.s.lang);
@@ -44,8 +44,8 @@
             <td>{m.era ?? '—'}</td>
             <th scope="row"><button type="button" class="link" onclick={() => app.openSheet(m.id)}>{phenomenonOf(m).label[lang]}</button>
               <span class="help block">{m.conditions[lang]}</span></th>
-            <td>{formatValue(m.value, m.unit, lang)}</td>
-            <td>{m.low !== null || m.high !== null ? `${m.low !== null ? formatValue(m.low, m.unit, lang) : '…'} – ${m.high !== null ? formatValue(m.high, m.unit, lang) : '…'}` : '—'}</td>
+            <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}</td>
+            <td>{m.low !== null || m.high !== null ? `${m.low !== null ? formatValue(m.low, m.unit, lang, digitsFor(m)) : '…'} – ${m.high !== null ? formatValue(m.high, m.unit, lang, digitsFor(m)) : '…'}` : '—'}</td>
             {#if group.quantityKind === 'duration'}
               <td>{formatPhysicalDuration(m.valueSI, lang)}</td>
               <td>{formatCalendar(toSubjective(m.valueSI, obs).subjectiveSeconds, lang)}</td>

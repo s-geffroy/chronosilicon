@@ -16,6 +16,15 @@ describe('i18n (no silent fallback)', () => {
   it('throws on unknown key or missing parameter', () => {
     expect(() => translate('fr', 'nope')).toThrow(MissingMessageError);
     expect(() => translate('en', 'filter.count', { n: 1 })).toThrow(MissingMessageError);
-    expect(translate('en', 'filter.count', { n: 1, total: 2 })).toBe('1 values shown out of 2');
+    expect(translate('en', 'filter.count', { n: 1, total: 2 })).toBe('1 value shown out of 2');
+  });
+  it('chooses plural forms by CLDR rules (review 2026-12-01)', () => {
+    expect(translate('en', 'filter.count', { n: 2, total: 2 })).toBe('2 values shown out of 2');
+    expect(translate('fr', 'filter.count', { n: 1, total: 353 })).toBe('1 valeur affichée sur 353');
+    expect(translate('fr', 'filter.count', { n: 0, total: 353 })).toBe('0 valeur affichée sur 353');
+    expect(translate('fr', 'filter.count', { n: 12, total: 353 })).toBe('12 valeurs affichées sur 353');
+  });
+  it('French messages get non-breaking spaces before : and narrow ones before ; ! ?', () => {
+    expect(translate('fr', 'timeline.window', { from: 'a', to: 'b', n: 3 })).toBe('Fenêtre de a à b\u00a0: 3 valeurs visibles.');
   });
 });

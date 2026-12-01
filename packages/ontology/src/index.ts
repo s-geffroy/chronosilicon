@@ -75,6 +75,8 @@ export interface Evidence {
   readonly redistribution: Redistribution;
   readonly accessNotes: string;
   readonly verificationStatus: VerificationStatus;
+  /** Language of the source text (title, quotes); English when absent. Marks lang= in the page (WCAG 3.1.2). */
+  readonly language?: 'fr' | 'en';
 }
 
 export interface Phenomenon {

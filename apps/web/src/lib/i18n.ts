@@ -44,7 +44,7 @@ const fr = {
   'filter.provenance': 'Provenance',
   'filter.all': 'Tout',
   'filter.none': 'Aucun',
-  'filter.count': '{n} valeurs affichées sur {total}',
+  'filter.count': '{n} {n|valeur affichée|valeurs affichées} sur {total}',
   'filter.empty': 'Aucune valeur ne correspond aux filtres.',
   'view.chart': 'Graphique',
   'view.table': 'Tableau',
@@ -73,7 +73,7 @@ const fr = {
   'sheet.value': 'Valeur publiée',
   'sheet.si': 'Valeur SI',
   'sheet.subjective': 'Pour l’observateur à {f}',
-  'sheet.cycles': '{n} cycles théoriques',
+  'sheet.cycles': '{n} {n|cycle théorique|cycles théoriques}',
   'sheet.analogy': 'Si un cycle durait une seconde, cela durerait {t}.',
   'sheet.conditions': 'Conditions',
   'sheet.configuration': 'Configuration',
@@ -251,7 +251,7 @@ const fr = {
   'lab.intro':
     'Ici se trouvent les coulisses : d’où viennent les valeurs, ce qui a été écarté et pourquoi, et une mesure que vous pouvez faire vous-même.',
   'lab.sources': 'Registre des sources',
-  'lab.sourcesIntro': '{n} sources portent au moins une valeur qualifiée publiée. Le registre complet, sources sans valeur retenue comprises, est dans le dépôt (data/sources/sources.json).',
+  'lab.sourcesIntro': '{n} {n|source porte|sources portent} au moins une valeur qualifiée publiée. Le registre complet, sources sans valeur retenue comprises, est dans le dépôt (data/sources/sources.json).',
   'lab.publisher': 'Éditeur',
   'lab.license': 'Licence / conditions',
   'lab.redistribution': 'Redistribution',
@@ -327,13 +327,14 @@ const fr = {
   'timeline.zoomExtended': 'Fenêtre étendue ({from} – {to})',
   'timeline.bands': 'Bandes de temps (cliquer pour zoomer)',
   'timeline.caption': 'Échelle logarithmique : chaque graduation est 10 fois la précédente, de {from} à {to}. En haut, le temps physique ; en bas, le temps subjectif d’un cœur à {f} (1 cycle = 1 seconde subjective).',
-  'timeline.outside': '{n} valeurs hors du zoom.',
-  'timeline.window': 'Fenêtre de {from} à {to} : {n} valeurs visibles.',
+  'timeline.outside': '{n} {n|valeur|valeurs} hors du zoom.',
+  'converter.julianYears': 'années juliennes (365,25 j)',
+  'timeline.window': 'Fenêtre de {from} à {to} : {n} {n|valeur visible|valeurs visibles}.',
   'legend.label': 'Légende',
   'legend.interval': 'plage de variation',
   'cross.heading': 'Comparaisons entre univers',
   'cross.times': '≈ {n} ×',
-  'cross.more': '{n} autres comparaisons',
+  'cross.more': '{n} {n|autre comparaison|autres comparaisons}',
   'cross.less': 'Moins de comparaisons',
   'cross.cycle': 'un cycle d’horloge à {f}',
   'cross.subjective': 'Vu par un cœur à {f} : {a} contre {b}.',
@@ -364,7 +365,7 @@ const fr = {
   'hero.strata.title': 'Les couches du temps',
   'hero.strata.lede': 'Treize couches, des plus fines aux plus profondes. Chacune porte un exemple tiré de l’atlas ; choisissez une couche pour l’explorer.',
   'hero.strata.empty': 'aucune valeur pour l’instant',
-  'hero.strata.n': '{n} valeurs',
+  'hero.strata.n': '{n} {n|valeur|valeurs}',
   'universe.label': 'Univers',
   'universe.all': 'Tous les univers',
   'universe.computing': 'Informatique',
@@ -424,7 +425,7 @@ const en: Record<MessageKey, string> = {
   'filter.provenance': 'Provenance',
   'filter.all': 'All',
   'filter.none': 'None',
-  'filter.count': '{n} values shown out of {total}',
+  'filter.count': '{n} {n|value|values} shown out of {total}',
   'filter.empty': 'No value matches the filters.',
   'view.chart': 'Chart',
   'view.table': 'Table',
@@ -452,7 +453,7 @@ const en: Record<MessageKey, string> = {
   'sheet.value': 'Published value',
   'sheet.si': 'SI value',
   'sheet.subjective': 'For the observer at {f}',
-  'sheet.cycles': '{n} theoretical cycles',
+  'sheet.cycles': '{n} theoretical {n|cycle|cycles}',
   'sheet.analogy': 'If one cycle lasted one second, this would last {t}.',
   'sheet.conditions': 'Conditions',
   'sheet.configuration': 'Configuration',
@@ -630,7 +631,7 @@ const en: Record<MessageKey, string> = {
   'lab.intro':
     'Behind the scenes: where values come from, what was set aside and why, and a measurement you can run yourself.',
   'lab.sources': 'Source registry',
-  'lab.sourcesIntro': '{n} sources carry at least one published qualified value. The full registry, including sources without a retained value, is in the repository (data/sources/sources.json).',
+  'lab.sourcesIntro': '{n} {n|source carries|sources carry} at least one published qualified value. The full registry, including sources without a retained value, is in the repository (data/sources/sources.json).',
   'lab.publisher': 'Publisher',
   'lab.license': 'Licence / terms',
   'lab.redistribution': 'Redistribution',
@@ -706,13 +707,14 @@ const en: Record<MessageKey, string> = {
   'timeline.zoomExtended': 'Extended window ({from} – {to})',
   'timeline.bands': 'Time bands (click to zoom)',
   'timeline.caption': 'Logarithmic scale: each tick is 10 times the previous one, from {from} to {to}. Top: physical time; bottom: subjective time of a core at {f} (1 cycle = 1 subjective second).',
-  'timeline.outside': '{n} values outside the zoom.',
-  'timeline.window': 'Window from {from} to {to}: {n} values visible.',
+  'timeline.outside': '{n} {n|value|values} outside the zoom.',
+  'converter.julianYears': 'Julian years (365.25 d)',
+  'timeline.window': 'Window from {from} to {to}: {n} {n|value|values} visible.',
   'legend.label': 'Legend',
   'legend.interval': 'range of variation',
   'cross.heading': 'Comparisons across universes',
   'cross.times': '≈ {n} ×',
-  'cross.more': '{n} more comparisons',
+  'cross.more': '{n} more {n|comparison|comparisons}',
   'cross.less': 'Fewer comparisons',
   'cross.cycle': 'one clock cycle at {f}',
   'cross.subjective': 'Seen by a core at {f}: {a} versus {b}.',
@@ -743,7 +745,7 @@ const en: Record<MessageKey, string> = {
   'hero.strata.title': 'The layers of time',
   'hero.strata.lede': 'Thirteen layers, from the finest to the deepest. Each carries an example from the atlas; choose a layer to explore it.',
   'hero.strata.empty': 'no value yet',
-  'hero.strata.n': '{n} values',
+  'hero.strata.n': '{n} {n|value|values}',
   'universe.label': 'Universe',
   'universe.all': 'Every universe',
   'universe.computing': 'Computing',
@@ -768,12 +770,37 @@ export class MissingMessageError extends Error {
   override name = 'MissingMessageError';
 }
 
+const PLURAL: Record<Lang, Intl.PluralRules> = { fr: new Intl.PluralRules('fr-FR'), en: new Intl.PluralRules('en-GB') };
+
+/**
+ * French typography: a non-breaking space before « : » and inside « », a narrow one before ; ! ?
+ * (review 2026-12-01). Applied to French messages only, never to data.
+ */
+export function frenchSpacing(text: string): string {
+  return text
+    .replace(/ ([:»])/g, '\u00a0$1')
+    .replace(/« /g, '«\u00a0')
+    .replace(/ ([;!?])/g, '\u202f$1');
+}
+
+/**
+ * Message with {name} parameters and {name|singular|plural} forms chosen by the CLDR plural
+ * rules of the language (review 2026-12-01: "1 valeurs"). In French 0 and 1 take the singular.
+ */
 export function translate(lang: Lang, key: string, params: Readonly<Record<string, string | number>> = {}): string {
   const table = MESSAGES[lang];
   if (!Object.hasOwn(table, key)) throw new MissingMessageError(`missing message "${key}" for ${lang}`);
   const raw = table[key as MessageKey];
-  return raw.replace(/\{(\w+)\}/g, (_, name: string) => {
+  const need = (name: string) => {
     if (!Object.hasOwn(params, name)) throw new MissingMessageError(`missing parameter "${name}" in "${key}"`);
-    return String(params[name]);
-  });
+    return params[name]!;
+  };
+  const text = raw
+    .replace(/\{(\w+)\|([^|{}]*)\|([^{}]*)\}/g, (_, name: string, one: string, other: string) => {
+      const v = need(name);
+      const n = typeof v === 'number' ? v : Number(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+      return PLURAL[lang].select(n) === 'one' ? one : other;
+    })
+    .replace(/\{(\w+)\}/g, (_, name: string) => String(need(name)));
+  return lang === 'fr' ? frenchSpacing(text) : text;
 }

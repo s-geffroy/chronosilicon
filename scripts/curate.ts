@@ -44,7 +44,7 @@ interface Decisions {
   schemaVersion: '1.0.0';
   decisions: Record<string, Decision>;
   /** Corrections of source metadata (e.g. permalink), reason mandatory. */
-  sourcePatches?: Record<string, { url?: string; version?: string; reason: string }>;
+  sourcePatches?: Record<string, { url?: string; version?: string; language?: 'fr' | 'en'; reason: string }>;
 }
 
 const readJson = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T;
@@ -111,7 +111,7 @@ for (const f of rawFiles) {
     const sp = sourcePatches[slug(s.id)];
     if (sp) {
       const last = sources[sources.length - 1]!;
-      sources[sources.length - 1] = { ...last, url: sp.url ?? last.url, version: sp.version ?? last.version, accessNotes: `${last.accessNotes} | Curation: ${sp.reason}` };
+      sources[sources.length - 1] = { ...last, url: sp.url ?? last.url, version: sp.version ?? last.version, ...(sp.language ? { language: sp.language } : {}), accessNotes: `${last.accessNotes} | Curation: ${sp.reason}` };
     }
   }
   for (const it of raw.items) {

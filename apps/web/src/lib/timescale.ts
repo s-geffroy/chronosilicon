@@ -5,8 +5,9 @@
  * included, upper bound excluded. Bands and universes are independent.
  */
 export const WINDOW: readonly [number, number] = [-18, 18];
-/** Julian year (365.25 d), the conventional year of the bands. */
-export const JULIAN_YEAR_S = 31_557_600;
+/** Julian year (365.25 d), the conventional year of the bands: the single definition lives in metrology. */
+import { JULIAN_YEAR_S } from '@chronosilicon/metrology';
+export { JULIAN_YEAR_S };
 
 export type BandId =
   | 'attosecond' | 'femtosecond' | 'picosecond' | 'nanosecond' | 'microsecond' | 'millisecond'

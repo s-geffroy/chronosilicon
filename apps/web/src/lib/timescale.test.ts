@@ -63,18 +63,19 @@ describe('universal chronology (R1 v2.1)', () => {
 import { formatDecade, formatDecadeSubjective, pow10 } from './format';
 describe('decade labels are readable (no 1E18, no long digit strings)', () => {
   it('formats every decade of the window', () => {
+    const n = (x: string) => x.replace(/[\u00a0\u202f]/g, ' ');
     expect(pow10(-18)).toBe('10⁻¹⁸');
-    expect(formatDecade(-18, 'en')).toBe('1 as');
-    expect(formatDecade(-10, 'en')).toBe('100 ps');
-    expect(formatDecade(0, 'en')).toBe('1 s');
-    expect(formatDecade(1, 'en')).toBe('10 s');
-    expect(formatDecade(18, 'fr')).toBe('3,2 × 10¹⁰ a'); // 1e18 s = 3.17e10 Julian years
-    expect(formatDecade(-44, 'en')).toBe('10⁻⁴⁴ s');
+    expect(n(formatDecade(-18, 'en'))).toBe('1 as');
+    expect(n(formatDecade(-10, 'en'))).toBe('100 ps');
+    expect(n(formatDecade(0, 'en'))).toBe('1 s');
+    expect(n(formatDecade(1, 'en'))).toBe('10 s');
+    expect(n(formatDecade(18, 'fr'))).toBe('3,2 × 10¹⁰ a'); // 1e18 s = 3.17e10 Julian years
+    expect(n(formatDecade(-44, 'en'))).toBe('10⁻⁴⁴ s');
     for (let e = -18; e <= 18; e++) for (const l of ['fr', 'en'] as const) {
       const x = formatDecade(e, l);
       expect(x).not.toMatch(/E\d|\d{5,}/);
     }
-    expect(formatDecadeSubjective(4e27, 'en')).toBe('1.3 × 10²⁰ y');
+    expect(n(formatDecadeSubjective(4e27, 'en'))).toBe('1.3 × 10²⁰ y');
   });
 
   it('keeps a zoom outside the window inside it, one decade wide at least (review 2026-12-01)', () => {

@@ -27,7 +27,8 @@
         "license": { "type": "string", "minLength": 1 },
         "redistribution": { "$ref": "common.schema.json#/$defs/redistribution" },
         "accessNotes": { "type": "string" },
-        "verificationStatus": { "$ref": "common.schema.json#/$defs/verificationStatus" }
+        "verificationStatus": { "$ref": "common.schema.json#/$defs/verificationStatus" },
+        "language": { "enum": ["fr", "en"], "description": "Language of the source text; English when absent (review 2026-12-01)." }
       }
     }
   }

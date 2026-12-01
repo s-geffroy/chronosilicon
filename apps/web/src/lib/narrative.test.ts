@@ -5,14 +5,14 @@ import { fsToSeconds, simulate, type Scenario } from '@chronosilicon/simulator';
 import { corpus } from './corpus';
 import { runScenario } from './scenarios';
 import { narrate } from './narrative';
-import { MESSAGES } from './i18n';
+import { MESSAGES, frenchSpacing } from './i18n';
 import { formatCalendar } from './format';
 
 const label = (id: string) => id;
 const templates = (lang: 'fr' | 'en') =>
   Object.entries(MESSAGES[lang])
     .filter(([k]) => k.startsWith('journal.'))
-    .map(([, v]) => new RegExp('^' + v.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.*?') + '$'));
+    .map(([, v]) => new RegExp('^' + (lang === 'fr' ? frenchSpacing(v) : v).replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.*?') + '$'));
 
 describe.each(corpus.scenarios.map((s) => [s.id, s] as const))('journal for %s', (_id, def) => {
   const run = runScenario(def);
@@ -64,7 +64,7 @@ describe('journal content oracles', () => {
     for (const g of gaps) expect(g.text).toMatch(/The model does not say what I do meanwhile/);
     // 182.126 s × 4e9 = 7.28504e11 s = 23 084.898 Julian years
     // R1 v2.1: physical durations of a minute or more are written in min/h/d/years (182.126 s = 3.04 min).
-    expect(gaps[0]!.text).toMatch(/^Elapsed for me: 23,084 years 328 days \(3\.04 min in real time\)\. In progress: uplink\./);
+    expect(gaps[0]!.text.replace(/[\u00a0\u202f]/g, " ")).toMatch(/^Elapsed for me: 23,084 years 328 days \(3\.04 min in real time\)\. In progress: uplink\./);
   });
 });
 

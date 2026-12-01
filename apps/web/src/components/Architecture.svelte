@@ -1,7 +1,7 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
   import { corpus, phenomenonOf } from '../lib/corpus';
-  import { formatCalendar, formatValue } from '../lib/format';
+  import { formatCalendar, formatValue, digitsFor } from '../lib/format';
   import { orderMembers } from '../lib/v2';
   const t = app.t;
   const lang = $derived(app.s.lang);
@@ -23,7 +23,7 @@
             {#each orderMembers(g) as m (m.id)}
               <tr>
                 <th scope="row"><button type="button" class="link" onclick={() => app.openSheet(m.id)}>{phenomenonOf(m).label[lang]}</button></th>
-                <td>{formatValue(m.value, m.unit, lang)}</td>
+                <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}</td>
                 <td>{m.low !== null || m.high !== null ? `${m.low ?? '…'} – ${m.high ?? '…'}` : '—'}</td>
                 <td>{formatCalendar(m.valueSI, lang)}</td>
                 <td class="help">{m.conditions[lang]}</td>

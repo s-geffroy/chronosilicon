@@ -64,7 +64,7 @@ export const PUBLIC_FIELDS: { readonly [section: string]: FieldSpec } = {
   },
   source: {
     id: 'fact', title: 'ref', author: 'ref', publisher: 'ref', url: 'fact', doi: 'fact', publishedDate: 'fact', version: 'ref',
-    accessedAt: 'fact', license: 'text', redistribution: 'fact', accessNotes: 'text', verificationStatus: 'fact',
+    accessedAt: 'fact', license: 'text', redistribution: 'fact', accessNotes: 'text', verificationStatus: 'fact', language: 'fact',
   },
   group: { id: 'fact', kind: 'fact', quantityKind: 'fact', label: I18N, members: 'fact', comparability: 'fact',
     protocolEvidence: { sourceId: 'fact', locator: 'text', statement: 'third' }, note: I18N },

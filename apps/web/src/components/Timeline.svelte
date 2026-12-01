@@ -4,7 +4,7 @@
   import { app } from '../lib/app.svelte';
   import { corpus, phenomenonOf } from '../lib/corpus';
   import { PROVENANCES } from '../lib/url-state';
-  import { formatCalendar, formatDecade, formatDecadeSubjective, formatFrequency, pow10, formatLevel, formatPhysicalDuration, formatValue } from '../lib/format';
+  import { formatCalendar, formatDecade, formatDecadeSubjective, formatFrequency, pow10, formatLevel, formatPhysicalDuration, formatValue, digitsFor } from '../lib/format';
   import ObserverControl from './ObserverControl.svelte';
   import ExportPanel from './ExportPanel.svelte';
   import CrossComparisons from './CrossComparisons.svelte';
@@ -252,7 +252,7 @@
             {#each shown as m (m.id)}
               <tr>
                 <th scope="row"><button type="button" class="link" onclick={() => open(m)}>{label(m)}</button></th>
-                <td>{formatValue(m.value, m.unit, lang)}{#if m.uncertainty}<span class="unc" data-testid="table-uncertainty">{uncText(m)}</span>{/if}{#if m.low !== null && m.high !== null} ({formatValue(m.low, m.unit, lang)} – {formatValue(m.high, m.unit, lang)}){/if}</td>
+                <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}{#if m.uncertainty}<span class="unc" data-testid="table-uncertainty">{uncText(m)}</span>{/if}{#if m.low !== null && m.high !== null} ({formatValue(m.low, m.unit, lang, digitsFor(m))} – {formatValue(m.high, m.unit, lang, digitsFor(m))}){/if}</td>
                 <td>{formatPhysicalDuration(m.valueSI, lang)}</td>
                 <td>{formatCalendar(subj(m.valueSI), lang)}</td>
                 <td>{domainName(m)}</td>
@@ -281,7 +281,7 @@
           {#each cycles as m (m.id)}
             <tr>
               <th scope="row"><button type="button" class="link" onclick={() => open(m)}>{label(m)}</button></th>
-              <td>{formatValue(m.value, m.unit, lang)}</td><td>{m.configuration ?? '—'}</td><td>{t(`prov.${m.provenanceType}`)}</td>
+              <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}</td><td>{m.configuration ?? '—'}</td><td>{t(`prov.${m.provenanceType}`)}</td>
             </tr>
           {/each}
         </tbody>
@@ -300,7 +300,7 @@
           {#each others as m (m.id)}
             <tr>
               <th scope="row"><button type="button" class="link" onclick={() => open(m)}>{label(m)}</button></th>
-              <td>{formatValue(m.value, m.unit, lang)}</td><td>{domainName(m)}</td><td>{t(`prov.${m.provenanceType}`)}</td>
+              <td>{formatValue(m.value, m.unit, lang, digitsFor(m))}</td><td>{domainName(m)}</td><td>{t(`prov.${m.provenanceType}`)}</td>
             </tr>
           {/each}
         </tbody>

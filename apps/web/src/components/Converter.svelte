@@ -34,7 +34,7 @@
     direction = d;
     if (!(units as readonly string[]).includes(unit)) unit = d === 'toSubjective' ? 'ns' : 'h';
   }
-  const unitLabel = (u: string) => (u === 'a' ? (app.s.lang === 'fr' ? 'années (juliennes)' : 'years (Julian)') : u);
+  const unitLabel = (u: string) => (u === 'a' ? t('converter.julianYears') : u);
 </script>
 
 <section aria-labelledby="conv-h" data-testid="converter">
