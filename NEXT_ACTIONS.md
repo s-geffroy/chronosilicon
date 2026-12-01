@@ -18,9 +18,8 @@ Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mi
 ## Données que l'utilisateur peut fournir (sources bloquées pour l'agent)
 
 - ~~BLS ATUS 2025, tableau 1~~ : fourni par l'utilisateur le 2026-12-01, et les 4 valeurs sont publiées. Les heures travaillées sont prises dans le tableau 1 : 7,65 h.
-- **Porte-conteneurs Asie–Europe du Nord** : un horaire publié par un armateur, ou le Review of Maritime Transport (CNUCED).
-- **Vol régulier Paris–New York** : un horaire de compagnie.
-- **Chem Rev 2026** (doi:10.1021/acs.chemrev.6c00516), si vous y avez accès : la phrase « ∼2.5 ps ».
+- ~~Porte-conteneurs et vol Paris–New York~~ : horaires copiés par l'utilisateur et publiés le 2026-12-01 (35 à 50 jours, médiane 37 ; 8 h 25 à 8 h 39, médiane 8 h 32,5).
+- Chem Rev 2026 : ni l'agent ni l'utilisateur n'y ont accès, la valeur reste en attente.
 
 ## Interface
 

@@ -244,6 +244,14 @@
     "day-physical-activity-week-who": [
       "everyday",
       "physiology"
+    ],
+    "trans-container-shanghai-rotterdam": [
+      "transport",
+      "industry"
+    ],
+    "trans-flight-paris-new-york": [
+      "transport",
+      "everyday"
     ]
   }
 }

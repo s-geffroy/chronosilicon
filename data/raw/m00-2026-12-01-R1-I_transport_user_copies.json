@@ -1,0 +1,91 @@
+{
+ "domain": "transport",
+ "accessedAt": "2026-12-01",
+ "sources": [
+  {
+   "id": "src-cmacgm-schedules-shanghai-rotterdam-2026-12",
+   "title": "CMA CGM point-to-point schedules, Shanghai (Yangshan) to Rotterdam, departures 1–16 December 2026",
+   "author": null,
+   "publisher": "CMA CGM",
+   "url": "https://www.cma-cgm.com/ebusiness/schedules",
+   "doi": null,
+   "publishedDate": "2026-12-01",
+   "version": null,
+   "license": "not stated (commercial schedule)",
+   "redistribution": "reference-only",
+   "accessNotes": "The cma-cgm.com pages refuse the maintainer (HTTP 403). The schedule results were copied by the user from the website on 2026-12-01 and pasted into the maintainer session; the maintainer read the 10 direct sailings from that copy."
+  },
+  {
+   "id": "src-airfrance-search-cdg-jfk-2026-12",
+   "title": "Air France flight search, Paris-CDG to New York, direct flights (results page)",
+   "author": null,
+   "publisher": "Air France",
+   "url": "https://wwws.airfrance.fr/",
+   "doi": null,
+   "publishedDate": "2026-12-01",
+   "version": null,
+   "license": "not stated (commercial timetable)",
+   "redistribution": "reference-only",
+   "accessNotes": "Flight search results copied by the user from airfrance.fr on 2026-12-01 (7 direct flights: 5 Air France, 2 Delta) and pasted into the maintainer session."
+  }
+ ],
+ "items": [
+  {
+   "id": "trans-container-shanghai-rotterdam",
+   "labelEn": "Container ship voyage Shanghai to Rotterdam (scheduled, direct)",
+   "labelFr": "Traversée d’un porte-conteneurs Shanghai–Rotterdam (horaire, direct)",
+   "domain": "transport",
+   "quantityKind": "duration",
+   "value": 37,
+   "unit": "d",
+   "low": 35,
+   "high": 50,
+   "conditions": "Scheduled port-to-port transit of 10 direct sailings from Shanghai (Yangshan) to Rotterdam departing 1–16 December 2026 (CMA CGM French Asia Lines 2, 3, 6 and 8). Value: median of the 10 transit times; range: shortest and longest.",
+   "conditionsFr": "Durée prévue, de port à port, de 10 traversées directes Shanghai (Yangshan) – Rotterdam au départ entre le 1er et le 16 décembre 2026 (lignes French Asia 2, 3, 6 et 8 de CMA CGM). Valeur : médiane des 10 durées ; plage : la plus courte et la plus longue.",
+   "provenanceType": "calculated",
+   "calculation": {
+    "formula": "median of the 10 scheduled transit times (35, 37, 35, 37, 45, 48, 37, 38, 36, 50 days) = 37 d; low = min = 35 d, high = max = 50 d",
+    "inputs": [
+     "src:src-cmacgm-schedules-shanghai-rotterdam-2026-12"
+    ]
+   },
+   "sourceId": "src-cmacgm-schedules-shanghai-rotterdam-2026-12",
+   "locator": "Schedule results, 10 sailings, column \"Jours\" (e.g. COSCO SHIPPING LIBRA, FAL2, 35 Jours)",
+   "quote": "COSCO SHIPPING LIBRA … French Asia Line 2 (FAL2) … 35 Jours Direct",
+   "era": "2026",
+   "confidenceNotes": "Schedules, not measured voyages: delays, port congestion and routing (Suez or Cape of Good Hope) change actual durations. One carrier, one month of departures."
+  },
+  {
+   "id": "trans-flight-paris-new-york",
+   "labelEn": "Scheduled flight Paris-CDG to New York-JFK (direct)",
+   "labelFr": "Vol régulier Paris-CDG – New York-JFK (direct)",
+   "domain": "transport",
+   "quantityKind": "duration",
+   "value": 512.5,
+   "unit": "min",
+   "low": 505,
+   "high": 519,
+   "conditions": "Scheduled block time (gate to gate) of the 6 direct flights Paris-CDG to New York-JFK shown on one search (5 Air France, 2 Delta minus one to Newark), December 2026. Value: median; range: shortest (8 h 25) and longest (8 h 39). Westbound, against the prevailing winds.",
+   "conditionsFr": "Durée prévue (de porte à porte) des 6 vols directs Paris-CDG – New York-JFK affichés par une recherche (Air France et Delta ; le vol vers Newark est exclu), décembre 2026. Valeur : médiane ; plage : le plus court (8 h 25) et le plus long (8 h 39). Vers l’ouest, face aux vents dominants.",
+   "provenanceType": "calculated",
+   "calculation": {
+    "formula": "median of the 6 scheduled CDG-JFK block times (8h25, 8h25, 8h30, 8h35, 8h35, 8h39 = 505, 505, 510, 515, 515, 519 min) = 512.5 min; low = 505 min, high = 519 min",
+    "inputs": [
+     "src:src-airfrance-search-cdg-jfk-2026-12"
+    ]
+   },
+   "sourceId": "src-airfrance-search-cdg-jfk-2026-12",
+   "locator": "Search results, \"Vols directs (7)\", rows CDG → JFK",
+   "quote": "Air France 08:30 CDG Direct 8h25 10:55 JFK",
+   "era": "2026",
+   "confidenceNotes": "Timetable durations, not flown times; the return flight (eastbound) is usually about an hour shorter."
+  }
+ ],
+ "excluded": [
+  {
+   "source": "Chem Rev 2026 (doi:10.1021/acs.chemrev.6c00516)",
+   "url": "https://doi.org/10.1021/acs.chemrev.6c00516",
+   "reason": "Neither the maintainer (anti-bot page) nor the user has access; the water hydrogen-bond exchange value stays pending."
+  }
+ ]
+}

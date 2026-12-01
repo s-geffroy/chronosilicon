@@ -10243,6 +10243,70 @@
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-H_deep_time.json#astro-sun-lifetime",
       "notes": "Value 10 Gyr is the upper figure stated, not a midpoint; low 9 Gyr. NASA educational page for children, not a stellar-model paper; treat as order of magnitude. Corresponds roughly to the main-sequence lifetime."
+    },
+    {
+      "id": "trans-container-shanghai-rotterdam-m1",
+      "phenomenonId": "trans-container-shanghai-rotterdam",
+      "configuration": null,
+      "value": 37,
+      "unit": "d",
+      "low": 35,
+      "high": 50,
+      "conditions": {
+        "fr": "Durée prévue, de port à port, de 10 traversées directes Shanghai (Yangshan) – Rotterdam au départ entre le 1er et le 16 décembre 2026 (lignes French Asia 2, 3, 6 et 8 de CMA CGM). Valeur : médiane des 10 durées ; plage : la plus courte et la plus longue.",
+        "en": "Scheduled port-to-port transit of 10 direct sailings from Shanghai (Yangshan) to Rotterdam departing 1–16 December 2026 (CMA CGM French Asia Lines 2, 3, 6 and 8). Value: median of the 10 transit times; range: shortest and longest."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-cmacgm-schedules-shanghai-rotterdam-2026-12"
+      ],
+      "locator": "Schedule results, 10 sailings, column \"Jours\" (e.g. COSCO SHIPPING LIBRA, FAL2, 35 Jours)",
+      "quote": "COSCO SHIPPING LIBRA … French Asia Line 2 (FAL2) … 35 Jours Direct",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "median of the 10 scheduled transit times (35, 37, 35, 37, 45, 48, 37, 38, 36, 50 days) = 37 d; low = min = 35 d, high = max = 50 d",
+        "inputs": [
+          "src:src-cmacgm-schedules-shanghai-rotterdam-2026-12"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-I_transport_user_copies.json#trans-container-shanghai-rotterdam",
+      "notes": "Schedules, not measured voyages: delays, port congestion and routing (Suez or Cape of Good Hope) change actual durations. One carrier, one month of departures."
+    },
+    {
+      "id": "trans-flight-paris-new-york-m1",
+      "phenomenonId": "trans-flight-paris-new-york",
+      "configuration": null,
+      "value": 512.5,
+      "unit": "min",
+      "low": 505,
+      "high": 519,
+      "conditions": {
+        "fr": "Durée prévue (de porte à porte) des 6 vols directs Paris-CDG – New York-JFK affichés par une recherche (Air France et Delta ; le vol vers Newark est exclu), décembre 2026. Valeur : médiane ; plage : le plus court (8 h 25) et le plus long (8 h 39). Vers l’ouest, face aux vents dominants.",
+        "en": "Scheduled block time (gate to gate) of the 6 direct flights Paris-CDG to New York-JFK shown on one search (5 Air France, 2 Delta minus one to Newark), December 2026. Value: median; range: shortest (8 h 25) and longest (8 h 39). Westbound, against the prevailing winds."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-airfrance-search-cdg-jfk-2026-12"
+      ],
+      "locator": "Search results, \"Vols directs (7)\", rows CDG → JFK",
+      "quote": "Air France 08:30 CDG Direct 8h25 10:55 JFK",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "median of the 6 scheduled CDG-JFK block times (8h25, 8h25, 8h30, 8h35, 8h35, 8h39 = 505, 505, 510, 515, 515, 519 min) = 512.5 min; low = 505 min, high = 519 min",
+        "inputs": [
+          "src:src-airfrance-search-cdg-jfk-2026-12"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-I_transport_user_copies.json#trans-flight-paris-new-york",
+      "notes": "Timetable durations, not flown times; the return flight (eastbound) is usually about an hour shorter."
     }
   ]
 }

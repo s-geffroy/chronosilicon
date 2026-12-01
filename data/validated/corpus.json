@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+56d2898126f5",
+  "corpusVersion": "0.3.0+6d7b2143a60a",
   "inputs": {
-    "data/sources/sources.json": "82b4df4a7387f8031ca7da13c1923c6bfeb61c74dce828588efe9d4a35b067f8",
-    "data/curated/phenomena.json": "2847d6dc7431c7c903f702486ca855fa07391778d94a3c45112bbc5e40c85e87",
-    "data/curated/measurements.json": "e38446030a901a908b6b876433e45ff0b4173287a60b03063e8fa6e11ef021e4",
+    "data/sources/sources.json": "d438c2906b15e6cd60d98c5a8978896a424cbeef6eac83ff060e1c32be7139f9",
+    "data/curated/phenomena.json": "28a0525598faa0dbc55b2092a59d2e1aad13efbb5d86a802ec966bd3f2608952",
+    "data/curated/measurements.json": "00e8ae9c023a43e49a4b51d0b702fadecd8df2d3c38217a3e8f6529899bcd720",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
     "data/curated/observers.json": "16d7b09cf5d838bfe153241917bbf4054df8f57f3a7a354d4638a0bdb20b55bd",
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
-    "data/publication/text-decisions.json": "98cdfe378124636acefe030428606fb4f57f49bd2138630f9916b5e430557701",
-    "data/editorial/universes.json": "8a753c24c39c3bccbab09c22b7bd5b8441f3ef3e0d26d3ba0626fe99cf3318e5"
+    "data/publication/text-decisions.json": "1548f882cde55381d28595733860969f79fc0d8e44fce8dc15e9c6ea92048f0f",
+    "data/editorial/universes.json": "99b9ccff8cb0e06a14fae667437cc846bd446d969de49d1799a501de014c533a"
   },
   "phenomena": [
     {
@@ -4635,6 +4635,34 @@
       "description": null,
       "universes": [
         "astronomy"
+      ]
+    },
+    {
+      "id": "trans-container-shanghai-rotterdam",
+      "domain": "transport",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Traversée d’un porte-conteneurs Shanghai–Rotterdam (horaire, direct)",
+        "en": "Container ship voyage Shanghai to Rotterdam (scheduled, direct)"
+      },
+      "description": null,
+      "universes": [
+        "transport",
+        "industry"
+      ]
+    },
+    {
+      "id": "trans-flight-paris-new-york",
+      "domain": "transport",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Vol régulier Paris-CDG – New York-JFK (direct)",
+        "en": "Scheduled flight Paris-CDG to New York-JFK (direct)"
+      },
+      "description": null,
+      "universes": [
+        "transport",
+        "everyday"
       ]
     }
   ],
@@ -18836,6 +18864,96 @@
           "quote"
         ]
       }
+    },
+    {
+      "id": "trans-container-shanghai-rotterdam-m1",
+      "phenomenonId": "trans-container-shanghai-rotterdam",
+      "configuration": null,
+      "value": 37,
+      "unit": "d",
+      "low": 35,
+      "high": 50,
+      "conditions": {
+        "fr": "Durée prévue, de port à port, de 10 traversées directes Shanghai (Yangshan) – Rotterdam au départ entre le 1er et le 16 décembre 2026 (lignes French Asia 2, 3, 6 et 8 de CMA CGM). Valeur : médiane des 10 durées ; plage : la plus courte et la plus longue.",
+        "en": "Scheduled port-to-port transit of 10 direct sailings from Shanghai (Yangshan) to Rotterdam departing 1–16 December 2026 (CMA CGM French Asia Lines 2, 3, 6 and 8). Value: median of the 10 transit times; range: shortest and longest."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-cmacgm-schedules-shanghai-rotterdam-2026-12"
+      ],
+      "locator": "Schedule results, 10 sailings, column \"Jours\" (e.g. COSCO SHIPPING LIBRA, FAL2, 35 Jours)",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "median of the 10 scheduled transit times (35, 37, 35, 37, 45, 48, 37, 38, 36, 50 days) = 37 d; low = min = 35 d, high = max = 50 d",
+        "inputs": [
+          "src:src-cmacgm-schedules-shanghai-rotterdam-2026-12"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-I_transport_user_copies.json#trans-container-shanghai-rotterdam",
+      "notes": "Schedules, not measured voyages: delays, port congestion and routing (Suez or Cape of Good Hope) change actual durations. One carrier, one month of departures.",
+      "quantityKind": "duration",
+      "valueSI": 3196800,
+      "lowSI": 3024000,
+      "highSI": 4320000,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
+    },
+    {
+      "id": "trans-flight-paris-new-york-m1",
+      "phenomenonId": "trans-flight-paris-new-york",
+      "configuration": null,
+      "value": 512.5,
+      "unit": "min",
+      "low": 505,
+      "high": 519,
+      "conditions": {
+        "fr": "Durée prévue (de porte à porte) des 6 vols directs Paris-CDG – New York-JFK affichés par une recherche (Air France et Delta ; le vol vers Newark est exclu), décembre 2026. Valeur : médiane ; plage : le plus court (8 h 25) et le plus long (8 h 39). Vers l’ouest, face aux vents dominants.",
+        "en": "Scheduled block time (gate to gate) of the 6 direct flights Paris-CDG to New York-JFK shown on one search (5 Air France, 2 Delta minus one to Newark), December 2026. Value: median; range: shortest (8 h 25) and longest (8 h 39). Westbound, against the prevailing winds."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-airfrance-search-cdg-jfk-2026-12"
+      ],
+      "locator": "Search results, \"Vols directs (7)\", rows CDG → JFK",
+      "quote": null,
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "median of the 6 scheduled CDG-JFK block times (8h25, 8h25, 8h30, 8h35, 8h35, 8h39 = 505, 505, 510, 515, 515, 519 min) = 512.5 min; low = 505 min, high = 519 min",
+        "inputs": [
+          "src:src-airfrance-search-cdg-jfk-2026-12"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-01-R1-I_transport_user_copies.json#trans-flight-paris-new-york",
+      "notes": "Timetable durations, not flown times; the return flight (eastbound) is usually about an hour shorter.",
+      "quantityKind": "duration",
+      "valueSI": 30750,
+      "lowSI": 30300,
+      "highSI": 31140,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "withheld",
+        "reason": "redistribution-not-established",
+        "redacted": [
+          "quote"
+        ]
+      }
     }
   ],
   "sources": [
@@ -21957,6 +22075,36 @@
       "license": "'Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.'",
       "redistribution": "reference-only",
       "accessNotes": "Opened on 2026-12-01 with curl; table read in extracted HTML text.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-cmacgm-schedules-shanghai-rotterdam-2026-12",
+      "title": "CMA CGM point-to-point schedules, Shanghai (Yangshan) to Rotterdam, departures 1–16 December 2026",
+      "author": null,
+      "publisher": "CMA CGM",
+      "url": "https://www.cma-cgm.com/ebusiness/schedules",
+      "doi": null,
+      "publishedDate": "2026-12-01",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "not stated (commercial schedule)",
+      "redistribution": "reference-only",
+      "accessNotes": "The cma-cgm.com pages refuse the maintainer (HTTP 403). The schedule results were copied by the user from the website on 2026-12-01 and pasted into the maintainer session; the maintainer read the 10 direct sailings from that copy.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-airfrance-search-cdg-jfk-2026-12",
+      "title": "Air France flight search, Paris-CDG to New York, direct flights (results page)",
+      "author": null,
+      "publisher": "Air France",
+      "url": "https://wwws.airfrance.fr/",
+      "doi": null,
+      "publishedDate": "2026-12-01",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "not stated (commercial timetable)",
+      "redistribution": "reference-only",
+      "accessNotes": "Flight search results copied by the user from airfrance.fr on 2026-12-01 (7 direct flights: 5 Air France, 2 Delta) and pasted into the maintainer session.",
       "verificationStatus": "qualified"
     }
   ],

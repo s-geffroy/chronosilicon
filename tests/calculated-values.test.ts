@@ -44,6 +44,8 @@ const ORACLE: Record<string, () => number> = {
   'day-meals-france-2010': () => (2 * 60 + 22) * 60, // INSEE: 2 h 22
   'day-school-year-france': () => 36 * 7 * 86_400, // Eurydice: 36 weeks minimum
   'bio-skin-outer-layer-renewal': () => 4 * 7 * 86_400, // OpenStax: about 4 weeks
+  'trans-container-shanghai-rotterdam': () => [35, 37, 35, 37, 45, 48, 37, 38, 36, 50].sort((x, y) => x - y).slice(4, 6).reduce((a, b) => a + b) / 2 * 86_400, // user-provided CMA CGM copy: median of 10 sailings
+  'trans-flight-paris-new-york': () => ((510 + 515) / 2) * 60, // user-provided Air France copy: median of 6 CDG-JFK block times
   'cog-saccade-duration': () => [31.52, 31.44, 56.17, 47.95, 36.85, 44.94, 68.22, 49.41, 43.91].sort((x, y) => x - y)[4]! * 1e-3, // Gibaldi & Sabatini 2021, Table 5: median of subject means
   'usb-fs-max-polling-rate': () => 1 / si('usb-fs-interrupt-min-period'),
   'usb-hs-max-polling-rate': () => 1 / si('usb-hs-microframe'), // bInterval = 1 → 2^0 × 125 µs

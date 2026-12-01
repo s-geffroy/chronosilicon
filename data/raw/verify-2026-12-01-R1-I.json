@@ -1,0 +1,31 @@
+{
+ "verifiedFile": "m00-2026-12-01-R1-I_transport_user_copies.json",
+ "verifiedAt": "2026-12-01",
+ "verifier": "maintainer: values read on the copies provided by the user; medians recomputed",
+ "verdicts": [
+  {
+   "id": "trans-container-shanghai-rotterdam",
+   "verdict": "confirmed",
+   "checkedUrl": "https://www.cma-cgm.com/ebusiness/schedules",
+   "evidence": "Read on the copy of the results page pasted by the user on 2026-12-01.",
+   "fix": null,
+   "labelFr": "Traversée d’un porte-conteneurs Shanghai–Rotterdam (horaire, direct)",
+   "labelEn": "Container ship voyage Shanghai to Rotterdam (scheduled, direct)",
+   "conditionsFr": "Durée prévue, de port à port, de 10 traversées directes Shanghai (Yangshan) – Rotterdam au départ entre le 1er et le 16 décembre 2026 (lignes French Asia 2, 3, 6 et 8 de CMA CGM). Valeur : médiane des 10 durées ; plage : la plus courte et la plus longue.",
+   "conditionsEn": "Scheduled port-to-port transit of 10 direct sailings from Shanghai (Yangshan) to Rotterdam departing 1–16 December 2026 (CMA CGM French Asia Lines 2, 3, 6 and 8). Value: median of the 10 transit times; range: shortest and longest.",
+   "notes": ""
+  },
+  {
+   "id": "trans-flight-paris-new-york",
+   "verdict": "confirmed",
+   "checkedUrl": "https://wwws.airfrance.fr/",
+   "evidence": "Read on the copy of the results page pasted by the user on 2026-12-01.",
+   "fix": null,
+   "labelFr": "Vol régulier Paris-CDG – New York-JFK (direct)",
+   "labelEn": "Scheduled flight Paris-CDG to New York-JFK (direct)",
+   "conditionsFr": "Durée prévue (de porte à porte) des 6 vols directs Paris-CDG – New York-JFK affichés par une recherche (Air France et Delta ; le vol vers Newark est exclu), décembre 2026. Valeur : médiane ; plage : le plus court (8 h 25) et le plus long (8 h 39). Vers l’ouest, face aux vents dominants.",
+   "conditionsEn": "Scheduled block time (gate to gate) of the 6 direct flights Paris-CDG to New York-JFK shown on one search (5 Air France, 2 Delta minus one to Newark), December 2026. Value: median; range: shortest (8 h 25) and longest (8 h 39). Westbound, against the prevailing winds.",
+   "notes": ""
+  }
+ ]
+}

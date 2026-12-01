@@ -53,7 +53,7 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
   - publiées : trajet domicile-travail (États-Unis), repas (France, INSEE), sommeil recommandé (CDC), activité physique recommandée (OMS), année scolaire, transit digestif, cycle du cheveu, renouvellement de la peau, plaquettes, nidation ;
   - publiées aussi : 4 valeurs de l'enquête BLS (sommeil, repas, télévision, travail), vérifiées sur la copie du tableau 1 fournie par l'utilisateur, le site du BLS refusant l'accès (403) ;
   - écartée comme contestée : la durée de vie des neutrophiles.
-- **Corpus** : 351 valeurs qualifiées. Les décennies 10⁻¹⁴, 10¹³, 10¹⁴ et 10¹⁶ s sont désormais remplies.
+- **Corpus** : 353 valeurs qualifiées, dont un porte-conteneurs Shanghai–Rotterdam et un vol Paris–New York lus sur des horaires copiés par l'utilisateur. Les décennies 10⁻¹⁴, 10¹³, 10¹⁴ et 10¹⁶ s sont désormais remplies.
 
 ## Contrôle de livraison
 

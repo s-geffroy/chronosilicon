@@ -3630,6 +3630,26 @@
         "en": "How long a star like the Sun shines before becoming a red giant"
       },
       "description": null
+    },
+    {
+      "id": "trans-container-shanghai-rotterdam",
+      "domain": "transport",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Traversée d’un porte-conteneurs Shanghai–Rotterdam (horaire, direct)",
+        "en": "Container ship voyage Shanghai to Rotterdam (scheduled, direct)"
+      },
+      "description": null
+    },
+    {
+      "id": "trans-flight-paris-new-york",
+      "domain": "transport",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Vol régulier Paris-CDG – New York-JFK (direct)",
+        "en": "Scheduled flight Paris-CDG to New York-JFK (direct)"
+      },
+      "description": null
     }
   ]
 }

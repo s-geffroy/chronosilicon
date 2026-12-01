@@ -4083,6 +4083,24 @@
    "basis": "rule:short-term"
   },
   {
+   "scope": "measurement:trans-container-shanghai-rotterdam-m1",
+   "field": "locator",
+   "text": "\"Jours\"",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
+   "scope": "measurement:trans-flight-paris-new-york-m1",
+   "field": "locator",
+   "text": "\"Vols directs (7)\"",
+   "kind": "quoted",
+   "decision": "publish",
+   "ground": "locating-label",
+   "basis": "rule:locator-label"
+  },
+  {
    "scope": "measurement:trans-paris-metro-14-headway-m1",
    "field": "locator",
    "text": "'Fréquentation record pour la ligne 14'",
