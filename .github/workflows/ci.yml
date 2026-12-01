@@ -30,6 +30,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: node --version && npm --version
       - run: npm ci
+      # Review 2026-12-01: no credential-shaped string in tracked files.
+      - run: npm run secret:scan
       # AUD-014: vulnerability gate with dated exceptions (SECURITY.md), and an SBOM in the log.
       - run: npm run audit:gate
       - run: npm run -s sbom > sbom.cdx.json && node -e "const b=require('./sbom.cdx.json');console.log('SBOM CycloneDX', b.specVersion, b.components.length, 'components')"

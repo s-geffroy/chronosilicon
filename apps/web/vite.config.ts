@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 /**
  * BASE_PATH: path under which GitHub Pages serves the site. The Pages workflow
@@ -30,9 +31,31 @@ function staticExtras(): Plugin {
   };
 }
 
+/**
+ * Content Security Policy as a meta tag (review 2026-12-01). Scripts: same origin plus the one
+ * inline script of index.html, allowed by its hash. No third-party origin anywhere.
+ * (frame-ancestors cannot be set from a meta tag; GitHub Pages sets no CSP header.)
+ */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'chronosilicon-csp',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]!).digest('base64')}'`);
+        const csp = [
+          "default-src 'self'", `script-src 'self' ${inline.join(' ')}`, "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+        ].join('; ');
+        return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base,
-  plugins: [svelte(), staticExtras()],
+  plugins: [svelte(), staticExtras(), contentSecurityPolicy()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __COMMIT__: JSON.stringify(commit),

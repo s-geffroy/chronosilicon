@@ -40,6 +40,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - run: npm ci
+      - run: npm run secret:scan
       - run: npm run audit:gate
       - run: npm run lint
       - run: npm run typecheck
@@ -60,6 +61,12 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           E2E_PREBUILT: '1'
       - run: npm run dist:manifest -- check
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: apps/web/dist
@@ -76,6 +83,37 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Review 2026-12-01: the served site is checked automatically after each deployment
+  # (it was a manual step). Reads public URLs only; no token, no write permission.
+  verify:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Served version is this commit, and key files answer
+        env:
+          SITE: ${{ needs.deploy.outputs.page_url }}
+          EXPECTED: ${{ github.sha }}
+        run: |
+          set -eu
+          SITE="${SITE%/}/"
+          for i in $(seq 1 20); do
+            served=$(curl -fsS "${SITE}version.json?t=$(date +%s)" | sed -n 's/.*"commit": *"\([0-9a-f]*\)".*/\1/p')
+            [ "$served" = "$EXPECTED" ] && break
+            echo "served=$served expected=$EXPECTED, retry $i"; sleep 15
+          done
+          [ "$served" = "$EXPECTED" ] || { echo "::error::Pages serves $served, not $EXPECTED"; exit 1; }
+          for path in "" "fr/timeline/" "en/timeline/" "data/corpus.json" "data/corpus.csv" "sitemap.xml" "og-image.png"; do
+            curl -fsS -o /dev/null "${SITE}${path}" || { echo "::error::${SITE}${path} does not answer"; exit 1; }
+          done
+          echo "### Deployment verified: ${EXPECTED} served at ${SITE}" >> "$GITHUB_STEP_SUMMARY"
+

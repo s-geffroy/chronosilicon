@@ -33,6 +33,11 @@ services:
       CI: "1"
       TZ: Europe/Paris
     shm_size: "1gb"
+    # Durcissement (revue 2026-12-01) : aucun privilege supplementaire, aucune capacite Linux.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     deploy:
       resources:
         limits:
