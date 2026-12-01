@@ -64,7 +64,9 @@ export const DEFAULT_STATE: Readonly<UrlState> = Object.freeze({
   capacity: null,
 });
 
-const MAX_F = 1e15;
+/** Observer frequency bounds (Hz): below 1 Hz the subjective axis leaves any readable range. */
+export const MIN_F = 1;
+export const MAX_F = 1e15;
 const ID = /^[a-z0-9][a-z0-9-]{1,95}$/;
 
 function pick<T extends string>(v: string | null, allowed: readonly T[], d: T): T {
@@ -100,7 +102,7 @@ export function parseHash(hash: string, fallbackLang: Lang = 'fr'): UrlState {
     route: pick(path, ROUTES, DEFAULT_STATE.route),
     lang: pick(q.get('lang'), LANGS, fallbackLang),
     level: pick(q.get('level'), LEVELS, DEFAULT_STATE.level),
-    frequencyHz: Number.isFinite(f) && f > 0 && f <= MAX_F ? f : DEFAULT_STATE.frequencyHz,
+    frequencyHz: Number.isFinite(f) && f >= MIN_F && f <= MAX_F ? f : DEFAULT_STATE.frequencyHz,
     axis: pick(q.get('axis'), ['physical', 'subjective'] as const, DEFAULT_STATE.axis),
     view: pick(q.get('view'), ['chart', 'table'] as const, DEFAULT_STATE.view),
     domains: pickList(q.get('d'), DOMAINS),

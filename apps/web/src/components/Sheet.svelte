@@ -18,7 +18,7 @@
     if (m && !dialog.open) dialog.showModal();
     if (!m && dialog.open) dialog.close();
   });
-  const close = () => app.set({ selected: null }, true);
+  const close = () => app.closeSheet();
 </script>
 
 <dialog bind:this={dialog} onclose={() => { if (app.s.selected) close(); }} aria-labelledby="sheet-h" data-testid="sheet">

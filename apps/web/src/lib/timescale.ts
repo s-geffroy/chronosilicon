@@ -67,9 +67,15 @@ export function position(seconds: number, [a, b]: readonly [number, number]): nu
 
 /** Clamp a zoom to the window, at least one decade wide. */
 export function clampZoom(z: readonly [number, number], win: readonly [number, number]): [number, number] {
-  const a = Math.max(win[0], Math.min(z[0], z[1]));
-  const b = Math.min(win[1], Math.max(z[0], z[1]));
-  return b - a >= 1 ? [a, b] : [a, Math.min(win[1], a + 1)];
+  const inside = (x: number) => Math.min(win[1], Math.max(win[0], x));
+  // Each end is brought inside the window first: a shared link may point outside it (review 2026-12-01).
+  let a = inside(Math.min(z[0], z[1]));
+  let b = inside(Math.max(z[0], z[1]));
+  if (b - a < 1) {
+    if (a + 1 <= win[1]) b = a + 1;
+    else { b = win[1]; a = Math.max(win[0], b - 1); }
+  }
+  return [a, b];
 }
 
 /** Decade window of a band (the open "deep" band stops at the window end). */

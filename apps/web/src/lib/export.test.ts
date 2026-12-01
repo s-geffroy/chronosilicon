@@ -13,6 +13,8 @@ describe('CSV escaping', () => {
     expect(csvEscape('@cmd')).toBe("'@cmd");
     expect(csvEscape(-3)).toBe('-3');
     expect(csvEscape('-2+3')).toBe("'-2+3");
+    expect(csvEscape(' =1+1')).toBe("' =1+1"); // leading blank (review 2026-12-01)
+    expect(csvEscape('\tx')).toBe("'\tx");
   });
 });
 

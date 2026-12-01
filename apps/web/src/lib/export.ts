@@ -57,8 +57,9 @@ export function csvEscape(v: unknown): string {
   if (v === null || v === undefined) return '';
   if (typeof v === 'number') return String(v);
   const s = String(v);
-  // Neutralise spreadsheet formula injection (any string starting with = + - @ tab CR), then quote.
-  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  // Neutralise spreadsheet formula injection: a string whose first non-blank character is
+  // = + - @ (or that starts with tab/CR) is prefixed with a quote, then the cell is quoted.
+  const safe = /^[\t\r]|^\s*[=+\-@]/.test(s) ? `'${s}` : s;
   return /[",\n\r;]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
@@ -113,8 +114,11 @@ export function buildCsvExport(ms: readonly NormalizedMeasurement[], ctx: Export
   return [CSV_COLUMNS.join(','), ...rows].join('\r\n') + '\r\n';
 }
 
+/** CSV files start with a UTF-8 byte order mark so spreadsheet software reads the accents correctly. */
+export const CSV_BOM = '\ufeff';
+
 export function download(filename: string, content: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
+  const blob = new Blob([mime.startsWith('text/csv') ? CSV_BOM + content : content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

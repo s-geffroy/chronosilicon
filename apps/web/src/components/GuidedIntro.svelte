@@ -22,7 +22,7 @@
   <ul>
     <li>{t('intro.second', { s: subj(1) })}</li>
     {#each examples as m (m.id)}
-      <li><button type="button" class="link" onclick={() => app.set({ selected: m.id }, true)}>{phenomenonOf(m).label[lang]}</button> ({formatPhysicalDuration(m.valueSI, lang)}) → <strong>{subj(m.valueSI)}</strong></li>
+      <li><button type="button" class="link" onclick={() => app.openSheet(m.id)}>{phenomenonOf(m).label[lang]}</button> ({formatPhysicalDuration(m.valueSI, lang)}) → <strong>{subj(m.valueSI)}</strong></li>
     {/each}
   </ul>
   <p class="help">{t('intro.note')}</p>

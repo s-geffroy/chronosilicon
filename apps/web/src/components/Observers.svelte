@@ -23,7 +23,7 @@
     </select>
   </label>
   <p><strong>{phenomenonOf(observed).label[lang]}</strong> : {formatPhysicalDuration(observed.valueSI, lang)}
-    · <button type="button" class="link" onclick={() => app.set({ selected: observed.id }, true)}>{t('cmp.open')}</button></p>
+    · <button type="button" class="link" onclick={() => app.openSheet(observed.id)}>{t('cmp.open')}</button></p>
   <p class="help">{t('obs.cyclesNote')}</p>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="table-wrap" tabindex="0" role="region" aria-label={t('view.table')}>
@@ -38,7 +38,7 @@
               <span class="help block">{t(r.observer.kind === 'clocked' ? 'obs.clocked' : 'obs.refop')} · {t('obs.assumptions')} : {r.observer.assumptions[lang]}</span></th>
             <td>
               {r.observer.kind === 'clocked' ? formatFrequency(r.observer.referenceSI, lang) : formatPhysicalDuration(r.observer.referenceSI, lang)}
-              {#if r.observer.measurementId}<br /><button type="button" class="link" onclick={() => app.set({ selected: r.observer.measurementId }, true)}>{t('cmp.open')}</button>{/if}
+              {#if r.observer.measurementId}<br /><button type="button" class="link" onclick={() => app.openSheet(r.observer.measurementId)}>{t('cmp.open')}</button>{/if}
             </td>
             <td>{formatNumber(r.referenceUnits, lang, r.observer.kind === 'clocked' ? 6 : 2)}</td>
             <td data-testid={`obs-${r.observer.id}`}>{r.observer.kind === 'clocked' ? formatCalendar(r.subjectiveSeconds, lang) : `≈ ${formatNumber(r.subjectiveSeconds, lang, 2)} ${t('unit.subjective')}`}</td>

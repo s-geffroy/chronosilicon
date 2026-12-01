@@ -8,7 +8,7 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { leaks, OVERLAP_WORDS, POLICY_ID } from '@chronosilicon/ontology';
+import { decodeEscapes, leaks, OVERLAP_WORDS, POLICY_ID } from '@chronosilicon/ontology';
 import { ROOT, runPipeline } from './lib/corpus';
 
 const DIST = process.argv[2] ? join(ROOT, process.argv[2]) : join(ROOT, 'apps/web/dist');
@@ -19,6 +19,8 @@ if (r.errors.length || !r.publicationCheck) {
   process.exit(1);
 }
 const { withheldTexts, approvedSpans, openTexts } = r.publicationCheck;
+// A check that checks nothing must fail (review 2026-12-01): no withheld text means the pipeline lost them.
+if (withheldTexts.length === 0) { console.error('publication:check FAILED: no withheld text to look for (pipeline regression?)'); process.exit(1); }
 const files: string[] = [];
 const stack = [DIST];
 while (stack.length) {
@@ -27,10 +29,13 @@ while (stack.length) {
 }
 const TEXT = /\.(html|js|mjs|css|json|map|txt|svg|xml|webmanifest)$/i;
 const scanned = files.filter((f) => TEXT.test(f));
+if (!scanned.some((f) => /\.html$/i.test(f)) || !scanned.some((f) => /\.js$/i.test(f))) {
+  console.error(`publication:check FAILED: ${relative(ROOT, DIST) || '.'} holds no built site (html+js); run npm run build first`);
+  process.exit(1);
+}
 const bad: string[] = [];
 for (const f of scanned) {
-  // JSON/JS strings escape non-ASCII and quotes; decode \uXXXX so the words compare equal.
-  const text = readFileSync(f, 'utf8').replace(/\\u([0-9a-fA-F]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
+  const text = decodeEscapes(readFileSync(f, 'utf8'));
   for (const l of leaks(text, withheldTexts, approvedSpans, openTexts)) bad.push(`${relative(ROOT, f)}: ${l}`);
 }
 if (bad.length) {

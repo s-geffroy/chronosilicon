@@ -11,7 +11,7 @@
   const pairs = $derived(crossComparisons(corpus.measurements, app.s.frequencyHz));
   const subj = (s: number) => formatCalendar(toSubjective(s, clockedObserver(app.s.frequencyHz)).subjectiveSeconds, lang);
   const name = (m: NormalizedMeasurement | null) => (m ? phenomenonOf(m).label[lang] : t('cross.cycle', { f: formatFrequency(app.s.frequencyHz, lang) }));
-  const open = (m: NormalizedMeasurement | null) => { if (m) app.set({ selected: m.id }, true); };
+  const open = (m: NormalizedMeasurement | null) => { if (m) app.openSheet(m.id); };
   let all = $state(false);
   const shown = $derived(all ? pairs : pairs.slice(0, 4));
 </script>

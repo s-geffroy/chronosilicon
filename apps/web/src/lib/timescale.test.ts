@@ -76,4 +76,18 @@ describe('decade labels are readable (no 1E18, no long digit strings)', () => {
     }
     expect(formatDecadeSubjective(4e27, 'en')).toBe('1.3 × 10²⁰ y');
   });
+
+  it('keeps a zoom outside the window inside it, one decade wide at least (review 2026-12-01)', () => {
+    const win: [number, number] = [-44, 18];
+    expect(clampZoom([50, 60], win)).toEqual([17, 18]);
+    expect(clampZoom([18, 20], win)).toEqual([17, 18]);
+    expect(clampZoom([-60, -50], win)).toEqual([-44, -43]);
+    expect(clampZoom([25, 30], win)).toEqual([17, 18]);
+    for (const z of [[50, 60], [18, 20], [-60, -50], [-3, 2], [2, 2]] as [number, number][]) {
+      const [a, b] = clampZoom(z, win);
+      expect(b - a).toBeGreaterThanOrEqual(1);
+      expect(a).toBeGreaterThanOrEqual(win[0]);
+      expect(b).toBeLessThanOrEqual(win[1]);
+    }
+  });
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { app, APP_VERSION } from './lib/app.svelte';
   import { corpus } from './lib/corpus';
   import { ROUTES, LEVELS, STYLES, type Route } from './lib/url-state';
@@ -19,6 +20,29 @@
   const PLANNED: Partial<Record<Route, string>> = {};
   const t = app.t;
   let route = $derived(app.s.route);
+
+  /**
+   * After a change of space: back to the top, focus on the page heading (announced by screen readers).
+   * After a zoom requested from a hero: scroll to the chronology and focus its window status.
+   */
+  let prevRoute: string | null = null;
+  $effect(() => {
+    const r = route;
+    const req = app.focusRequest;
+    const changed = prevRoute !== null && r !== prevRoute;
+    prevRoute = r;
+    if (!changed && req === null) return;
+    void tick().then(() => {
+      if (req === 'chart') {
+        app.focusRequest = null;
+        const target = document.querySelector<HTMLElement>('[data-testid="zoom-status"]');
+        if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'start' }); return; }
+      }
+      window.scrollTo(0, 0);
+      const h = document.querySelector<HTMLElement>('main h1');
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    });
+  });
 
   $effect(() => {
     document.documentElement.lang = app.s.lang;

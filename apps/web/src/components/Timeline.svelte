@@ -81,7 +81,7 @@
     const next = list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
     return next.length === all.length ? null : all.filter((x) => next.includes(x));
   }
-  const open = (m: NormalizedMeasurement) => app.set({ selected: m.id }, true);
+  const open = (m: NormalizedMeasurement) => app.openSheet(m.id);
   const label = (m: NormalizedMeasurement) => phenomenonOf(m).label[lang];
   const domainName = (m: NormalizedMeasurement) => t(`domain.${phenomenonOf(m).domain}`);
   /** Dispersion always shown WITH its type (review of uncertainty, M1). */
@@ -189,6 +189,7 @@
 
   {#if positive.length > 0}
     {#if app.s.view === 'chart'}
+      <p class="zoom-status" tabindex="-1" aria-live="polite" data-testid="zoom-status">{t('timeline.window', { from: physLabel(zoom[0]), to: physLabel(zoom[1]), n: shown.length })}</p>
       <figure class="chart" aria-describedby="axis-cap">
         <div class="bands" role="group" aria-label={t('timeline.bands')} data-testid="bands">
           {#each bandsShown as b (b.id)}

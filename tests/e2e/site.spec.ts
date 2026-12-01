@@ -140,6 +140,7 @@ test('exports JSON and CSV with versions, units and sources', async ({ page }) =
   if (json.measurements.length) expect(json.sources.length).toBeGreaterThan(0);
   const [dl2] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-csv').click()]);
   const csv = readFileSync((await dl2.path())!, 'utf8');
+  expect(csv.charCodeAt(0)).toBe(0xfeff); // BOM for spreadsheets (review 2026-12-01)
   expect(csv.split('\r\n')[0]).toContain('valueSI,siUnit');
   expect(csv.split('\r\n')[0]).toContain('uncertaintyType,uncertaintyValue');
   expect(csv.split('\r\n')[0]).toContain('uncertaintyStatement,quantiles,quantilesSI,statisticsN,statisticsNNote,statisticsMethod');

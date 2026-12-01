@@ -19,8 +19,8 @@
   const f = $derived(app.s.frequencyHz);
   const subj = (s: number) => formatCalendar(toSubjective(s, clockedObserver(f)).subjectiveSeconds, lang);
   const label = (m: NormalizedMeasurement) => phenomenonOf(m).label[lang];
-  const open = (m: NormalizedMeasurement) => app.set({ selected: m.id }, true);
-  const zoomTo = (z: [number, number]) => app.set({ zoom: z, route: 'timeline' });
+  const open = (m: NormalizedMeasurement) => app.openSheet(m.id);
+  const zoomTo = (z: [number, number]) => app.zoomChronology(z);
 
   const durations = corpus.measurements.filter((m) => m.quantityKind === 'duration' && m.valueSI > 0);
   const byId = new Map(durations.map((m) => [m.id, m]));

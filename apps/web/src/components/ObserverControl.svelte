@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
   import { PEDAGOGICAL_FREQUENCY_HZ } from '@chronosilicon/observers';
+  import { MIN_F, MAX_F } from '../lib/url-state';
   const t = app.t;
   let ghz = $state(String(app.s.frequencyHz / 1e9));
   let invalid = $state(false);
@@ -17,7 +18,7 @@
   function commit(v: string) {
     ghz = v;
     const x = Number(v.trim().replace(',', '.'));
-    invalid = !(v.trim() !== '' && Number.isFinite(x) && x > 0 && x <= 1e6);
+    invalid = !(v.trim() !== '' && Number.isFinite(x) && x * 1e9 >= MIN_F && x * 1e9 <= MAX_F);
     if (!invalid) {
       committedHz = x * 1e9;
       app.set({ frequencyHz: committedHz });

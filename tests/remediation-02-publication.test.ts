@@ -5,7 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { applyPublicationPolicy, normalize, REDACTION, type TextDecision } from '@chronosilicon/ontology';
+import { applyPublicationPolicy, decodeEscapes, leaks, normalize, REDACTION, stringValues, type TextDecision } from '@chronosilicon/ontology';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { ROOT, runPipeline } from '../scripts/lib/corpus';
 
 const ph = [{ id: 'p', domain: 'cpu', quantityKind: 'duration', label: { fr: 'p', en: 'p' }, description: null }];
@@ -66,6 +68,19 @@ describe('PUB-1 (unit)', () => {
     const r = run(meas(), [LOC], undefined, { groups: [{ id: 'g', kind: 'comparison', quantityKind: 'duration', label: { fr: 'g', en: 'g' }, members: ['zz'], comparability: 'heterogeneous', note: { fr: 'x', en: `As noted, ${QUOTE}.` } }] as never });
     expect(r.problems.join()).toMatch(/withheld third-party wording published: "the measured round trip stays below"/);
   });
+  it('fails closed on an unknown decision value: the span is redacted and the build fails (review 2026-12-01)', () => {
+    const typo = { ...LOC, decision: 'redcat' } as unknown as TextDecision;
+    const r = run(meas(), [typo]);
+    expect(r.problems.join()).toMatch(/unknown decision "redcat"/);
+    expect(r.measurements[0]!.locator).not.toContain('Round Trip Times');
+  });
+  it('the global check reads string values, so a passage split by a line break is still found (review 2026-12-01)', () => {
+    const value = { note: 'alpha beta gamma\ndelta epsilon zeta eta' };
+    const withheld = ['alpha beta gamma delta epsilon zeta eta'];
+    expect(leaks(JSON.stringify(value), withheld, [])).toEqual([]); // the old blind spot
+    expect(leaks(stringValues(value).join('\n'), withheld, []).length).toBeGreaterThan(0);
+    expect(leaks(decodeEscapes(JSON.stringify(value)), withheld, []).length).toBeGreaterThan(0);
+  });
   it('raw quotes count as third-party text', () => {
     const notes = 'Raw source line: alpha beta gamma delta epsilon zeta eta.';
     const r = run(meas({ notes }), [LOC], undefined, { rawQuotes: new Map([['m1', ['alpha beta gamma delta epsilon zeta eta theta']]]) });
@@ -97,4 +112,29 @@ describe('PUB-1 on the real corpus', () => {
     const loosened = decisions.filter((d) => d.decision === 'publish' && spans.some((x) => x.scope === d.scope && x.field === d.field && d.text.includes(x.text)));
     expect(loosened).toEqual([]);
   });
+});
+
+describe('publication:check on a built site', () => {
+  const withheldSpan = () => {
+    const r = runPipeline();
+    return r.publicationCheck!.withheldTexts.find((x) => x.split(/\s+/).length >= 10)!;
+  };
+  const check = (dir: string) => {
+    try { execFileSync('npx', ['tsx', 'scripts/check-public-text.ts', dir], { cwd: ROOT, stdio: 'pipe' }); return 0; }
+    catch (e) { return (e as { status: number }).status; }
+  };
+  it('fails on a planted leak and on a directory holding no built site', () => {
+    mkdirSync(join(ROOT, '.cache'), { recursive: true });
+    const base = mkdtempSync(join(ROOT, '.cache', 'pubcheck-'));
+    try {
+      const rel = base.slice(ROOT.length + 1);
+      expect(check(rel)).toBe(1); // empty: nothing scanned must not pass
+      mkdirSync(join(base, 'assets'));
+      writeFileSync(join(base, 'index.html'), '<!doctype html><title>x</title>');
+      writeFileSync(join(base, 'assets', 'a.js'), 'export const ok = "clean";');
+      expect(check(rel)).toBe(0);
+      writeFileSync(join(base, 'assets', 'b.js'), `export const leak = ${JSON.stringify(withheldSpan())};`);
+      expect(check(rel)).toBe(1);
+    } finally { rmSync(base, { recursive: true, force: true }); }
+  }, 120_000);
 });

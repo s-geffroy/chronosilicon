@@ -7,7 +7,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { simulate, SIMULATOR_MODEL_VERSION } from '@chronosilicon/simulator';
 import {
   SCHEMA_VERSION, checkInvariants, checkScenarios, checkV2Invariants, normalize, resolveObservers,
-  type Corpus, type Evidence, type Group, type Measurement, type ObserverDef, type Phenomenon, type ScenarioDef, type Universe, UNIVERSES, universesOf, applyPublicationPolicy, type Finding, type TextDecision } from '@chronosilicon/ontology';
+  type Corpus, type Evidence, type Group, type Measurement, type ObserverDef, type Phenomenon, type ScenarioDef, type Universe, universesOf, applyPublicationPolicy, type Finding, type TextDecision } from '@chronosilicon/ontology';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const P = {
@@ -82,8 +82,10 @@ export function runPipeline(): PipelineResult {
   const gr = load<{ groups: Group[] }>(P.groups, 'groups.schema.json');
   const ob = load<{ observers: ObserverDef[] }>(P.observers, 'observers.schema.json');
   const sc = load<{ scenarios: ScenarioDef[] }>(P.scenarios, 'scenarios.schema.json');
+  const td = load<{ decisions: TextDecision[] }>(P.textDecisions, 'text-decisions.schema.json');
+  const un = load<{ overrides: Record<string, Universe[]> }>(P.universes, 'universes.schema.json');
   errors.push(...checkRawManifest());
-  if (!s || !ph || !ms || !gr || !ob || !sc) return { errors, corpus: null, stats: {} };
+  if (!s || !ph || !ms || !gr || !ob || !sc || !td || !un) return { errors, corpus: null, stats: {} };
   errors.push(...checkInvariants({ sources: s.sources, phenomena: ph.phenomena, measurements: ms.measurements }));
   if (errors.length) return { errors, corpus: null, stats: {} };
 
@@ -116,11 +118,9 @@ export function runPipeline(): PipelineResult {
   const inputs: Record<string, string> = {};
   for (const rel of [P.sources, P.phenomena, P.measurements, P.groups, P.observers, P.scenarios, P.textDecisions, P.universes]) inputs[rel] = sha256(read(rel));
   // Editorial projection (directive R1 v2.1): universes per phenomenon, main first.
-  const proj = (readJson(P.universes) as { overrides: Record<string, Universe[]> }).overrides;
-  for (const [id, us] of Object.entries(proj)) {
+  const proj = un.overrides;
+  for (const id of Object.keys(proj)) {
     if (!ph.phenomena.some((p) => p.id === id)) errors.push(`${P.universes}: unknown phenomenon ${id}`);
-    for (const u of us) if (!UNIVERSES.includes(u)) errors.push(`${P.universes}: ${id}: unknown universe ${u}`);
-    if (new Set(us).size !== us.length || us.length === 0) errors.push(`${P.universes}: ${id}: empty or duplicated universes`);
   }
   if (errors.length) return { errors, corpus: null, stats: {} };
   const notQualified = ms.measurements.filter((m) => m.verificationStatus !== 'qualified');
@@ -140,7 +140,7 @@ export function runPipeline(): PipelineResult {
     })),
     rawQuotes: rawQuotes(ms.measurements),
     withheldQuotes: new Map(notQualified.filter((m) => m.quote).map((m) => [m.id, [m.quote!]])),
-    decisions: (readJson(P.textDecisions) as { decisions: TextDecision[] }).decisions,
+    decisions: td.decisions,
   });
   errors.push(...pub.problems.map((p) => `publication ${p}`));
   if (errors.length) return { errors, corpus: null, stats: {}, findings: pub.findings };

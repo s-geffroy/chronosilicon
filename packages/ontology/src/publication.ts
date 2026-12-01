@@ -87,6 +87,8 @@ export interface TextDecision {
   readonly kind: 'quoted' | 'overlap';
   readonly decision: 'publish' | 'redact';
   readonly ground: DecisionGround;
+  /** rule:<name> (proposed by the drafting script, then read by the maintainer) or review. */
+  readonly basis?: string;
   readonly note?: string;
 }
 export interface Finding { scope: string; field: string; text: string; kind: 'quoted' | 'overlap'; decision: TextDecision | null }
@@ -175,7 +177,10 @@ function scanText(text: string, field: string, ctx: Ctx): string {
       if (d.kind !== s.kind) ctx.problems.push(`decision kind ${d.kind} != finding ${s.kind} for ${ctx.scope} ${field}: ${JSON.stringify(span)}`);
     }
     out += text.slice(at, s.start);
-    if (d?.decision === 'redact') { out += REDACTION; changed = true; } else out += span;
+    // Fail closed: only an explicit 'publish' publishes; anything else (typo, unknown value) is redacted and reported.
+    const verdict = d ? (d.decision as string) : null;
+    if (verdict !== null && verdict !== 'publish' && verdict !== 'redact') ctx.problems.push(`unknown decision ${JSON.stringify(verdict)} for ${ctx.scope} ${field}: ${JSON.stringify(span)}`);
+    if (verdict !== null && verdict !== 'publish') { out += REDACTION; changed = true; } else out += span;
     at = s.end;
   }
   out += text.slice(at);
@@ -296,8 +301,26 @@ export function applyPublicationPolicy(input: PublicationInput): PublicationOutp
   const approved = findings.filter((f) => f.decision?.decision === 'publish').map((f) => f.text);
   const openTexts = input.measurements.filter(openM).flatMap(third);
   const out = { measurements, sources, groups, phenomena, observers, scenarios, withheld };
-  problems.push(...leaks(JSON.stringify(out), withheldTexts, approved, openTexts));
+  // Scan the string values themselves, not their JSON form: escapes (\n, \") would split words (review 2026-12-01).
+  problems.push(...leaks(stringValues(out).join('\n'), withheldTexts, approved, openTexts));
   return { ...out, findings, problems, check: { withheldTexts, approvedSpans: approved, openTexts } };
+}
+
+/** JSON/JS strings escape non-ASCII, quotes and line breaks; decode them so the words compare equal. */
+export function decodeEscapes(text: string): string {
+  return text
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\[nrt]/g, ' ')
+    .replace(/\\(["'\\/])/g, '$1');
+}
+
+/** Every string value reachable in a JSON-like value (keys excluded). */
+export function stringValues(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) stringValues(x, out);
+  else if (v instanceof Map) for (const x of v.values()) stringValues(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) stringValues(x, out);
+  return out;
 }
 
 /**

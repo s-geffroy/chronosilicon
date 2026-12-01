@@ -48,4 +48,10 @@ describe('R1 v2.1: universes, zoom and search are shareable and validated', () =
     expect(parseHash('#/timeline?z=a_b').zoom).toBeNull();
     expect(parseHash(`#/timeline?q=${'x'.repeat(100)}`).query).toHaveLength(60);
   });
+
+  it('rejects observer frequencies below 1 Hz (review 2026-12-01: f=1e-300 gave NaN labels)', () => {
+    expect(parseHash('#/timeline?f=1e-300').frequencyHz).toBe(DEFAULT_STATE.frequencyHz);
+    expect(parseHash('#/timeline?f=0.5').frequencyHz).toBe(DEFAULT_STATE.frequencyHz);
+    expect(parseHash('#/timeline?f=1').frequencyHz).toBe(1);
+  });
 });

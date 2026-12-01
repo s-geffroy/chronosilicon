@@ -42,7 +42,7 @@
         {#each members as m (m.id)}
           <tr>
             <td>{m.era ?? '—'}</td>
-            <th scope="row"><button type="button" class="link" onclick={() => app.set({ selected: m.id }, true)}>{phenomenonOf(m).label[lang]}</button>
+            <th scope="row"><button type="button" class="link" onclick={() => app.openSheet(m.id)}>{phenomenonOf(m).label[lang]}</button>
               <span class="help block">{m.conditions[lang]}</span></th>
             <td>{formatValue(m.value, m.unit, lang)}</td>
             <td>{m.low !== null || m.high !== null ? `${m.low !== null ? formatValue(m.low, m.unit, lang) : '…'} – ${m.high !== null ? formatValue(m.high, m.unit, lang) : '…'}` : '—'}</td>
