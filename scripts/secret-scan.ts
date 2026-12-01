@@ -35,7 +35,8 @@ export function scan(text: string): string[] {
 }
 
 if (process.argv[1]?.endsWith('secret-scan.ts')) {
-  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT }).toString().split('\0').filter(Boolean);
+  // safe.directory: in the CI container the checkout belongs to another uid (git refuses it otherwise).
+  const files = execFileSync('git', ['-c', 'safe.directory=*', 'ls-files', '-z'], { cwd: ROOT }).toString().split('\0').filter(Boolean);
   const hits: string[] = [];
   for (const f of files) {
     if (ALLOW.has(f) || ALLOW_DIRS.some((d) => f.startsWith(d))) continue;
