@@ -51,9 +51,9 @@ Mise à jour : 2026-11-27. Référence canonique : GitHub `s-geffroy/chronosilic
 - **Lot 3, temps profond (14 valeurs)** : vibration C–H (10⁻¹⁴ s), cycles glaciaires, dernière inversion magnétique, *Homo erectus*, Lucy, outils de Lomekwi, Terres boules de neige, collision himalayenne, dislocation de la Pangée, grande oxydation, premières traces de vie, âge de la Lune, durée de vie du Soleil.
 - **Lot 3, quotidien et physiologie (11 valeurs publiées sur 16)** :
   - publiées : trajet domicile-travail (États-Unis), repas (France, INSEE), sommeil recommandé (CDC), activité physique recommandée (OMS), année scolaire, transit digestif, cycle du cheveu, renouvellement de la peau, plaquettes, nidation ;
-  - en attente : 4 valeurs de l'enquête BLS, dont le site refuse l'accès (403) ;
+  - publiées aussi : 4 valeurs de l'enquête BLS (sommeil, repas, télévision, travail), vérifiées sur la copie du tableau 1 fournie par l'utilisateur, le site du BLS refusant l'accès (403) ;
   - écartée comme contestée : la durée de vie des neutrophiles.
-- **Corpus** : 347 valeurs qualifiées. Les décennies 10⁻¹⁴, 10¹³, 10¹⁴ et 10¹⁶ s sont désormais remplies.
+- **Corpus** : 351 valeurs qualifiées. Les décennies 10⁻¹⁴, 10¹³, 10¹⁴ et 10¹⁶ s sont désormais remplies.
 
 ## Contrôle de livraison
 

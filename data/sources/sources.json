@@ -3029,7 +3029,7 @@
       "license": "US federal government work (public domain); no licence statement read on the page",
       "redistribution": "allowed",
       "accessNotes": "Opened with WebFetch on 2026-12-01 (curl is refused by bls.gov, 'Access Denied'). Rows read: Sleeping, Eating and drinking, Watching television; note 'Data refer to people 15 years and over'; footnote 2 for sleeping 'Includes naps and spells of sleeplessness'. Page 'Last Modified Date: June 25, 2026'.",
-      "verificationStatus": "pending"
+      "verificationStatus": "qualified"
     },
     {
       "id": "src-bls-atus-2025-release",
@@ -3044,7 +3044,7 @@
       "license": "US federal government work (public domain); no licence statement read on the page",
       "redistribution": "allowed",
       "accessNotes": "Opened with WebFetch on 2026-12-01; release dated Thursday, June 25, 2026, 10:00 a.m. (ET). Exact release number not recorded. The release itself gives no daily sleep or travel average.",
-      "verificationStatus": "pending"
+      "verificationStatus": "qualified"
     },
     {
       "id": "src-census-cb24-tps18",

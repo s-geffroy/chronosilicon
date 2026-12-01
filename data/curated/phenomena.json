@@ -3356,8 +3356,8 @@
       "domain": "everyday",
       "quantityKind": "duration",
       "label": {
-        "fr": "Heures travaillées un jour de travail (salariés à temps plein aux États-Unis, 2025)",
-        "en": "Hours worked on a working day (US full-time workers, 2025)"
+        "fr": "Heures travaillées un jour de travail (moyenne aux États-Unis, 2025)",
+        "en": "Hours worked on a day of work (US average, 2025)"
       },
       "description": null
     },

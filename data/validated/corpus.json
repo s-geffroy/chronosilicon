@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "corpusVersion": "0.3.0+14cdbf63a2c3",
+  "corpusVersion": "0.3.0+56d2898126f5",
   "inputs": {
-    "data/sources/sources.json": "d1f808a1bb95f0b74cab3113335f9ac4fbb869af33f53f55eb2c400e3d53c6a8",
-    "data/curated/phenomena.json": "065a16423fa1fdf1293e0d08abbd4896450afb2cfd1a5491746d47ea609c08d9",
-    "data/curated/measurements.json": "428c317b4ae7579fa9bcd286a58e8a4cb150f136ee62b24ba773ab30e0874ab5",
+    "data/sources/sources.json": "82b4df4a7387f8031ca7da13c1923c6bfeb61c74dce828588efe9d4a35b067f8",
+    "data/curated/phenomena.json": "2847d6dc7431c7c903f702486ca855fa07391778d94a3c45112bbc5e40c85e87",
+    "data/curated/measurements.json": "e38446030a901a908b6b876433e45ff0b4173287a60b03063e8fa6e11ef021e4",
     "data/curated/groups.json": "30480b338290a48e54f9b8c58303368f37749d28bd5d906eb7804378c0c72772",
     "data/curated/observers.json": "16d7b09cf5d838bfe153241917bbf4054df8f57f3a7a354d4638a0bdb20b55bd",
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
@@ -4243,6 +4243,58 @@
       "description": null,
       "universes": [
         "cognition",
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-sleep-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé à dormir par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent sleeping per day (US average, 2025)"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-eating-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé à manger et boire par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent eating and drinking per day (US average, 2025)"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-workday-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Heures travaillées un jour de travail (moyenne aux États-Unis, 2025)",
+        "en": "Hours worked on a day of work (US average, 2025)"
+      },
+      "description": null,
+      "universes": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "day-tv-us-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Temps passé devant la télévision par jour (moyenne aux États-Unis, 2025)",
+        "en": "Time spent watching TV per day (US average, 2025)"
+      },
+      "description": null,
+      "universes": [
         "everyday"
       ]
     },
@@ -17659,6 +17711,150 @@
       }
     },
     {
+      "id": "day-sleep-us-2025-m1",
+      "phenomenonId": "day-sleep-us-2025",
+      "configuration": null,
+      "value": 9.03,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne sur tous les jours de l'année (semaine et week-end) pour la population civile américaine de 15 ans et plus, en 2025. Siestes et moments d'insomnie compris.",
+        "en": "Average over all days of the year (weekdays and weekends) for the US civilian population aged 15 and over, 2025. Includes naps and time lying awake."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Sleeping', column 'Average hours per day, civilian population', Total",
+      "quote": "Sleeping … 9.03",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-sleep-us-2025",
+      "notes": "Official survey average from time diaries (self-reported). It counts naps and spells of sleeplessness (footnote 2), so it is higher than actual sleep time. Men 8.93 h, women 9.13 h. Quote joins the row label and the Total cell. | Verifier: Not re-checked by the maintainer. | Decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Sleeping(2) 9.03\" (Total, average hours per day, civilian population).",
+      "quantityKind": "duration",
+      "valueSI": 32507.999999999996,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-eating-us-2025-m1",
+      "phenomenonId": "day-eating-us-2025",
+      "configuration": null,
+      "value": 1.21,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour la population civile américaine de 15 ans et plus, en 2025, en comptant les repas et boissons pris comme activité principale (pas le grignotage pendant une autre activité).",
+        "en": "Average per day for the US civilian population aged 15 and over, 2025, counting eating and drinking as the main activity (not snacking while doing something else)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Eating and drinking', column 'Average hours per day, civilian population', Total",
+      "quote": "Eating and drinking … 1.21",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-eating-us-2025",
+      "notes": "Primary-activity time only; eating while working or watching TV is mostly not counted. Compare with France (2 h 22 in 2010, item day-meals-france-2010), which uses a different survey and scope. | Verifier: Not re-checked by the maintainer. | Decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Eating and drinking 1.21\".",
+      "quantityKind": "duration",
+      "valueSI": 4356,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-workday-us-2025-m1",
+      "phenomenonId": "day-workday-us-2025",
+      "configuration": null,
+      "value": 7.65,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne pour les personnes de 15 ans et plus qui ont travaillé le jour considéré (emploi principal et secondaire, temps plein et temps partiel confondus), États-Unis, 2025. Le travail comme activité principale, hors trajets.",
+        "en": "Average for people aged 15 and over who worked on the day considered (all jobs, full-time and part-time together), United States, 2025; work as the main activity, excluding travel."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-bls-atus-2025-release"
+      ],
+      "locator": "Table 1, row 'Working', column 'Average hours per day for people who engaged in the activity', Total",
+      "quote": "Working … 7.65",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-workday-us-2025",
+      "notes": "Self-reported time diaries; excludes commuting. Not comparable with the French legal 35-hour week already in the corpus (that is a rule, this is an average). | Verifier: Not re-checked by the maintainer. | Decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): the extracted 8.1 h (full-time workers, news release text) could not be checked; replaced by Table 1 \"Working\": 7.65 hours per day for people who engaged in the activity (worked that day), population 15+.",
+      "quantityKind": "duration",
+      "valueSI": 27540,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
+      "id": "day-tv-us-2025-m1",
+      "phenomenonId": "day-tv-us-2025",
+      "configuration": null,
+      "value": 2.61,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Moyenne par jour pour la population civile américaine de 15 ans et plus, en 2025, la télévision étant l'activité principale.",
+        "en": "Average per day for the US civilian population aged 15 and over, 2025, TV watching as the main activity."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-bls-atus-2025-table1"
+      ],
+      "locator": "Table 1, row 'Watching television', column 'Average hours per day, civilian population', Total",
+      "quote": "Watching television … 2.61",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-01-R1-G_everyday_physiology.json#day-tv-us-2025",
+      "notes": "The release rounds it to '2.6 hours per day' and says it is about half of all leisure time (5.2 h). Whether streaming on other screens is counted depends on how respondents described it; not checked. | Verifier: Not re-checked by the maintainer. | Decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Watching television 2.61\".",
+      "quantityKind": "duration",
+      "valueSI": 9396,
+      "lowSI": null,
+      "highSI": null,
+      "quantilesSI": null,
+      "uncertaintySI": null,
+      "excerpt": {
+        "status": "published"
+      }
+    },
+    {
       "id": "day-commute-us-2022-m1",
       "phenomenonId": "day-commute-us-2022",
       "configuration": null,
@@ -21374,6 +21570,36 @@
       "verificationStatus": "qualified"
     },
     {
+      "id": "src-bls-atus-2025-table1",
+      "title": "American Time Use Survey 2025 results, Table 1. Time spent in primary activities and percent of the civilian population engaging in each activity, averages per day by sex, 2025 annual averages",
+      "author": null,
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/atus.t01.htm",
+      "doi": null,
+      "publishedDate": "2026-06-25",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (public domain); no licence statement read on the page",
+      "redistribution": "allowed",
+      "accessNotes": "Opened with WebFetch on 2026-12-01 (curl is refused by bls.gov, 'Access Denied'). Rows read: Sleeping, Eating and drinking, Watching television; note 'Data refer to people 15 years and over'; footnote 2 for sleeping 'Includes naps and spells of sleeplessness'. Page 'Last Modified Date: June 25, 2026'.",
+      "verificationStatus": "qualified"
+    },
+    {
+      "id": "src-bls-atus-2025-release",
+      "title": "American Time Use Survey — 2025 Results (news release USDL)",
+      "author": null,
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/news.release/atus.nr0.htm",
+      "doi": null,
+      "publishedDate": "2026-06-25",
+      "version": null,
+      "accessedAt": "2026-12-01",
+      "license": "US federal government work (public domain); no licence statement read on the page",
+      "redistribution": "allowed",
+      "accessNotes": "Opened with WebFetch on 2026-12-01; release dated Thursday, June 25, 2026, 10:00 a.m. (ET). Exact release number not recorded. The release itself gives no daily sleep or travel average.",
+      "verificationStatus": "qualified"
+    },
+    {
       "id": "src-census-cb24-tps18",
       "title": "Census Bureau Releases New Brief About Travel to Work Since Pandemic's Onset (release CB24-TPS.18)",
       "author": null,
@@ -22686,42 +22912,6 @@
       },
       "status": "pending",
       "reason": "Source (Chem Rev 2026, ACS) could not be opened by the maintainer for the check (anti-bot page, HTTP 403). Held back until verified (R1 lot 2, 2026-11-27)."
-    },
-    {
-      "id": "day-sleep-us-2025-m1",
-      "label": {
-        "fr": "Temps passé à dormir par jour (moyenne aux États-Unis, 2025)",
-        "en": "Time spent sleeping per day (US average, 2025)"
-      },
-      "status": "pending",
-      "reason": "No independent verdict yet."
-    },
-    {
-      "id": "day-eating-us-2025-m1",
-      "label": {
-        "fr": "Temps passé à manger et boire par jour (moyenne aux États-Unis, 2025)",
-        "en": "Time spent eating and drinking per day (US average, 2025)"
-      },
-      "status": "pending",
-      "reason": "No independent verdict yet."
-    },
-    {
-      "id": "day-workday-us-2025-m1",
-      "label": {
-        "fr": "Heures travaillées un jour de travail (salariés à temps plein aux États-Unis, 2025)",
-        "en": "Hours worked on a working day (US full-time workers, 2025)"
-      },
-      "status": "pending",
-      "reason": "No independent verdict yet."
-    },
-    {
-      "id": "day-tv-us-2025-m1",
-      "label": {
-        "fr": "Temps passé devant la télévision par jour (moyenne aux États-Unis, 2025)",
-        "en": "Time spent watching TV per day (US average, 2025)"
-      },
-      "status": "pending",
-      "reason": "No independent verdict yet."
     },
     {
       "id": "bio-neutrophil-lifespan-m1",

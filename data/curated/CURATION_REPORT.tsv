@@ -332,10 +332,10 @@ cog-attentional-blink	qualified	verdict confirmed (verify-2026-11-27-R1-F.json)
 cog-reading-fixation	qualified	verdict confirmed (verify-2026-11-27-R1-F.json)
 cog-saccade-duration	qualified	verdict confirmed (verify-2026-11-27-R1-F.json)
 cog-conversation-turn-gap	qualified	verdict confirmed (verify-2026-11-27-R1-F.json)
-day-sleep-us-2025	pending	verdict unreachable (verify-2026-12-01-R1-G.json)
-day-eating-us-2025	pending	verdict unreachable (verify-2026-12-01-R1-G.json)
-day-workday-us-2025	pending	verdict unreachable (verify-2026-12-01-R1-G.json)
-day-tv-us-2025	pending	verdict unreachable (verify-2026-12-01-R1-G.json)
+day-sleep-us-2025	qualified	verdict unreachable (verify-2026-12-01-R1-G.json); decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): "Sleeping(2) 9.03" (Total, average hours per day, civilian population).
+day-eating-us-2025	qualified	verdict unreachable (verify-2026-12-01-R1-G.json); decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): "Eating and drinking 1.21".
+day-workday-us-2025	qualified	verdict unreachable (verify-2026-12-01-R1-G.json); decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): the extracted 8.1 h (full-time workers, news release text) could not be checked; replaced by Table 1 "Working": 7.65 hours per day for people who engaged in the activity (worked that day), population 15+.
+day-tv-us-2025	qualified	verdict unreachable (verify-2026-12-01-R1-G.json); decision: Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): "Watching television 2.61".
 day-commute-us-2022	qualified	verdict confirmed (verify-2026-12-01-R1-G.json)
 day-meals-france-2010	qualified	verdict confirmed (verify-2026-12-01-R1-G.json)
 day-sleep-recommended-adult	qualified	verdict confirmed (verify-2026-12-01-R1-G.json)

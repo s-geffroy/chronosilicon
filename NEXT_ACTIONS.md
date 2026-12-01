@@ -17,7 +17,7 @@ Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mi
 
 ## Données que l'utilisateur peut fournir (sources bloquées pour l'agent)
 
-- **BLS ATUS 2025, tableau 1** (https://www.bls.gov/news.release/atus.t01.htm, accès refusé à l'agent) : sommeil, repas, télévision, et heures travaillées (tableau du communiqué). Une copie (PDF ou capture) suffit à vérifier les 4 valeurs en attente.
+- ~~BLS ATUS 2025, tableau 1~~ : fourni par l'utilisateur le 2026-12-01, et les 4 valeurs sont publiées. Les heures travaillées sont prises dans le tableau 1 : 7,65 h.
 - **Porte-conteneurs Asie–Europe du Nord** : un horaire publié par un armateur, ou le Review of Maritime Transport (CNUCED).
 - **Vol régulier Paris–New York** : un horaire de compagnie.
 - **Chem Rev 2026** (doi:10.1021/acs.chemrev.6c00516), si vous y avez accès : la phrase « ∼2.5 ps ».

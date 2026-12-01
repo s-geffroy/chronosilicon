@@ -804,6 +804,31 @@
     "bio-neutrophil-lifespan": {
       "status": "contested",
       "reason": "Contested in the literature (lot 3, 2026-12-01): 5.4 days (Pillay 2010) against a half-life under 7 h in the older view, and at least 6 days in a 2026 study; values depend on model assumptions. Not published as established (directive R1 v2.0 §5)."
+    },
+    "day-sleep-us-2025": {
+      "status": "qualified",
+      "reason": "Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Sleeping(2) 9.03\" (Total, average hours per day, civilian population)."
+    },
+    "day-eating-us-2025": {
+      "status": "qualified",
+      "reason": "Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Eating and drinking 1.21\"."
+    },
+    "day-tv-us-2025": {
+      "status": "qualified",
+      "reason": "Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): \"Watching television 2.61\"."
+    },
+    "day-workday-us-2025": {
+      "status": "qualified",
+      "reason": "Checked on 2026-12-01 against a copy of BLS ATUS 2025 Table 1 provided by the user (bls.gov refuses the maintainer with HTTP 403): the extracted 8.1 h (full-time workers, news release text) could not be checked; replaced by Table 1 \"Working\": 7.65 hours per day for people who engaged in the activity (worked that day), population 15+.",
+      "patch": {
+        "value": 7.65,
+        "locator": "Table 1, row 'Working', column 'Average hours per day for people who engaged in the activity', Total",
+        "labelFr": "Heures travaillées un jour de travail (moyenne aux États-Unis, 2025)",
+        "labelEn": "Hours worked on a day of work (US average, 2025)",
+        "conditionsFr": "Moyenne pour les personnes de 15 ans et plus qui ont travaillé le jour considéré (emploi principal et secondaire, temps plein et temps partiel confondus), États-Unis, 2025. Le travail comme activité principale, hors trajets.",
+        "conditionsEn": "Average for people aged 15 and over who worked on the day considered (all jobs, full-time and part-time together), United States, 2025; work as the main activity, excluding travel.",
+        "quote": "Working … 7.65"
+      }
     }
   },
   "sourcePatches": {
