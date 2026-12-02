@@ -511,6 +511,56 @@
       "rangeKind": "variability",
       "centralKind": "lower-bound",
       "basis": "Conditions: 'depends on operand values; 10-18 cycles (Agner Fog)'; value 10 = low."
+    },
+    "day-washing-eco-programme-cap-eu-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Quote: 'with a maximum of 240 minutes'; the value is the legal cap itself (high = value)."
+    },
+    "day-probationary-licence-france-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published",
+      "basis": "Conditions: 3 years with standard training, 2 years after early accompanied driving; value 3 = published standard case."
+    },
+    "physio-bone-remodelling-cycle-m1": {
+      "rangeKind": "alternative-definitions",
+      "centralKind": "published",
+      "basis": "Conditions: about 200 days in cancellous bone (value, quoted), median 120 days in cortical bone (low)."
+    },
+    "cog-rapid-animal-categorisation-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "upper-bound",
+      "basis": "Quote: processing 'can be achieved in under 150 ms'; value = high = the stated upper bound."
+    },
+    "bio-ecoli-mrna-half-life-m1": {
+      "rangeKind": "variability",
+      "centralKind": "median",
+      "basis": "Quote: about 80% of mRNAs between 3 and 8 min (low/high); value 5 min = median read from the same dataset (conditions)."
+    },
+    "bio-phage-t4-latent-period-m1": {
+      "rangeKind": "variability",
+      "centralKind": "lower-bound",
+      "basis": "Quote: latent period falls from 80 min (high) to a limiting 27 min (value = low) as host growth rate rises."
+    },
+    "bio-ecoli-genome-copy-time-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: 'at least 2500 sec'; value = low; measured periods of 55-65 min are in the conditions."
+    },
+    "bio-arabidopsis-seed-to-seed-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: 'in as few as 6 weeks'; value = low = 42 days; longer depending on conditions."
+    },
+    "raft-election-timeout-example-m1": {
+      "rangeKind": "source-range",
+      "centralKind": "midpoint",
+      "basis": "Quote: timeouts drawn at random in 150-300 ms (low/high); value 225 ms = middle of the interval (conditions)."
+    },
+    "tcp-keepalive-default-minimum-m1": {
+      "rangeKind": "one-sided",
+      "centralKind": "lower-bound",
+      "basis": "Quote: default 'no less than two hours'; value = low = 7200 s."
     }
   }
 }

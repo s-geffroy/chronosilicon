@@ -252,6 +252,50 @@
     "trans-flight-paris-new-york": [
       "transport",
       "everyday"
+    ],
+    "day-double-click-default-windows": [
+      "everyday",
+      "computing"
+    ],
+    "physio-gut-epithelium-renewal": [
+      "physiology",
+      "biology"
+    ],
+    "physio-bone-remodelling-cycle": [
+      "physiology",
+      "biology"
+    ],
+    "physio-fat-cell-half-replacement": [
+      "physiology",
+      "biology"
+    ],
+    "cog-face-n170-latency": [
+      "cognition",
+      "physiology"
+    ],
+    "cog-p300-auditory-latency": [
+      "cognition",
+      "physiology"
+    ],
+    "cog-rapid-animal-categorisation": [
+      "cognition",
+      "physiology"
+    ],
+    "chem-protein-diffusion-across-ecoli": [
+      "chemistry",
+      "biology"
+    ],
+    "chem-methane-atmospheric-lifetime": [
+      "chemistry",
+      "nature"
+    ],
+    "nat-m2-tide-period": [
+      "nature",
+      "astronomy"
+    ],
+    "trans-perseverance-earth-to-mars": [
+      "transport",
+      "astronomy"
     ]
   }
 }

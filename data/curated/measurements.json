@@ -10415,6 +10415,1183 @@
       "calculation": null,
       "rawRef": "data/raw/m00-2026-12-01-R1-J_review_corrections.json#day-marathon-world-record-men",
       "notes": "Ratified mark converted to seconds (unit conversion). Supersedes the earlier entry for the fastest marathon, which predated the ratification."
+    },
+    {
+      "id": "day-double-click-default-windows-m1",
+      "phenomenonId": "day-double-click-default-windows",
+      "configuration": null,
+      "value": 500,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Réglage système par défaut de Windows (API Win32) : deux clics plus rapprochés que ce délai forment un double-clic. L'utilisateur peut le modifier. C'est un réglage logiciel, pas une mesure du geste.",
+        "en": "Default system setting of Windows (Win32 API): two clicks closer than this count as a double-click. Users can change it. A software setting, not a measurement of the gesture."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-ms-setdoubleclicktime"
+      ],
+      "locator": "SetDoubleClickTime, section Parameters",
+      "quote": "If this parameter is set to 0, the system uses the default double-click time of 500 milliseconds.",
+      "era": 2024,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-double-click-default-windows",
+      "notes": null
+    },
+    {
+      "id": "day-amber-light-urban-france-m1",
+      "phenomenonId": "day-amber-light-urban-france",
+      "configuration": null,
+      "value": 3,
+      "unit": "s",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Phase orange fixe des feux tricolores en France, en agglomération (règle générale). Hors agglomération, l'orange dure 5 s.",
+        "en": "Fixed amber phase of French three-colour traffic lights in built-up areas (general rule). Outside built-up areas the amber phase lasts 5 s."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-iisr-6-2025"
+      ],
+      "locator": "Article 110, § C.1 (signaux tricolores)",
+      "quote": "la période jaune fixe dure obligatoirement soit trois secondes soit cinq secondes … la durée de trois secondes est la règle générale en agglomération",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-amber-light-urban-france",
+      "notes": null
+    },
+    {
+      "id": "day-gp-consultation-france-2025-m1",
+      "phenomenonId": "day-gp-consultation-france-2025",
+      "configuration": null,
+      "value": 19,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps moyen passé en consultation au cabinet, déclaré par les médecins généralistes libéraux du 5e panel national d'observation des pratiques (France, octobre 2025 à janvier 2026). Elle varie selon le profil du médecin.",
+        "en": "Mean length of a consultation at the surgery, as reported by self-employed general practitioners in the 5th national practice panel (France, October 2025 to January 2026). Varies with the doctor's profile."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-drees-er1381"
+      ],
+      "locator": "Publication page, summary",
+      "quote": "La durée moyenne d'une consultation au cabinet est de 19 minutes",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-gp-consultation-france-2025",
+      "notes": "Reported by the doctors, not timed. Sample size not shown on the publication page."
+    },
+    {
+      "id": "day-washing-eco-programme-cap-eu-m1",
+      "phenomenonId": "day-washing-eco-programme-cap-eu",
+      "configuration": null,
+      "value": 240,
+      "unit": "min",
+      "low": null,
+      "high": 240,
+      "conditions": {
+        "fr": "Plafond d'écoconception de l'UE pour le programme eco 40-60 à pleine charge : 137 min + 10,2 min par kg, jamais plus de 240 min (environ 219 min pour 8 kg). C'est un plafond légal, pas un cycle typique. En vigueur depuis le 1er mars 2021.",
+        "en": "EU ecodesign cap on the eco 40-60 programme at rated capacity: 137 min + 10.2 min per kg, never more than 240 min (about 219 min for 8 kg). A legal ceiling, not a typical cycle. Applies since 1 March 2021."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-eu-2019-2023"
+      ],
+      "locator": "Annex II, section 5 (requirements on duration), point (1)",
+      "quote": "tcap(in min) =137 + c × 10,2 with a maximum of 240 minutes",
+      "era": 2019,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-washing-eco-programme-cap-eu",
+      "notes": "Read in the original 2019 text; the consolidated version was not compared."
+    },
+    {
+      "id": "day-emergency-stay-median-france-2023-m1",
+      "phenomenonId": "day-emergency-stay-median-france-2023",
+      "configuration": null,
+      "value": 3,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée médiane passée aux urgences, enquête nationale d'un jour, le mardi 13 juin 2023 (environ 58 500 patients, 719 points d'accueil généraux et pédiatriques, France). Environ 2 h 15 en 2013.",
+        "en": "Median time spent in the emergency department, national one-day survey of Tuesday 13 June 2023 (about 58,500 patients, 719 general and paediatric units, France). About 2 h 15 min in 2013."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-drees-er1334"
+      ],
+      "locator": "Publication page, summary",
+      "quote": "la moitié des personnes prises en charge aux urgences y passe plus de 3 heures",
+      "era": 2023,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-emergency-stay-median-france-2023",
+      "notes": "A later study (ER 1372) gives 3 h 10 min for patients whose care was complete: a different population."
+    },
+    {
+      "id": "day-leftovers-fridge-france-m1",
+      "phenomenonId": "day-leftovers-fridge-france",
+      "configuration": null,
+      "value": 3,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Recommandation de santé publique en France pour les restes de repas faits maison gardés au réfrigérateur : les consommer dans les 3 jours. Indicatif ; préparations aux œufs crus : 24 h au plus.",
+        "en": "Public health guidance in France for home-made leftovers kept in the refrigerator: eat them within 3 days. Indicative; dishes with raw eggs: 24 h at most."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-santefr-conservation"
+      ],
+      "locator": "Section on cooked or opened foods",
+      "quote": "consommez le plus rapidement possible (dans les 3 jours) les restes des repas faits maison",
+      "era": 2022,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-leftovers-fridge-france",
+      "notes": null
+    },
+    {
+      "id": "day-online-withdrawal-period-france-m1",
+      "phenomenonId": "day-online-withdrawal-period-france",
+      "configuration": null,
+      "value": 14,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Minimum légal pour un achat sur internet, par téléphone ou par courrier (Code de la consommation, art. L221-18, issu de la directive 2011/83/UE) ; jours calendaires à partir du lendemain de la livraison. Prolongé jusqu'à 12 mois si le vendeur n'a pas informé l'acheteur.",
+        "en": "Legal minimum for purchases made online, by phone or by mail (French Consumer Code, art. L221-18, from EU Directive 2011/83/EU); calendar days from the day after delivery. Extended up to 12 months if the seller did not give the information."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-sp-f10485"
+      ],
+      "locator": "Fiche F10485, length of the period",
+      "quote": "pendant un délai minimum de 14 jours calendaires",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-online-withdrawal-period-france",
+      "notes": null
+    },
+    {
+      "id": "day-paid-leave-france-m1",
+      "phenomenonId": "day-paid-leave-france",
+      "configuration": null,
+      "value": 35,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Congés payés légaux dans le secteur privé en France pour une année entière travaillée : 30 jours ouvrables, soit 5 semaines, comptées ici comme 35 jours (Code du travail, art. L3141-3). Des accords peuvent en prévoir davantage.",
+        "en": "Statutory paid leave in the French private sector for a full year of work: 30 working days (jours ouvrables), i.e. 5 calendar weeks, shown here as 35 days (French Labour Code, art. L3141-3). Agreements can grant more."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-sp-f2258"
+      ],
+      "locator": "Fiche F2258, number of days",
+      "quote": "Cela correspond à 30 jours ouvrables (5 semaines) pour une année complète de travail.",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-paid-leave-france",
+      "notes": "5 weeks converted to 35 calendar days (unit conversion)."
+    },
+    {
+      "id": "day-probationary-licence-france-m1",
+      "phenomenonId": "day-probationary-licence-france",
+      "configuration": null,
+      "value": 3,
+      "unit": "a",
+      "low": 2,
+      "high": 3,
+      "conditions": {
+        "fr": "Permis B en France, apprentissage classique : 3 ans de période probatoire ; 2 ans après l'apprentissage anticipé de la conduite (AAC). Capital de départ de 6 points.",
+        "en": "French car licence (B) with standard training: 3 years on probation; 2 years after early accompanied driving (AAC). Starts with 6 points."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-sp-f2390"
+      ],
+      "locator": "Fiche F2390, standard training path",
+      "quote": "Votre permis probatoire dure 3 ans.",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-probationary-licence-france",
+      "notes": null
+    },
+    {
+      "id": "day-working-life-eu-2025-m1",
+      "phenomenonId": "day-working-life-eu-2025",
+      "configuration": null,
+      "value": 37.5,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Nombre d'années qu'une personne de 15 ans passera en moyenne sur le marché du travail, UE-27, 2025, d'après les taux d'activité et les tables de mortalité (indicateur Eurostat). Hommes 39,5 ans, femmes 35,4 ans.",
+        "en": "Number of years a person aged 15 is expected to spend in the labour force, EU-27, 2025, from labour force participation rates and life tables (Eurostat indicator). Men 39.5 years, women 35.4 years."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-eurostat-dwl-2025"
+      ],
+      "locator": "Highlights",
+      "quote": "In 2025, the average expected working life in the EU was 37.5 years.",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#day-working-life-eu-2025",
+      "notes": "Descriptive indicator: it does not say how long people must work."
+    },
+    {
+      "id": "physio-qrs-duration-women-m1",
+      "phenomenonId": "physio-qrs-duration-women",
+      "configuration": null,
+      "value": 98.9,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Activation électrique des ventricules sur l'électrocardiogramme : femmes en bonne santé (n = 311, âge moyen environ 34 ans), valeurs ramenées à 60 battements par minute. Hommes en bonne santé : 103,5 ms. Moyenne des valeurs individuelles et son écart-type.",
+        "en": "Electrical activation of the heart's ventricles on the ECG: healthy women (n = 311, mean age about 34), values projected to a heart rate of 60 beats/min. Healthy men: 103.5 ms. Mean of subject values with its standard deviation."
+      },
+      "protocol": "Repeated 10-s 12-lead ECGs (382,019 recordings) of 639 healthy volunteers from six clinical-pharmacology studies; automated QRS measurement, each subject's value projected to 60 beats/min by regression.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-hnatkova-2021-qrs"
+      ],
+      "locator": "Results, section on QRS duration; sample in the Abstract",
+      "quote": "QRS durations were significantly shorter in females than in males (98.9 ± 5.5 vs 103.5 ± 5.9 ms",
+      "era": 2021,
+      "uncertainty": {
+        "type": "standard-deviation",
+        "value": 5.5,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 311,
+        "statement": "98.9 ± 5.5 (females)",
+        "locator": "Results, QRS duration paragraph"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-qrs-duration-women",
+      "notes": null
+    },
+    {
+      "id": "physio-ankle-to-cortex-latency-m1",
+      "phenomenonId": "physio-ankle-to-cortex-latency",
+      "configuration": null,
+      "value": 42.5,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Latence de la réponse du cortex (P40) après une stimulation électrique du nerf tibial à la cheville, 20 adultes en bonne santé ; moyenne et écart-type. Elle augmente avec la taille et l'âge. Arrivée du signal seulement, pas la perception consciente.",
+        "en": "Latency of the cortical response (P40) after electrical stimulation of the tibial nerve at the ankle, 20 healthy adults; mean and standard deviation. Grows with height and age. Signal arrival only, not conscious perception."
+      },
+      "protocol": "Somatosensory evoked potentials recorded on the scalp after electrical stimulation of the tibial nerve at the ankle in 20 healthy volunteers; P40 peak latency.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-malladi-2026-sep"
+      ],
+      "locator": "Table 1, tibial SEP latency row",
+      "quote": "Tibial SEP ( N = 20) Latency (milliseconds) 42.5 3.7",
+      "era": 2026,
+      "uncertainty": {
+        "type": "standard-deviation",
+        "value": 3.7,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 20,
+        "statement": "mean 42.5, SD 3.7 (Table 1)",
+        "locator": "Table 1"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-ankle-to-cortex-latency",
+      "notes": null
+    },
+    {
+      "id": "physio-muscle-twitch-contraction-m1",
+      "phenomenonId": "physio-muscle-twitch-contraction",
+      "configuration": null,
+      "value": 93,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps entre le début et le pic de force d'une secousse des muscles de la jambe après une stimulation électrique du nerf, 10 participants en bonne santé ; moyenne et écart-type. Dépend du muscle et de ses types de fibres.",
+        "en": "Time from the start to the peak of the force of one twitch of the lower-leg muscles after an electrical nerve stimulus, 10 healthy participants; mean and standard deviation. Depends on the muscle and its fibre types."
+      },
+      "protocol": "Electrical stimulation of the nerve (about 13 mA) in 10 healthy participants; contraction time read on an MR-compatible force transducer.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-heskamp-2021-twitch"
+      ],
+      "locator": "Abstract",
+      "quote": "was comparable with the force contraction time (93 ± 34 ms",
+      "era": 2021,
+      "uncertainty": {
+        "type": "standard-deviation",
+        "value": 34,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 10,
+        "statement": "mean ± SD: 93 ± 34 ms",
+        "locator": "Abstract"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-muscle-twitch-contraction",
+      "notes": null
+    },
+    {
+      "id": "physio-gastric-half-emptying-solid-m1",
+      "phenomenonId": "physio-gastric-half-emptying-solid",
+      "configuration": null,
+      "value": 98.3,
+      "unit": "min",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps pour que la moitié d'un repas solide standard quitte l'estomac, adultes en bonne santé (groupe témoin, n = 15, première visite), scintigraphie sur 4 h. Dépend beaucoup du repas et de la méthode.",
+        "en": "Time for half of a standard solid meal to leave the stomach, healthy adults (control group, n = 15, first visit), scintigraphy over 4 h. Depends strongly on the meal and the method."
+      },
+      "protocol": "Gastric emptying scintigraphy for 4 hours after a standardised radiolabelled solid meal; control group of 15 healthy adults at baseline.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-tegoprazan-2025-gastric"
+      ],
+      "locator": "Table 2, half emptying time, control group, baseline",
+      "quote": "Half emptying time (min) Baseline 98.3 ± 33.0",
+      "era": 2025,
+      "uncertainty": {
+        "type": "standard-error",
+        "value": 33,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 15,
+        "statement": "98.3 ± 33.0 (table footnote: mean ± standard error)",
+        "locator": "Table 2 and footnote"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-gastric-half-emptying-solid",
+      "notes": "The table footnote says standard error; the size of the spread suggests a standard deviation. Other healthy-control values: about 95 min."
+    },
+    {
+      "id": "physio-gut-epithelium-renewal-m1",
+      "phenomenonId": "physio-gut-epithelium-renewal",
+      "configuration": null,
+      "value": 3.48,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps de renouvellement des cellules qui tapissent le tube digestif humain : moyenne géométrique pondérée d'une méta-analyse (n = 265 personnes, méthodes de marquage et de cinétique de plusieurs décennies).",
+        "en": "Turnover time of the cells lining the human gastrointestinal tract: weighted geometric mean of a meta-analysis (n = 265 people, labelling and kinetic methods of several decades)."
+      },
+      "protocol": "Meta-analysis of published turnover measurements of intestinal epithelium (cell labelling and kinetic studies); weighted geometric mean over 265 human subjects.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-darwich-2014-gut"
+      ],
+      "locator": "Abstract",
+      "quote": "Humans exhibited a geometric WX enterocyte turnover of 3.48 ± 1.55 days for the gastrointestinal epithelia (n = 265)",
+      "era": 2014,
+      "uncertainty": {
+        "type": "unspecified-plus-minus",
+        "value": 1.55,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 265,
+        "statement": "3.48 ± 1.55 days (n = 265)",
+        "locator": "Abstract"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-gut-epithelium-renewal",
+      "notes": null
+    },
+    {
+      "id": "physio-menstrual-cycle-length-m1",
+      "phenomenonId": "physio-menstrual-cycle-length",
+      "configuration": null,
+      "value": 29.3,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée moyenne de 612 613 cycles ovulatoires de 124 648 utilisatrices d'une application de fertilité (18 à 45 ans, sans contraception hormonale l'année précédente). Elle raccourcit d'environ 0,18 jour par année d'âge entre 25 et 45 ans. Les « 28 jours » des manuels sont une convention.",
+        "en": "Mean length of 612,613 ovulatory cycles from 124,648 users of a fertility app (aged 18 to 45, no hormonal contraception in the previous year). Shortens by about 0.18 day per year of age between 25 and 45. The '28 days' of textbooks is a convention."
+      },
+      "protocol": "Retrospective analysis of cycles logged in a fertility-tracking app; ovulation identified from basal body temperature; cycles of 10 to 90 days.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-bull-2019-cycles"
+      ],
+      "locator": "Abstract",
+      "quote": "We analysed 612,613 ovulatory cycles with a mean length of 29.3 days from 124,648 users.",
+      "era": 2019,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-menstrual-cycle-length",
+      "notes": "Self-selected app users; study funded by the app maker (Natural Cycles)."
+    },
+    {
+      "id": "physio-bone-remodelling-cycle-m1",
+      "phenomenonId": "physio-bone-remodelling-cycle",
+      "configuration": null,
+      "value": 200,
+      "unit": "d",
+      "low": 120,
+      "high": 200,
+      "conditions": {
+        "fr": "Durée d'un cycle de remodelage (résorption puis reconstruction) dans un os adulte normal : environ 200 jours dans l'os spongieux ; médiane de 120 jours dans l'os compact (cortical). Bien plus court ou plus long dans certaines maladies.",
+        "en": "Duration of one remodelling cycle (resorption then rebuilding) in normal adult bone: about 200 days in spongy bone; median 120 days in compact (cortical) bone. Much shorter or longer in some diseases."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-eriksen-2010-bone"
+      ],
+      "locator": "Main text, paragraph on the duration of the remodeling cycle",
+      "quote": "In cancellous bone remodeling occurs on the surface of trabeculae and lasts about 200 days in normal bone.",
+      "era": 2010,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-bone-remodelling-cycle",
+      "notes": null
+    },
+    {
+      "id": "physio-fat-cell-half-replacement-m1",
+      "phenomenonId": "physio-fat-cell-half-replacement",
+      "configuration": null,
+      "value": 8.3,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps nécessaire au remplacement de la moitié des cellules graisseuses (adipocytes) d'un adulte, d'après le carbone 14 des essais nucléaires présent dans l'ADN des cellules, modélisé par les auteurs (adultes de minces à obèses).",
+        "en": "Time for half of the fat cells (adipocytes) of an adult to be replaced, from carbon-14 left by nuclear tests in cell DNA, modelled by the authors (adults from lean to obese)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-spalding-2008-adipocytes"
+      ],
+      "locator": "Manuscript, Results (adipocyte turnover)",
+      "quote": "with 50% of adipocytes replaced every 8.30 years",
+      "era": 2008,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#physio-fat-cell-half-replacement",
+      "notes": "Value of the accepted manuscript; the published abstract says about 10% of fat cells are renewed each year."
+    },
+    {
+      "id": "cog-face-n170-latency-m1",
+      "phenomenonId": "cog-face-n170-latency",
+      "configuration": null,
+      "value": 131.44,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Pic de la réponse du cerveau propre aux visages (différence visages moins voitures), EEG de 40 jeunes adultes ; moyenne et écart-type. La réponse aux visages seuls culmine plus tard, vers 170 ms.",
+        "en": "Peak of the brain's face-specific response (faces minus cars difference wave), EEG of 40 young adults; mean and standard deviation. The response to faces alone peaks later, around 170 ms."
+      },
+      "protocol": "Standardised EEG paradigm (faces, cars, scrambled images) in 40 young adults; peak latency of the faces-minus-cars difference wave.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-erpcore-2021"
+      ],
+      "locator": "Table 3, N170 row, peak latency (ms)",
+      "quote": "N170 −3.37 (2.71) d z = 1.24 −5.52 (3.32) d z = 1.66 131.44 (12.56)",
+      "era": 2021,
+      "uncertainty": {
+        "type": "standard-deviation",
+        "value": 12.56,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 40,
+        "statement": "131.44 (12.56): mean (SD)",
+        "locator": "Table 3"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#cog-face-n170-latency",
+      "notes": null
+    },
+    {
+      "id": "cog-p300-auditory-latency-m1",
+      "phenomenonId": "cog-p300-auditory-latency",
+      "configuration": null,
+      "value": 305,
+      "unit": "ms",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Latence de l'onde cérébrale P300 quand un son rare apparaît parmi des sons fréquents (tâche « oddball » auditive), 28 adultes de 18 à 59 ans ; écart-type 28,75 ms. Plus tardive pour des tâches visuelles.",
+        "en": "Latency of the P300 brain wave when a rare tone appears among frequent ones (auditory oddball task), 28 adults aged 18 to 59; standard deviation 28.75 ms. Later for visual tasks."
+      },
+      "protocol": "Auditory oddball paradigm (1,000 Hz frequent and 2,000 Hz rare tone bursts at 80 dB HL), recording at Cz in 28 adults.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-didone-2016-p300"
+      ],
+      "locator": "Abstract, Results",
+      "quote": "Average P300 latency was 305ms.",
+      "era": 2016,
+      "uncertainty": {
+        "type": "standard-deviation",
+        "value": 28.75,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": 28,
+        "statement": "standard deviation 28.75 ms",
+        "locator": "Abstract, Results"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#cog-p300-auditory-latency",
+      "notes": null
+    },
+    {
+      "id": "cog-rapid-animal-categorisation-m1",
+      "phenomenonId": "cog-rapid-animal-categorisation",
+      "configuration": null,
+      "value": 150,
+      "unit": "ms",
+      "low": null,
+      "high": 150,
+      "conditions": {
+        "fr": "Borne supérieure du traitement visuel nécessaire pour décider si une photo flashée (20 ms) contient un animal : les réponses du cerveau aux images avec et sans animal divergent environ 150 ms après l'apparition. Ce n'est pas un temps de réaction.",
+        "en": "Upper bound on the visual processing needed to decide whether a briefly flashed photo (20 ms) contains an animal: brain responses to target and non-target images diverge about 150 ms after onset. Not a reaction time."
+      },
+      "protocol": "Go/no-go categorisation of natural photographs flashed for 20 ms, with event-related potentials recorded on the scalp; divergence of go and no-go responses.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-thorpe-1996"
+      ],
+      "locator": "Abstract",
+      "quote": "the visual processing needed to perform this highly demanding task can be achieved in under 150 ms.",
+      "era": 1996,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#cog-rapid-animal-categorisation",
+      "notes": null
+    },
+    {
+      "id": "bio-villin-headpiece-folding-m1",
+      "phenomenonId": "bio-villin-headpiece-folding",
+      "configuration": null,
+      "value": 4.3,
+      "unit": "µs",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps de repliement du sous-domaine de 35 acides aminés de la villine à 300 K, mesuré par saut de température laser. Présentée par les auteurs comme la protéine naturelle au repliement le plus rapide connue en 2003.",
+        "en": "Folding time of the 35-residue villin headpiece subdomain at 300 K, from laser temperature-jump kinetics. Described by the authors as the fastest-folding natural protein known in 2003."
+      },
+      "protocol": "Laser temperature-jump experiments with fluorescence detection on the villin headpiece subdomain (HP35) at 300 K.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-kubelka-2003-villin"
+      ],
+      "locator": "Abstract",
+      "quote": "At 300 K, the folding time is 4.3(+/-0.6) micros",
+      "era": 2003,
+      "uncertainty": {
+        "type": "unspecified-plus-minus",
+        "value": 0.6,
+        "low": null,
+        "high": null,
+        "level": null,
+        "sampleCount": null,
+        "statement": "4.3(+/-0.6) micros",
+        "locator": "Abstract"
+      },
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-villin-headpiece-folding",
+      "notes": "An engineered variant folds in about 0.7 µs (Kubelka et al. 2006)."
+    },
+    {
+      "id": "bio-ribosome-time-per-amino-acid-m1",
+      "phenomenonId": "bio-ribosome-time-per-amino-acid",
+      "configuration": null,
+      "value": 0.05,
+      "unit": "s",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps pour ajouter un acide aminé à une protéine en cours de synthèse chez la bactérie E. coli à 37 °C, à la vitesse maximale d'environ 20 acides aminés par seconde. Plus lent quand la croissance est lente.",
+        "en": "Time to add one amino acid to a growing protein in the bacterium E. coli at 37 °C, at the maximal elongation speed of about 20 amino acids per second. Slower when growth is slow."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-cbbn-transcription-translation"
+      ],
+      "locator": "Section on translation, Table 2 (BNID 100059, 105067, 108490)",
+      "quote": "proceeds at a maximal speed of about 20 aa/sec",
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "t = 1 / (20 amino acids per second) = 0.05 s",
+        "inputs": [
+          "src:src-k-cbbn-transcription-translation"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-ribosome-time-per-amino-acid",
+      "notes": null
+    },
+    {
+      "id": "bio-ecoli-mrna-half-life-m1",
+      "phenomenonId": "bio-ecoli-mrna-half-life",
+      "configuration": null,
+      "value": 5,
+      "unit": "min",
+      "low": 3,
+      "high": 8,
+      "conditions": {
+        "fr": "Demi-vie des ARN messagers chez E. coli, mesurée sur tout le génome après arrêt de la transcription : environ 80 % entre 3 et 8 minutes ; médiane d'environ 5 minutes. Semblable en milieu riche et en milieu minimal.",
+        "en": "Half-life of messenger RNAs in E. coli, genome-wide after transcription was stopped: about 80% lie between 3 and 8 minutes; median about 5 minutes. Similar in rich and minimal media."
+      },
+      "protocol": "Transcription stopped with rifampicin; mRNA levels followed over time on two-colour DNA microarrays for each gene of E. coli.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-bernstein-2002-mrna"
+      ],
+      "locator": "Abstract (range); median from Cell Biology by the Numbers, Figure 1A",
+      "quote": "approximately 80% of all mRNAs had half-lives between 3 and 8 min.",
+      "era": 2002,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-ecoli-mrna-half-life",
+      "notes": null
+    },
+    {
+      "id": "bio-phage-t4-latent-period-m1",
+      "phenomenonId": "bio-phage-t4-latent-period",
+      "configuration": null,
+      "value": 27,
+      "unit": "min",
+      "low": 27,
+      "high": 80,
+      "conditions": {
+        "fr": "Période de latence du phage T4 dans E. coli K-12 (de l'infection à la libération de nouveaux virus) : environ 80 min chez des bactéries à croissance lente, jusqu'à une limite d'environ 27 min à croissance rapide (chémostat, milieu LB).",
+        "en": "Latent period of phage T4 in E. coli K-12 (time from infection to the release of new viruses): about 80 min in slowly growing bacteria, falling to a limit of about 27 min in fast-growing ones (chemostat, LB medium)."
+      },
+      "protocol": "One-step growth experiments of phage T4 on E. coli K-12 MG1655 taken from a chemostat at dilution rates from 0.06 to 0.98 per hour.",
+      "provenanceType": "measured",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-nabergoj-2018-t4"
+      ],
+      "locator": "Abstract",
+      "quote": "latent period were both decreasing from … 80 min to reach limiting values of … 27 min at higher growth rates",
+      "era": 2018,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-phage-t4-latent-period",
+      "notes": null
+    },
+    {
+      "id": "bio-ecoli-genome-copy-time-m1",
+      "phenomenonId": "bio-ecoli-genome-copy-time",
+      "configuration": null,
+      "value": 2500,
+      "unit": "s",
+      "low": 2500,
+      "high": null,
+      "conditions": {
+        "fr": "Temps minimal pour qu'E. coli copie son chromosome d'environ 5 millions de paires de bases avec deux fourches de réplication : au moins 40 minutes environ selon l'estimation des auteurs ; les durées mesurées sont de 55 à 65 minutes. Les cellules à croissance rapide enchaînent plusieurs copies en parallèle.",
+        "en": "Minimum time for E. coli to copy its chromosome of about 5 million base pairs with two replication forks: at least about 40 minutes by the authors' estimate; measured replication periods are 55 to 65 minutes. Fast-growing cells overlap several rounds."
+      },
+      "protocol": null,
+      "provenanceType": "estimated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-cbbn-genome-copy"
+      ],
+      "locator": "E. coli paragraph and Figure 2 caption",
+      "quote": "at least 2500 sec (≈40 minutes)",
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-ecoli-genome-copy-time",
+      "notes": null
+    },
+    {
+      "id": "bio-hela-cell-cycle-m1",
+      "phenomenonId": "bio-hela-cell-cycle",
+      "configuration": null,
+      "value": 20,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Cycle cellulaire caractéristique de la lignée humaine HeLa en culture : environ moitié en G1 et moitié en S, puis 2 à 3 h de G2 et environ 1 h de mitose. D'autres cellules humaines se divisent plus vite ou bien plus lentement.",
+        "en": "Characteristic cell cycle of the HeLa human cell line in culture, about half in G1 and half in S, then 2 to 3 h of G2 and about 1 h of mitosis. Other human cells divide faster or much more slowly."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-cbbn-cell-cycle"
+      ],
+      "locator": "HeLa paragraph (BNID 108483, 108485, 109225, 109226)",
+      "quote": "For the characteristic cell cycle time of 20 hours in a HeLa cell",
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-hela-cell-cycle",
+      "notes": null
+    },
+    {
+      "id": "bio-arabidopsis-seed-to-seed-m1",
+      "phenomenonId": "bio-arabidopsis-seed-to-seed",
+      "configuration": null,
+      "value": 42,
+      "unit": "d",
+      "low": 42,
+      "high": null,
+      "conditions": {
+        "fr": "Cycle de vie le plus court de la plante modèle Arabidopsis thaliana en bonnes conditions de laboratoire : de la graine à une plante portant des graines mûres en 6 semaines seulement (42 jours). Plus long selon les conditions et la lignée.",
+        "en": "Shortest life cycle of the model plant Arabidopsis thaliana in good laboratory conditions: from sowing to ripe seeds on the new plant in as little as 6 weeks (42 days). Longer depending on conditions and strain."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-woodward-2018-arabidopsis"
+      ],
+      "locator": "Introduction, advantages of Arabidopsis",
+      "quote": "Arabidopsis plants can develop from a seed to a plant bearing mature seeds in as few as 6 weeks",
+      "era": 2018,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#bio-arabidopsis-seed-to-seed",
+      "notes": "6 weeks converted to 42 days (unit conversion)."
+    },
+    {
+      "id": "chem-protein-diffusion-across-ecoli-m1",
+      "phenomenonId": "chem-protein-diffusion-across-ecoli",
+      "configuration": null,
+      "value": 0.01,
+      "unit": "s",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Ordre de grandeur du temps de diffusion d'une protéine à travers une cellule d'E. coli (environ 1 µm, coefficient de diffusion d'environ 10 µm²/s). La même estimation donne environ 10 s pour traverser une cellule humaine de 20 µm.",
+        "en": "Order-of-magnitude time for a protein to diffuse across an E. coli cell (about 1 µm, diffusion coefficient about 10 µm²/s). The same estimate gives about 10 s across a 20 µm human cell."
+      },
+      "protocol": null,
+      "provenanceType": "estimated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-cbbn-diffusion"
+      ],
+      "locator": "Main text, diffusion-time estimates (BNID 103801)",
+      "quote": "it takes roughly 0.01 seconds for a protein to traverse the 1 micron diameter of an E. coli cell",
+      "era": 2015,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#chem-protein-diffusion-across-ecoli",
+      "notes": null
+    },
+    {
+      "id": "chem-methane-atmospheric-lifetime-m1",
+      "phenomenonId": "chem-methane-atmospheric-lifetime",
+      "configuration": null,
+      "value": 9.1,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de vie totale du méthane dans l'atmosphère (quantité présente divisée par le rythme d'élimination, surtout par réaction avec le radical OH), évaluation du 6e rapport du GIEC pour 2008-2017. La durée de vie de perturbation utilisée pour le climat est plus longue (11,8 ans).",
+        "en": "Total atmospheric lifetime of methane (amount in the air divided by its removal rate, mostly by reaction with OH radicals), IPCC AR6 assessment for 2008-2017. The perturbation lifetime used for climate metrics is longer (11.8 years)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-ipcc-ar6-wg1-ch6"
+      ],
+      "locator": "Section 6.3.1, Table 6.2, total atmospheric lifetime (years), AR6 assessed value row, p. 836",
+      "quote": "9.1 ± 0.9 … AR6 assessed value",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#chem-methane-atmospheric-lifetime",
+      "notes": "Published with ± 0.9 years (Table 6.2); not structured because the value is an assessed figure, not a measurement."
+    },
+    {
+      "id": "nat-atmospheric-water-residence-m1",
+      "phenomenonId": "nat-atmospheric-water-residence",
+      "configuration": null,
+      "value": 8.9,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps moyen, à l'échelle du globe, entre l'évaporation d'une molécule d'eau et son retour en pluie ou en neige, d'après les données hydrologiques actuelles. La distribution est asymétrique : la médiane est d'environ 5 jours.",
+        "en": "Global average time between the evaporation of a water molecule and its return as rain or snow, from present-day hydrological data. The distribution is skewed: the median is about 5 days."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-vanderent-2017-water"
+      ],
+      "locator": "Abstract",
+      "quote": "we derive a global average residence time of 8.9 ± 0.4 days",
+      "era": 2017,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#nat-atmospheric-water-residence",
+      "notes": "Published with ± 0.4 days (1 standard deviation); not structured because the value is derived from data sets, not a measurement by the source."
+    },
+    {
+      "id": "nat-m2-tide-period-m1",
+      "phenomenonId": "nat-m2-tide-period",
+      "configuration": null,
+      "value": 12.420601306150434,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Période de la composante principale de la marée lunaire semi-diurne M2 (deux marées hautes par jour, 50 minutes plus tard chaque jour), d'après sa vitesse angulaire de 28,984104° par heure, la même pour toutes les stations. Les marées réelles combinent d'autres composantes.",
+        "en": "Period of the principal lunar semidiurnal tide constituent M2 (two high tides a day, 50 minutes later each day), from its angular speed of 28.984104° per hour, the same at every station. Real tides add other constituents."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-noaa-harcon-8447435"
+      ],
+      "locator": "HarmonicConstituents, M2 entry, speed",
+      "quote": "\"name\": \"M2\", \"description\": \"Principal lunar semidiurnal constituent\" … \"speed\": 28.984104",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "T = 360° / 28.984104° per hour = 12.4206012 h",
+        "inputs": [
+          "src:src-k-noaa-harcon-8447435"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#nat-m2-tide-period",
+      "notes": null
+    },
+    {
+      "id": "raft-election-timeout-example-m1",
+      "phenomenonId": "raft-election-timeout-example",
+      "configuration": null,
+      "value": 225,
+      "unit": "ms",
+      "low": 150,
+      "high": 300,
+      "conditions": {
+        "fr": "Intervalle d'exemple donné par les auteurs de l'algorithme de consensus Raft : chaque serveur tire son délai d'élection au hasard entre 150 et 300 ms. La valeur affichée est le milieu de cet intervalle. Les systèmes réels fixent leurs propres valeurs.",
+        "en": "Example interval given by the designers of the Raft consensus algorithm: each server draws its election timeout at random between 150 and 300 ms. The value shown is the middle of that interval. Real systems set their own values."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-raft-2014"
+      ],
+      "locator": "Section 5.2 (Leader election), p. 6",
+      "quote": "election timeouts are chosen randomly from a fixed interval (e.g., 150–300ms)",
+      "era": 2014,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#raft-election-timeout-example",
+      "notes": null
+    },
+    {
+      "id": "tcp-keepalive-default-minimum-m1",
+      "phenomenonId": "tcp-keepalive-default-minimum",
+      "configuration": null,
+      "value": 7200,
+      "unit": "s",
+      "low": 7200,
+      "high": null,
+      "conditions": {
+        "fr": "Temps d'inactivité avant qu'un hôte envoie une sonde de maintien TCP quand l'option est active : la norme exige une valeur par défaut configurable d'au moins deux heures. C'est une borne basse, pas une valeur exacte.",
+        "en": "Idle time before a host sends a TCP keep-alive probe when the option is used: the standard requires a configurable default of no less than two hours. A lower bound, not an exact value."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-rfc1122"
+      ],
+      "locator": "Section 4.2.3.6 (TCP Keep-Alives), p. 101",
+      "quote": "This interval MUST be configurable and MUST default to no less than two hours.",
+      "era": 1989,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#tcp-keepalive-default-minimum",
+      "notes": null
+    },
+    {
+      "id": "letsencrypt-certificate-validity-2025-m1",
+      "phenomenonId": "letsencrypt-certificate-validity-2025",
+      "configuration": null,
+      "value": 90,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Durée de validité par défaut des certificats TLS gratuits de Let's Encrypt fin 2025, au terme de laquelle un site doit renouveler. Annoncée à 45 jours d'ici 2028. Valeur datée.",
+        "en": "Default lifetime of the free TLS certificates issued by Let's Encrypt at the end of 2025, after which a site must renew. Announced to fall to 45 days by 2028. A dated value."
+      },
+      "protocol": null,
+      "provenanceType": "conventional",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-letsencrypt-45d"
+      ],
+      "locator": "Blog post, first paragraph",
+      "quote": "We currently issue certificates valid for 90 days, which will be cut in half to 45 days by 2028.",
+      "era": 2025,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#letsencrypt-certificate-validity-2025",
+      "notes": null
+    },
+    {
+      "id": "phys-technetium-99m-half-life-m1",
+      "phenomenonId": "phys-technetium-99m-half-life",
+      "configuration": null,
+      "value": 6.0067,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Demi-vie recommandée du technétium 99m, traceur radioactif très utilisé en imagerie médicale ; valeur évaluée avec son incertitude. L'environnement chimique peut la modifier très légèrement.",
+        "en": "Recommended half-life of technetium-99m, a radioactive tracer widely used in medical imaging; evaluated value with its uncertainty. The chemical environment can change it very slightly."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-lnhb-tc99m"
+      ],
+      "locator": "p. 1, section 2 (nuclear data)",
+      "quote": "6,0067 (10) h",
+      "era": 2012,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#phys-technetium-99m-half-life",
+      "notes": "Evaluated value with its uncertainty of 0.0010 h on the last digits (about ± 3.6 s), as printed by the source."
+    },
+    {
+      "id": "trans-perseverance-earth-to-mars-m1",
+      "phenomenonId": "trans-perseverance-earth-to-mars",
+      "configuration": null,
+      "value": 203,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Du lancement du rover Perseverance de la NASA (30 juillet 2020) à son atterrissage dans le cratère Jezero (18 février 2021), compté en jours calendaires. Comprend la croisière, l'approche et l'atterrissage.",
+        "en": "From the launch of NASA's Perseverance rover (30 July 2020) to its landing in Jezero crater (18 February 2021), counted in calendar days. Includes cruise, approach and landing."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-nasa-mars2020"
+      ],
+      "locator": "Mission key dates (launch / landing)",
+      "quote": "July 30, 2020 / Feb. 18, 2021",
+      "era": 2021,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "18 Feb 2021 − 30 Jul 2020 = 203 days (calendar dates, times of day not used)",
+        "inputs": [
+          "src:src-k-nasa-mars2020"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#trans-perseverance-earth-to-mars",
+      "notes": null
+    },
+    {
+      "id": "ind-boeing-737-interval-2026-m1",
+      "phenomenonId": "ind-boeing-737-interval-2026",
+      "configuration": null,
+      "value": 17.392857142857142,
+      "unit": "h",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps calendaire moyen entre deux Boeing 737 au rythme officiel de 42 par mois (Renton, mi-2026, trois lignes ensemble), avec un mois égal à 1/12 d'année julienne. Le rythme prévu de 47 par mois donnerait environ 15,5 h. Ce n'est pas le temps de fabrication d'un avion.",
+        "en": "Average calendar time between two 737 aircraft at the official rate of 42 per month (Renton, mid-2026, three lines together), with a month of 1/12 Julian year. A planned 47 per month would give about 15.5 h. Not the time to build one aircraft."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-boeing-737-2026-06"
+      ],
+      "locator": "Feature of 5 June 2026",
+      "quote": "making the move from building 42 airplanes per month to 47 per month this summer.",
+      "era": 2026,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "(365.25 d × 86 400 s / 12) / 42 aircraft = 62 614.29 s = 17.393 h",
+        "inputs": [
+          "src:src-k-boeing-737-2026-06"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#ind-boeing-737-interval-2026",
+      "notes": null
+    },
+    {
+      "id": "geo-hundred-years-war-duration-m1",
+      "phenomenonId": "geo-hundred-years-war-duration",
+      "configuration": null,
+      "value": 116,
+      "unit": "a",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "De 1337 à 1453 selon la convention habituelle (conflits franco-anglais entrecoupés de longues trêves), soit 116 ans. D'autres dates de début et de fin sont parfois retenues.",
+        "en": "From 1337 to 1453 by the usual convention (Franco-English conflicts broken by long truces), i.e. 116 years. Other start and end dates are sometimes used."
+      },
+      "protocol": null,
+      "provenanceType": "calculated",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-larousse-cent-ans"
+      ],
+      "locator": "Article, chronology entries 1337 and 1453",
+      "quote": "1337. Le roi de France Philippe VI confisque le fief de Guyenne … 1453. Bataille de Castillon.",
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": {
+        "formula": "1453 − 1337 = 116 years (Julian years for seconds)",
+        "inputs": [
+          "src:src-k-larousse-cent-ans"
+        ]
+      },
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#geo-hundred-years-war-duration",
+      "notes": null
+    },
+    {
+      "id": "astro-mercury-orbital-period-m1",
+      "phenomenonId": "astro-mercury-orbital-period",
+      "configuration": null,
+      "value": 87.969,
+      "unit": "d",
+      "low": null,
+      "high": null,
+      "conditions": {
+        "fr": "Temps que met Mercure pour faire le tour du Soleil par rapport aux étoiles (période de révolution sidérale).",
+        "en": "Time for Mercury to go once around the Sun relative to the stars (sidereal orbital period)."
+      },
+      "protocol": null,
+      "provenanceType": "documented",
+      "verificationStatus": "qualified",
+      "sourceIds": [
+        "src-k-nssdc-mercury"
+      ],
+      "locator": "Orbital parameters table, sidereal orbit period (days)",
+      "quote": "Sidereal orbit period (days) 87.969",
+      "era": null,
+      "uncertainty": null,
+      "statistics": null,
+      "calculation": null,
+      "rawRef": "data/raw/m00-2026-12-02-R1-K_lot_q1.json#astro-mercury-orbital-period",
+      "notes": null
     }
   ]
 }

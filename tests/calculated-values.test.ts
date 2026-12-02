@@ -66,6 +66,12 @@ const ORACLE: Record<string, () => number> = {
   'hdd-5400rpm-half-rotation': () => 0.5 / si('hdd-5400rpm-spindle-frequency'),
   'frame-time-144hz': () => 1 / si('vesa-adaptivesync-min-max-refresh'),
   'frame-time-240hz': () => 1 / si('vesa-adaptivesync-display240-tier'),
+  // lot Q1 (2026-12-02): inputs are the figures printed by the cited sources.
+  'bio-ribosome-time-per-amino-acid': () => 1 / 20, // Cell Biology by the Numbers: about 20 aa/s
+  'nat-m2-tide-period': () => (360 / 28.984104) * 3600, // NOAA CO-OPS: M2 speed 28.984104 °/h
+  'trans-perseverance-earth-to-mars': () => (Date.UTC(2021, 1, 18) - Date.UTC(2020, 6, 30)) / 1000, // NASA: 30 Jul 2020 → 18 Feb 2021
+  'ind-boeing-737-interval-2026': () => 31_557_600 / 12 / 42, // Boeing: 42 aircraft per month; month = 1/12 Julian year
+  'geo-hundred-years-war-duration': () => (1453 - 1337) * 31_557_600, // Larousse: 1337 to 1453
 };
 
 const JY = 365.25 * 86_400;

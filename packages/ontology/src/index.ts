@@ -349,7 +349,9 @@ export interface InvariantInput {
 /** True if `text` contains `x` as a whole number token (not as part of a longer number such as 25 in 125 or 2.5). */
 function containsNumber(text: string, x: number): boolean {
   const lit = String(x).replace('.', '[.,]');
-  return new RegExp(`(^|[^0-9.,])${lit}(?![0-9]|[.,][0-9])`).test(text);
+  // Trailing zeros printed by the source are the same number ("33.0" for 33, "0.40" for 0.4).
+  const zeros = Number.isInteger(x) ? '(?:[.,]0+)?' : '0*';
+  return new RegExp(`(^|[^0-9.,])${lit}${zeros}(?![0-9]|[.,][0-9])`).test(text);
 }
 
 export function checkInvariants({ sources, phenomena, measurements }: InvariantInput): string[] {

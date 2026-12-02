@@ -1057,6 +1057,42 @@
     "src-insee-ip1417": {
       "language": "fr",
       "reason": "Source written in French: its title and quotes are marked as French in the page (review 2026-12-01, WCAG 3.1.2)."
+    },
+    "src-k-iisr-6-2025": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-drees-er1381": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-drees-er1334": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-santefr-conservation": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-sp-f10485": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-sp-f2258": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-sp-f2390": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-lnhb-tc99m": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
+    },
+    "src-k-larousse-cent-ans": {
+      "language": "fr",
+      "reason": "Source written in French: its title and quotes are marked as French in the page (WCAG 3.1.2)."
     }
   }
 }

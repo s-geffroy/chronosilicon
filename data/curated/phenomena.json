@@ -3680,6 +3680,406 @@
         "en": "Men's marathon world record"
       },
       "description": null
+    },
+    {
+      "id": "day-double-click-default-windows",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Délai maximal d'un double-clic (Windows, par défaut)",
+        "en": "Maximum double-click interval (Windows default)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-amber-light-urban-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée du feu orange en agglomération (France)",
+        "en": "Amber light duration in built-up areas (France)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-gp-consultation-france-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée moyenne d'une consultation chez un généraliste (France, 2025)",
+        "en": "Average GP consultation at the surgery (France, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-washing-eco-programme-cap-eu",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée maximale du programme eco 40-60 d'un lave-linge (UE)",
+        "en": "Maximum length of the eco 40-60 washing programme (EU)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-emergency-stay-median-france-2023",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée médiane d'un passage aux urgences (France, 2023)",
+        "en": "Median stay in an emergency department (France, 2023)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-leftovers-fridge-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Conserver des restes au réfrigérateur (recommandation)",
+        "en": "Keeping leftovers in the fridge (public guidance)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-online-withdrawal-period-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Délai de rétractation après un achat à distance (France)",
+        "en": "Withdrawal period after a distance purchase (France)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-paid-leave-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Congés payés annuels d'un salarié (France)",
+        "en": "Annual paid leave of an employee (France)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-probationary-licence-france",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée du permis probatoire (France)",
+        "en": "Probationary driving licence period (France)"
+      },
+      "description": null
+    },
+    {
+      "id": "day-working-life-eu-2025",
+      "domain": "everyday",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée attendue de la vie active (UE, 2025)",
+        "en": "Expected duration of working life (EU, 2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-qrs-duration-women",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée du complexe QRS (femmes en bonne santé)",
+        "en": "QRS complex duration (healthy women)"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-ankle-to-cortex-latency",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Trajet d'un influx nerveux de la cheville au cerveau",
+        "en": "Nerve signal from the ankle to the brain"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-muscle-twitch-contraction",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Contraction d'un muscle de la jambe après une stimulation",
+        "en": "Lower-leg muscle twitch contraction time"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-gastric-half-emptying-solid",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Demi-vidange de l'estomac après un repas solide",
+        "en": "Gastric half-emptying time after a solid meal"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-gut-epithelium-renewal",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Renouvellement de la paroi de l'intestin",
+        "en": "Renewal of the gut lining"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-menstrual-cycle-length",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée moyenne d'un cycle menstruel",
+        "en": "Average menstrual cycle length"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-bone-remodelling-cycle",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Cycle de remodelage d'un site osseux",
+        "en": "Bone remodelling cycle at one site"
+      },
+      "description": null
+    },
+    {
+      "id": "physio-fat-cell-half-replacement",
+      "domain": "human",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Renouvellement de la moitié des cellules graisseuses",
+        "en": "Half of the body's fat cells replaced"
+      },
+      "description": null
+    },
+    {
+      "id": "cog-face-n170-latency",
+      "domain": "cognition",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Le cerveau distingue un visage (onde N170)",
+        "en": "The brain singles out a face (N170 wave)"
+      },
+      "description": null
+    },
+    {
+      "id": "cog-p300-auditory-latency",
+      "domain": "cognition",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Le cerveau remarque un son inattendu (onde P300)",
+        "en": "The brain notices an unexpected sound (P300 wave)"
+      },
+      "description": null
+    },
+    {
+      "id": "cog-rapid-animal-categorisation",
+      "domain": "cognition",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Repérer un animal dans une photo",
+        "en": "Spotting an animal in a photo"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-villin-headpiece-folding",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Repliement d'une petite protéine très rapide (villine)",
+        "en": "Folding of a very fast small protein (villin)"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-ribosome-time-per-amino-acid",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Un ribosome ajoute un acide aminé",
+        "en": "A ribosome adds one amino acid"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-ecoli-mrna-half-life",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de vie d'un ARN messager bactérien",
+        "en": "Lifetime of a bacterial messenger RNA"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-phage-t4-latent-period",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Un virus de bactérie se multiplie (phage T4)",
+        "en": "A bacterial virus multiplies (phage T4)"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-ecoli-genome-copy-time",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Copier le génome d'une bactérie (E. coli)",
+        "en": "Copying a bacterium's genome (E. coli)"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-hela-cell-cycle",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Cycle de division d'une cellule humaine en culture (HeLa)",
+        "en": "Division cycle of a cultured human cell (HeLa)"
+      },
+      "description": null
+    },
+    {
+      "id": "bio-arabidopsis-seed-to-seed",
+      "domain": "biology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "D'une graine à de nouvelles graines (arabette)",
+        "en": "From seed to new seeds (thale cress)"
+      },
+      "description": null
+    },
+    {
+      "id": "chem-protein-diffusion-across-ecoli",
+      "domain": "chemistry",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Une protéine traverse une bactérie par diffusion",
+        "en": "A protein diffuses across a bacterium"
+      },
+      "description": null
+    },
+    {
+      "id": "chem-methane-atmospheric-lifetime",
+      "domain": "chemistry",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de vie du méthane dans l'atmosphère",
+        "en": "Lifetime of methane in the atmosphere"
+      },
+      "description": null
+    },
+    {
+      "id": "nat-atmospheric-water-residence",
+      "domain": "nature",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Séjour moyen de l'eau dans l'atmosphère",
+        "en": "Average stay of water in the atmosphere"
+      },
+      "description": null
+    },
+    {
+      "id": "nat-m2-tide-period",
+      "domain": "nature",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Période de la marée lunaire principale (M2)",
+        "en": "Period of the main lunar tide (M2)"
+      },
+      "description": null
+    },
+    {
+      "id": "raft-election-timeout-example",
+      "domain": "distributed",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Délai d'élection d'un chef (algorithme Raft, exemple)",
+        "en": "Leader election timeout (Raft algorithm, example)"
+      },
+      "description": null
+    },
+    {
+      "id": "tcp-keepalive-default-minimum",
+      "domain": "network",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Délai avant une sonde de maintien TCP (par défaut)",
+        "en": "Default TCP keep-alive interval"
+      },
+      "description": null
+    },
+    {
+      "id": "letsencrypt-certificate-validity-2025",
+      "domain": "network",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Validité d'un certificat web Let's Encrypt (2025)",
+        "en": "Validity of a Let's Encrypt web certificate (2025)"
+      },
+      "description": null
+    },
+    {
+      "id": "phys-technetium-99m-half-life",
+      "domain": "physics",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Demi-vie du technétium 99m (imagerie médicale)",
+        "en": "Half-life of technetium-99m (medical imaging)"
+      },
+      "description": null
+    },
+    {
+      "id": "trans-perseverance-earth-to-mars",
+      "domain": "transport",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Voyage de Perseverance de la Terre à Mars",
+        "en": "Perseverance's trip from Earth to Mars"
+      },
+      "description": null
+    },
+    {
+      "id": "ind-boeing-737-interval-2026",
+      "domain": "industry",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Un Boeing 737 sort de l'usine toutes les…",
+        "en": "One Boeing 737 leaves the factory every…"
+      },
+      "description": null
+    },
+    {
+      "id": "geo-hundred-years-war-duration",
+      "domain": "geology",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Durée de la guerre de Cent Ans",
+        "en": "Duration of the Hundred Years' War"
+      },
+      "description": null
+    },
+    {
+      "id": "astro-mercury-orbital-period",
+      "domain": "astronomy",
+      "quantityKind": "duration",
+      "label": {
+        "fr": "Une année sur Mercure (révolution sidérale)",
+        "en": "A year on Mercury (sidereal orbit)"
+      },
+      "description": null
     }
   ]
 }
