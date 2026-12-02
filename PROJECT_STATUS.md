@@ -1,12 +1,19 @@
 # PROJECT_STATUS — CHRONOSILICON
 
-Mise à jour : 2026-12-01. Référence canonique : GitHub `s-geffroy/chronosilicon`. Directive en vigueur : R1 = C (ADR-0012), directives R1 v2.0 et v2.1 (`docs/directives/`). Les états antérieurs (portes, audits, remédiations) sont dans `docs/archives/PROJECT_STATUS_2026-11-27_avant-R1.md`.
+Mise à jour : 2026-12-02. Référence canonique : GitHub `s-geffroy/chronosilicon`. Directive en vigueur : R1 = C (ADR-0012), directives R1 v2.0 et v2.1 (`docs/directives/`). Les états antérieurs (portes, audits, remédiations) sont dans `docs/archives/PROJECT_STATUS_2026-11-27_avant-R1.md`.
 
 ## En ligne
 
 - **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`64167b9`**.
   - Ce commit contient les espaces redessinés dans chaque style (ADR-0013, amendement) ; l'utilisateur l'a publié le 2026-12-01.
   - Run Pages 46669446102 en succès. `version.json` égal à `64167b9`, vérifié pendant la revue du 2026-12-01.
+
+## Lot Q1 : 40 valeurs (branche `lot-q1-40`, à publier après `revue-corrections`)
+
+- **Décision** : répartition Q1 validée par l'utilisateur le 2026-12-02 (Share Memory, dossier Communications du projet), selon les priorités R1 v2.1.
+- **Données** : `data/raw/m00-2026-12-02-R1-K_lot_q1.json` et `verify-2026-12-02-R1-K.json`, 40 sources ; 16 candidats écartés, motivés dans `excluded`.
+- **Corpus** : 395 valeurs publiées. Étiquettes d'univers (un phénomène peut en avoir plusieurs) : informatique 218, vie quotidienne 39, physiologie 36, biologie 32, astronomie 30, histoire et géologie 25, nature 18, transports 18, physique 17, cognition 16, chimie 12, industrie 9.
+- **Limites** : six des dix valeurs de vie quotidienne sont réglementaires ou des recommandations ; les descriptions courtes des phénomènes restent vides (champ `description` non alimenté par la curation).
 
 ## Revue du 2026-12-01 et corrections (branche `revue-corrections`, à publier)
 

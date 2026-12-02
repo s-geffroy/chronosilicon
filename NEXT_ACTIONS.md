@@ -1,6 +1,6 @@
 # NEXT_ACTIONS — CHRONOSILICON
 
-Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mise à jour le 2026-12-01, après la revue `docs/revue-2026-12-01.md` et ses corrections (branche `revue-corrections`).
+Backlog court, classé par valeur pédagogique (directive R1 v2.0 §6, v2.1). Mise à jour le 2026-12-02, après la revue `docs/revue-2026-12-01.md`, ses corrections (branche `revue-corrections`) et le lot Q1 (branche `lot-q1-40`).
 
 Archives des versions précédentes de ce backlog :
 - `docs/archives/NEXT_ACTIONS_2026-11-27_avant-R1.md` ;
@@ -8,7 +8,7 @@ Archives des versions précédentes de ce backlog :
 
 ## Publication
 
-1. **Publier `revue-corrections`.** Faire avancer `main` en fast-forward une fois la CI verte. La session de l'agent ne peut pas pousser sur `main` : la commande revient à l'utilisateur. Le job `verify` de `pages.yml` contrôle ensuite la version servie (voir `RUNBOOK.md`).
+1. **Publier `revue-corrections`, puis `lot-q1-40`.** Faire avancer `main` en fast-forward une fois la CI verte ; `lot-q1-40` part de `revue-corrections`, une seule avance suffit. La session de l'agent ne peut pas pousser sur `main` : la commande revient à l'utilisateur. Le job `verify` de `pages.yml` contrôle ensuite la version servie (voir `RUNBOOK.md`).
 2. **Décisions qui reviennent au propriétaire** (ADR-0014) :
    - protéger `main` ;
    - activer le signalement privé de vulnérabilités ;
@@ -18,12 +18,7 @@ Archives des versions précédentes de ce backlog :
 
 ## Contenu
 
-3. **Enrichir les univers peu remplis**, par lots équilibrés et sourcés :
-   - priorité 1 : vie quotidienne, physiologie, biologie ;
-   - priorité 2 : cognition, nature, chimie ;
-   - priorité 3 : transports, industrie, histoire et géologie.
-
-   Puissances de dix encore vides : 10⁻¹⁸ et quelques décennies du temps profond. Chem Rev 2026 (liaisons hydrogène de l'eau) reste inaccessible.
+3. **Enrichir les univers peu remplis**, par lots équilibrés et sourcés. Le lot Q1 (40 valeurs, 2026-12-02) a suivi la répartition validée ; prochaines cibles : industrie (9), chimie (12), cognition (16), plus de mesures en vie quotidienne (aujourd'hui surtout des durées réglementaires). Réserve de candidats déjà sourcés : `excluded` de `data/raw/m00-2026-12-02-R1-K_lot_q1.json`. Puissance de dix encore vide : 10⁻¹⁸ s.
 4. **Descriptions courtes des phénomènes** (`description`, nul aujourd'hui). Le glossaire de la fiche couvre les termes techniques récurrents ; une phrase par phénomène, écrite et relue, irait plus loin.
 5. **Suivre les records**, qui évoluent vite : impulsion attoseconde, plus anciens fossiles, record du marathon. La revue du 2026-12-01 en a mis trois à jour.
 6. **Plus vieilles traces de vie.** Citer une source primaire sur la formation de Dresser (par exemple Djokic et al. 2017) en plus de Nutman et al. 2016.
@@ -37,7 +32,7 @@ Archives des versions précédentes de ce backlog :
 
 ## Maintenance
 
-11. **typescript-eslint.** À partir du 2026-12-07, et avant le 2027-01-31 : passer à la version 8.74.0 ou plus, puis retirer l'exception GHSA-g3hv-75wg-m249.
+11. **typescript-eslint.** À partir du 2026-12-07, et avant le 2027-01-31 : passer à la version 8.74.0 ou plus, puis retirer les exceptions GHSA-g3hv-75wg-m249 et GHSA-c859-jr93-m5j4 (même chemin, ajoutée le 2026-12-02).
 12. **cross-spawn.** Après le 2026-12-12 : revoir l'override `cross-spawn` 7.1.2 (voir `SECURITY.md`).
 13. **Droits (questions ouvertes, décision de l'utilisateur)** :
     - une revue humaine de PUB-1 ;

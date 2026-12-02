@@ -20,7 +20,8 @@ const withException = (patch: Record<string, unknown>) => ({ ...exceptions, exce
 
 describe('audit gate: positive case', () => {
   it('the real report is covered by the exact exception, with no warning', () => {
-    const r = run(ALL);
+    // The 2026-11-27 capture predates GHSA-c859-jr93-m5j4: only the exception it can match is passed.
+    const r = run(ALL, PROD, { ...exceptions, exceptions: exceptions.exceptions.filter((x) => x.advisory === 'GHSA-g3hv-75wg-m249') });
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([]);
     expect(r.advisories).toEqual(['GHSA-g3hv-75wg-m249']);
@@ -64,7 +65,10 @@ describe('audit gate: hygiene', () => {
     expect(r.errors).toEqual([]);
     expect(r.warnings.join()).toMatch(/matches no current advisory/);
   });
-  it('the committed exception expires on 2027-01-31 and is not longer than 92 days', () => {
-    expect(exceptions.exceptions.map((x) => [x.advisory, x.decidedAt, x.expires])).toEqual([['GHSA-g3hv-75wg-m249', '2026-11-27', '2027-01-31']]);
+  it('the committed exceptions expire on 2027-01-31 and are not longer than 92 days', () => {
+    expect(exceptions.exceptions.map((x) => [x.advisory, x.decidedAt, x.expires])).toEqual([
+      ['GHSA-g3hv-75wg-m249', '2026-11-27', '2027-01-31'],
+      ['GHSA-c859-jr93-m5j4', '2026-12-02', '2027-01-31'],
+    ]);
   });
 });

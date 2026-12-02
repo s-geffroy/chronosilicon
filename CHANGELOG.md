@@ -4,6 +4,25 @@ Format inspiré de Keep a Changelog. Versionnement sémantique (ADR-0014) : appl
 
 *English summary of 0.2.0: pre-release review fixes. Every number is shown exactly as published (no rounding of constants, no "E" notation), with the meaning of each range. Estimated values and one-sided limits are drawn distinctly, with contrast of at least 3:1 in all styles. The page is keyboard and screen-reader friendly, lighter and faster on mobile, has indexable static pages and a sitemap, and serves open data (CC0 JSON/CSV). Updated records: an 18-attosecond pulse (2026), the oldest Homo erectus cranium, and the ratified marathon world record. Safety nets were added: a curation drift check, a corpus schema, a fail-closed publication policy, a CSP, a post-deploy check and a secret scan.*
 
+## [Non publié] — Lot Q1 : 40 valeurs (branche `lot-q1-40`, depuis `revue-corrections`)
+
+### Ajouté
+- 40 valeurs sourcées selon la décision Q1 de l'utilisateur (2026-12-02, Share Memory), qui applique les priorités de la directive R1 v2.1 :
+  - vie quotidienne (10) : double-clic, feu orange, consultation chez un généraliste, passage aux urgences, programme eco d'un lave-linge, restes au réfrigérateur, délai de rétractation, congés payés, permis probatoire, durée de la vie active dans l'UE ;
+  - physiologie (8) : complexe QRS, influx de la cheville au cerveau, secousse musculaire, vidange de l'estomac, paroi intestinale, cycle menstruel, remodelage osseux, cellules graisseuses ;
+  - cognition (3) : ondes N170 et P300, catégorisation visuelle rapide ;
+  - biologie (7) : repliement de la villine, ribosome, ARN messager, phage T4, copie du génome d'E. coli, cycle cellulaire HeLa, Arabidopsis ;
+  - chimie, nature (2 chacune) : diffusion d'une protéine, méthane atmosphérique ; séjour de l'eau dans l'atmosphère, marée M2 ;
+  - informatique (3) : délai d'élection Raft, maintien TCP, certificats Let's Encrypt ;
+  - physique, transports, industrie, histoire, astronomie (1 chacune) : technétium 99m, Perseverance, Boeing 737, guerre de Cent Ans, révolution de Mercure.
+- Chaque citation a été relocalisée dans la source consultée le 2026-12-02 ; 5 valeurs calculées ont leur oracle.
+
+### Sécurité
+- Nouvel avis GHSA-c859-jr93-m5j4 (minimatch, outil de développement seulement) : exception datée et motivée jusqu'au 2027-01-31, levée avec la mise à jour de typescript-eslint prévue le 2026-12-07.
+
+### Corrigé
+- Le contrôle « la citation contient la dispersion » accepte les zéros finaux imprimés par la source (33.0 pour 33).
+
 ## [0.2.0] — Non publié — Corrections de la revue du 2026-12-01 (branche `revue-corrections`)
 
 ### Ajouté

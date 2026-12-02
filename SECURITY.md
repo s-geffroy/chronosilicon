@@ -19,7 +19,7 @@ Ouvrir une *issue* GitHub sans détail exploitable et demander un canal privé, 
   - sur tout paquet atteint par un chemin transitif absent de `paths` ;
   - sur un rapport `npm audit` au format inattendu, une référence `via` sans cible, ou une exception mal formée.
 
-  Une exception qui ne correspond plus à rien est signalée (avertissement), pour être retirée. **Aucun renouvellement automatique.** Exception en vigueur : GHSA-g3hv-75wg-m249 (minimatch, via ESLint), jusqu'au **2027-01-31**. À cette date, il faut mettre à jour les dépendances ou décider d'une nouvelle exception motivée.
+  Une exception qui ne correspond plus à rien est signalée (avertissement), pour être retirée. **Aucun renouvellement automatique.** Exceptions en vigueur : GHSA-g3hv-75wg-m249 et GHSA-c859-jr93-m5j4 (minimatch, via typescript-eslint), jusqu'au **2027-01-31**. À cette date, il faut mettre à jour les dépendances ou décider d'une nouvelle exception motivée.
 - **Rejeu hors ligne** : `npm run audit:gate -- --all A.json --prod P.json [--today AAAA-MM-JJ]` applique la porte à des rapports enregistrés (tests `tests/audit-gate.test.ts`, fixtures `tests/fixtures/npm-audit/`).
 - **SBOM** : `npm run sbom` produit un inventaire CycloneDX 1.5 des dépendances. La CI l'écrit et en affiche le nombre de composants. Une copie datée accompagne chaque dossier de remédiation.
 - **Épinglage** : versions exactes dans `package.json` et `package-lock.json` (intégrité SHA-512), image Playwright épinglée par digest, actions GitHub épinglées par SHA de commit.
