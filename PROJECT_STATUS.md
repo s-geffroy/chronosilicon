@@ -4,18 +4,18 @@ Mise à jour : 2026-12-02. Référence canonique : GitHub `s-geffroy/chronosilic
 
 ## En ligne
 
-- **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`64167b9`**.
-  - Ce commit contient les espaces redessinés dans chaque style (ADR-0013, amendement) ; l'utilisateur l'a publié le 2026-12-01.
-  - Run Pages 46669446102 en succès. `version.json` égal à `64167b9`, vérifié pendant la revue du 2026-12-01.
+- **Site** : https://s-geffroy.github.io/chronosilicon/ sert **`4fc83ee`** (application 0.2.0, corpus 0.4.0+5648ab6d49cd), publié par l'utilisateur le 2026-12-02 en avance rapide de `main` depuis `64167b9`. Il contient les corrections de la revue du 2026-12-01 et le lot Q1.
+  - Run Pages 46864125198 en succès (build, deploy, verify) ; CI 46864125132 en succès.
+  - Vérifié le 2026-12-02 : `version.json` égal à `4fc83ee` ; HTTP 200 sur l'accueil, `fr/timeline/`, `en/timeline/`, `data/corpus.json` (395 valeurs), `data/corpus.csv`, `sitemap.xml` et `og-image.png` ; une valeur du lot (marée M2) trouvée par la recherche dans le navigateur, sans erreur ni avertissement dans la console.
 
-## Lot Q1 : 40 valeurs (branche `lot-q1-40`, à publier après `revue-corrections`)
+## Lot Q1 : 40 valeurs (branche `lot-q1-40`, publié le 2026-12-02)
 
 - **Décision** : répartition Q1 validée par l'utilisateur le 2026-12-02 (Share Memory, dossier Communications du projet), selon les priorités R1 v2.1.
 - **Données** : `data/raw/m00-2026-12-02-R1-K_lot_q1.json` et `verify-2026-12-02-R1-K.json`, 40 sources ; 16 candidats écartés, motivés dans `excluded`.
 - **Corpus** : 395 valeurs publiées. Étiquettes d'univers (un phénomène peut en avoir plusieurs) : informatique 218, vie quotidienne 39, physiologie 36, biologie 32, astronomie 30, histoire et géologie 25, nature 18, transports 18, physique 17, cognition 16, chimie 12, industrie 9.
 - **Limites** : six des dix valeurs de vie quotidienne sont réglementaires ou des recommandations ; les descriptions courtes des phénomènes restent vides (champ `description` non alimenté par la curation).
 
-## Revue du 2026-12-01 et corrections (branche `revue-corrections`, à publier)
+## Revue du 2026-12-01 et corrections (branche `revue-corrections`, publiée le 2026-12-02)
 
 - **Revue** : `docs/revue-2026-12-01.md`, conduite par 12 agents, avant la diffusion publique.
 - **Corrections** : faites en lots sur `revue-corrections`, chaque lot poussé et validé par la CI. Décisions dans l'ADR-0014.

@@ -8,12 +8,12 @@ Archives des versions précédentes de ce backlog :
 
 ## Publication
 
-1. **Publier `revue-corrections`, puis `lot-q1-40`.** Faire avancer `main` en fast-forward une fois la CI verte ; `lot-q1-40` part de `revue-corrections`, une seule avance suffit. La session de l'agent ne peut pas pousser sur `main` : la commande revient à l'utilisateur. Le job `verify` de `pages.yml` contrôle ensuite la version servie (voir `RUNBOOK.md`).
+1. **Publication faite** le 2026-12-02 (`main` = `4fc83ee`, revue et lot Q1). Prochaine proposition de ChatGPT (`20261202T104044Z_chatgpt_reponse-Q1.md`, Share Memory) : descriptions bilingues des phénomènes, puis un lot centré sur des durées quotidiennes observées, l'industrie et la chimie ; décision de l'utilisateur attendue.
 2. **Décisions qui reviennent au propriétaire** (ADR-0014) :
    - protéger `main` ;
    - activer le signalement privé de vulnérabilités ;
    - supprimer les branches anciennes (`develop` et branches de lots) ;
-   - poser le tag `v0.2.0` ;
+   - poser le tag `v0.2.0` (sur `4fc83ee`) ;
    - choisir le nom définitif et un domaine propre.
 
 ## Contenu
