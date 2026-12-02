@@ -23,6 +23,7 @@ export const P = {
   textDecisions: 'data/publication/text-decisions.json',
   universes: 'data/editorial/universes.json',
   ranges: 'data/editorial/ranges.json',
+  descriptions: 'data/editorial/descriptions.json',
 } as const;
 
 export const sha256 = (buf: Buffer | string) => createHash('sha256').update(buf).digest('hex');
@@ -86,8 +87,9 @@ export function runPipeline(): PipelineResult {
   const td = load<{ decisions: TextDecision[] }>(P.textDecisions, 'text-decisions.schema.json');
   const un = load<{ overrides: Record<string, Universe[]> }>(P.universes, 'universes.schema.json');
   const rg = load<{ ranges: Record<string, { rangeKind: RangeKind; centralKind: CentralKind }> }>(P.ranges, 'ranges.schema.json');
+  const ds = load<{ descriptions: Record<string, { fr: string; en: string }> }>(P.descriptions, 'descriptions.schema.json');
   errors.push(...checkRawManifest());
-  if (!s || !ph || !ms || !gr || !ob || !sc || !td || !un || !rg) return { errors, corpus: null, stats: {} };
+  if (!s || !ph || !ms || !gr || !ob || !sc || !td || !un || !rg || !ds) return { errors, corpus: null, stats: {} };
   errors.push(...checkInvariants({ sources: s.sources, phenomena: ph.phenomena, measurements: ms.measurements }));
   if (errors.length) return { errors, corpus: null, stats: {} };
 
@@ -111,11 +113,15 @@ export function runPipeline(): PipelineResult {
   const usedPh = new Set(qualified.map((m) => m.phenomenonId));
   const usedSrc = new Set(qualified.flatMap((m) => m.sourceIds));
   const inputs: Record<string, string> = {};
-  for (const rel of [P.sources, P.phenomena, P.measurements, P.groups, P.observers, P.scenarios, P.textDecisions, P.universes, P.ranges]) inputs[rel] = sha256(read(rel));
+  for (const rel of [P.sources, P.phenomena, P.measurements, P.groups, P.observers, P.scenarios, P.textDecisions, P.universes, P.ranges, P.descriptions]) inputs[rel] = sha256(read(rel));
   // Editorial projection (directive R1 v2.1): universes per phenomenon, main first.
   const proj = un.overrides;
   for (const id of Object.keys(proj)) {
     if (!ph.phenomena.some((p) => p.id === id)) errors.push(`${P.universes}: unknown phenomenon ${id}`);
+  }
+  // Short descriptions (editorial, 2026-12-02): only for known phenomena; checked by PUB-1 like every published text.
+  for (const id of Object.keys(ds.descriptions)) {
+    if (!ph.phenomena.some((p) => p.id === id)) errors.push(`${P.descriptions}: unknown phenomenon ${id}`);
   }
   if (errors.length) return { errors, corpus: null, stats: {} };
   // Every published value with a bound says what the range and the central value are (review 2026-12-01).
@@ -139,7 +145,7 @@ export function runPipeline(): PipelineResult {
     measurements: normalized,
     sources: s.sources.filter((x) => usedSrc.has(x.id)),
     groups: gr.groups,
-    phenomena: ph.phenomena.filter((p) => usedPh.has(p.id)).map((p) => ({ ...p, universes: universesOf(p.domain, proj[p.id]) })),
+    phenomena: ph.phenomena.filter((p) => usedPh.has(p.id)).map((p) => ({ ...p, description: ds.descriptions[p.id] ?? p.description, universes: universesOf(p.domain, proj[p.id]) })),
     observers: resolveObservers(ob.observers, normalized),
     scenarios: sc.scenarios,
     withheld: notQualified.map((m) => ({

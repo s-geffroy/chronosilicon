@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "corpusVersion": "0.4.0+5648ab6d49cd",
+  "corpusVersion": "0.4.0+caeae7f3ae9c",
   "inputs": {
     "data/sources/sources.json": "7b6cba8040196bce96e8adfae332ef916f6c2cde49d22b9e36b1423d708e46a6",
     "data/curated/phenomena.json": "60b60f950205a95ed212709856d8a343feab08ed0b9d0276475f4d29e0203cc3",
@@ -10,7 +10,8 @@
     "data/curated/scenarios.json": "c922b1ea2e636abf6eddcc895126dcebb879f675478a61a7406101a603f2b0de",
     "data/publication/text-decisions.json": "2e7970ba31de473fbdd2e78478e70fcf1937cc66da92bbdff590ee6522d70cc6",
     "data/editorial/universes.json": "f26223cd83855b98bd1e5a2172c9558bc21eebc5ce2345985fed6dc363d0bd72",
-    "data/editorial/ranges.json": "16d90d3e807b933fba85752b39c28dca96d41b05f00478c97b519a458c9efaee"
+    "data/editorial/ranges.json": "16d90d3e807b933fba85752b39c28dca96d41b05f00478c97b519a458c9efaee",
+    "data/editorial/descriptions.json": "ad2789e568b108f675d09d71573d99f38cdd3c74090c6944e56fa9e44e001322"
   },
   "phenomena": [
     {
@@ -34,7 +35,10 @@
         "fr": "Une période du rayonnement de référence du césium 133",
         "en": "One period of the caesium-133 reference radiation"
       },
-      "description": null,
+      "description": {
+        "fr": "La seconde est définie en comptant les oscillations d'une lumière émise par l'atome de césium 133. Une seule de ces oscillations est l'une des durées les mieux connues de l'atlas, puisqu'elle découle directement de la définition.",
+        "en": "The second is defined by counting the oscillations of radiation emitted by the caesium-133 atom. One of those oscillations is among the best-known durations in the atlas, since it follows directly from the definition."
+      },
       "universes": [
         "physics"
       ]
@@ -112,7 +116,10 @@
         "fr": "Temps-lumière Terre-Lune, aller simple (demi-grand axe)",
         "en": "Earth-Moon one-way light time (semimajor axis)"
       },
-      "description": null,
+      "description": {
+        "fr": "Temps que met la lumière, ou un signal radio, pour aller de la Terre à la Lune. Les astronautes d'Apollo entendaient donc chaque réponse avec un léger retard.",
+        "en": "Time for light, or a radio signal, to travel from the Earth to the Moon. The Apollo astronauts therefore heard every reply with a slight delay."
+      },
       "universes": [
         "astronomy"
       ]
@@ -151,7 +158,10 @@
         "fr": "Temps-lumière Terre-Mars, aller simple, à la distance minimale",
         "en": "Earth-Mars one-way light time at minimum distance"
       },
-      "description": null,
+      "description": {
+        "fr": "Même quand Mars est au plus près, un signal met plusieurs minutes à l'atteindre. Les robots martiens ne peuvent donc pas être pilotés en direct depuis la Terre.",
+        "en": "Even when Mars is at its closest, a signal takes several minutes to reach it. Rovers on Mars therefore cannot be driven live from Earth."
+      },
       "universes": [
         "astronomy"
       ]
@@ -400,7 +410,10 @@
         "fr": "RTT médian Azure East US vers West Europe (transatlantique)",
         "en": "Median RTT Azure East US to West Europe (transatlantic)"
       },
-      "description": null,
+      "description": {
+        "fr": "Un aller-retour réseau (RTT) mesure le temps pour qu'un message traverse l'Atlantique et que la réponse revienne. La vitesse de la lumière dans la fibre en fixe la limite basse.",
+        "en": "A network round trip (RTT) is the time for a message to cross the Atlantic and for the reply to come back. The speed of light in optical fibre sets its lower limit."
+      },
       "universes": [
         "computing"
       ]
@@ -426,7 +439,10 @@
         "fr": "RTT médian Azure West Europe vers France Central",
         "en": "Median RTT Azure West Europe to France Central"
       },
-      "description": null,
+      "description": {
+        "fr": "Aller-retour réseau entre deux centres de données européens proches. La comparaison avec la traversée de l'Atlantique montre que la distance pèse plus que tout le reste.",
+        "en": "Network round trip between two nearby European data centres. Compared with the transatlantic trip, it shows that distance matters more than anything else."
+      },
       "universes": [
         "computing"
       ]
@@ -452,7 +468,10 @@
         "fr": "Temps de réaction simple visuel (moyenne, corrigée des délais matériels)",
         "en": "Simple visual reaction time (mean, hardware-corrected)"
       },
-      "description": null,
+      "description": {
+        "fr": "Le temps de réaction simple va de l'apparition d'un signal visuel à la réponse de la main, sans choix à faire. Il additionne la perception, la décision et l'ordre envoyé aux muscles.",
+        "en": "Simple reaction time runs from the appearance of a visual signal to the hand's response, with no choice to make. It adds up perception, decision and the command sent to the muscles."
+      },
       "universes": [
         "cognition",
         "physiology"
@@ -480,7 +499,10 @@
         "fr": "Durée d'un clignement volontaire des yeux",
         "en": "Duration of a voluntary eye blink"
       },
-      "description": null,
+      "description": {
+        "fr": "Un clignement volontaire ferme puis rouvre la paupière. Assez bref pour passer presque inaperçu, il dure pourtant des milliards de cycles de processeur.",
+        "en": "A voluntary blink closes and reopens the eyelid. Brief enough to go almost unnoticed, it still lasts billions of processor cycles."
+      },
       "universes": [
         "physiology",
         "everyday"
@@ -681,7 +703,10 @@
         "fr": "Latence approximative de la DRAM locale, Intel Xeon 5500 (Nehalem)",
         "en": "Approximate local DRAM latency, Intel Xeon 5500 (Nehalem)"
       },
-      "description": null,
+      "description": {
+        "fr": "Quand une donnée n'est dans aucun cache, le processeur doit aller la chercher dans la mémoire vive (DRAM). Ce trajet est des centaines de fois plus long qu'un cycle : c'est pourquoi les caches existent.",
+        "en": "When a piece of data is in no cache, the processor has to fetch it from main memory (DRAM). That trip takes hundreds of times longer than a cycle, which is why caches exist."
+      },
       "universes": [
         "computing"
       ]
@@ -785,7 +810,10 @@
         "fr": "Latence load-to-use entière du cache L1D, AMD Zen 5",
         "en": "L1D integer load-to-use latency, AMD Zen 5"
       },
-      "description": null,
+      "description": {
+        "fr": "Le cache L1 est la mémoire la plus proche du cœur d'un processeur. Cette latence compte les cycles entre la demande d'une donnée et le moment où le calcul peut l'utiliser, quand la donnée s'y trouve déjà.",
+        "en": "The L1 cache is the memory closest to a processor core. This latency counts the cycles between asking for a piece of data and being able to compute with it, when the data is already there."
+      },
       "universes": [
         "computing"
       ]
@@ -1058,7 +1086,10 @@
         "fr": "Période du tick d'horloge à HZ=1000",
         "en": "Scheduler tick period at HZ=1000"
       },
-      "description": null,
+      "description": {
+        "fr": "Le noyau Linux reçoit une interruption d'horloge régulière, appelée tick, qui lui permet de compter le temps et de partager le processeur entre les programmes. Cette valeur correspond au réglage courant des postes de travail.",
+        "en": "The Linux kernel receives a regular timer interrupt, the tick, which lets it keep time and share the processor between programs. This value matches the usual desktop setting."
+      },
       "universes": [
         "computing"
       ]
@@ -1409,7 +1440,10 @@
         "fr": "Durée d'une image à 60 Hz",
         "en": "Frame duration at 60 Hz"
       },
-      "description": null,
+      "description": {
+        "fr": "Un écran à 60 Hz affiche une nouvelle image à intervalle régulier. Pour qu'une animation reste fluide, le logiciel doit préparer chaque image dans ce délai.",
+        "en": "A 60 Hz screen shows a new image at a regular interval. For an animation to stay smooth, software has to get each image ready within that time."
+      },
       "universes": [
         "computing"
       ]
@@ -1643,7 +1677,10 @@
         "fr": "Durée d'un tour complet à 7 200 tr/min",
         "en": "One full revolution at 7,200 RPM"
       },
-      "description": null,
+      "description": {
+        "fr": "Sur un disque dur, la tête de lecture attend que la bonne zone du plateau passe sous elle. Dans le pire cas, il faut attendre un tour complet : une éternité à l'échelle d'un processeur.",
+        "en": "On a hard disk, the read head waits for the right part of the platter to pass beneath it. In the worst case it waits a full revolution, an eternity on a processor's scale."
+      },
       "universes": [
         "computing"
       ]
@@ -3132,7 +3169,10 @@
         "fr": "Temps de Planck",
         "en": "Planck time"
       },
-      "description": null,
+      "description": {
+        "fr": "Le temps de Planck est une unité construite à partir de constantes fondamentales, pas un événement observé. En dessous, la physique actuelle ne sait plus décrire le temps : c'est la frontière de ce que les théories peuvent dire.",
+        "en": "The Planck time is a unit built from fundamental constants, not an observed event. Below it, current physics can no longer describe time: it marks the edge of what our theories can say."
+      },
       "universes": [
         "physics"
       ]
@@ -3171,7 +3211,10 @@
         "fr": "Demi-vie du carbone 14",
         "en": "Carbon-14 half-life"
       },
-      "description": null,
+      "description": {
+        "fr": "Le carbone 14 se désintègre à un rythme régulier : après une demi-vie, il en reste la moitié. En mesurant ce qui reste dans un os ou un bois ancien, on date des restes jusqu'à quelques dizaines de millénaires.",
+        "en": "Carbon-14 decays at a steady pace: after one half-life, half of it is left. Measuring what remains in old bone or wood dates remains back to a few tens of thousands of years."
+      },
       "universes": [
         "physics",
         "history-geology"
@@ -3198,7 +3241,10 @@
         "fr": "Jour sidéral terrestre (rotation par rapport aux étoiles)",
         "en": "Earth sidereal day (rotation relative to the stars)"
       },
-      "description": null,
+      "description": {
+        "fr": "Le jour sidéral est le temps que met la Terre pour faire un tour sur elle-même par rapport aux étoiles lointaines. Il est un peu plus court que le jour solaire, car la Terre avance aussi sur son orbite.",
+        "en": "The sidereal day is the time Earth takes to turn once relative to distant stars. It is slightly shorter than the solar day, because Earth also moves along its orbit."
+      },
       "universes": [
         "astronomy"
       ]
@@ -3278,7 +3324,10 @@
         "fr": "Âge de la Terre",
         "en": "Age of the Earth"
       },
-      "description": null,
+      "description": {
+        "fr": "Âge de la Terre et des autres corps solides du système solaire, obtenu en mesurant la désintégration de l'uranium en plomb dans les roches les plus anciennes et dans les météorites.",
+        "en": "Age of the Earth and of the other solid bodies of the Solar System, found by measuring how uranium has decayed into lead in the oldest rocks and in meteorites."
+      },
       "universes": [
         "history-geology",
         "astronomy"
@@ -3292,7 +3341,10 @@
         "fr": "Âge de l'Univers",
         "en": "Age of the Universe"
       },
-      "description": null,
+      "description": {
+        "fr": "Temps écoulé depuis le Big Bang, déduit de la plus ancienne lumière observable, le fond diffus cosmologique, et d'un modèle de l'évolution de l'Univers. C'est la plus longue durée de l'atlas.",
+        "en": "Time since the Big Bang, inferred from the oldest light we can observe, the cosmic microwave background, and from a model of how the Universe evolves. It is the longest duration in the atlas."
+      },
       "universes": [
         "astronomy"
       ]
@@ -3305,7 +3357,10 @@
         "fr": "Délai de transmission d'une synapse rapide",
         "en": "Delay across a fast synapse"
       },
-      "description": null,
+      "description": {
+        "fr": "Entre deux neurones, le signal électrique devient chimique : des molécules traversent un espace minuscule, la synapse, avant de déclencher une réponse. Ce relais ajoute un court délai à chaque étape d'un circuit nerveux.",
+        "en": "Between two neurons, the electrical signal turns chemical: molecules cross a tiny gap, the synapse, before triggering a response. This relay adds a short delay at each step of a nerve circuit."
+      },
       "universes": [
         "physiology",
         "biology"
@@ -3319,7 +3374,10 @@
         "fr": "Un influx nerveux (potentiel d'action)",
         "en": "One nerve impulse (action potential)"
       },
-      "description": null,
+      "description": {
+        "fr": "Un neurone transmet l'information par une brève inversion de la tension de sa membrane, le potentiel d'action. Sa durée limite le nombre de signaux qu'un neurone peut envoyer chaque seconde.",
+        "en": "A neuron passes on information through a brief reversal of the voltage across its membrane, the action potential. Its length limits how many signals a neuron can send each second."
+      },
       "universes": [
         "physiology"
       ]
@@ -3332,7 +3390,10 @@
         "fr": "Intervalle entre deux battements de cœur au repos (adulte)",
         "en": "Time between two heartbeats at rest (adult)"
       },
-      "description": null,
+      "description": {
+        "fr": "Au repos, le cœur d'un adulte bat de façon régulière. L'intervalle entre deux battements varie d'une personne à l'autre et d'un instant à l'autre ; la valeur affichée correspond au milieu de la plage normale.",
+        "en": "At rest, an adult's heart beats steadily. The time between two beats varies from person to person and from moment to moment; the value shown sits in the middle of the normal range."
+      },
       "universes": [
         "physiology",
         "everyday"
@@ -3373,7 +3434,10 @@
         "fr": "Temps de doublement d'E. coli au laboratoire (conditions optimales)",
         "en": "E. coli doubling time in the lab (best conditions)"
       },
-      "description": null,
+      "description": {
+        "fr": "Dans de bonnes conditions, la bactérie E. coli se divise en deux à un rythme rapide, si bien qu'une seule cellule peut donner des millions de descendantes en quelques heures. Dans la nature, c'est bien plus lent.",
+        "en": "In good conditions the bacterium E. coli splits in two at a fast pace, so a single cell can give rise to millions of descendants within hours. In the wild it is much slower."
+      },
       "universes": [
         "biology"
       ]
@@ -3399,7 +3463,10 @@
         "fr": "Un cycle de sommeil (sommeil lent + paradoxal)",
         "en": "One sleep cycle (non-REM + REM)"
       },
-      "description": null,
+      "description": {
+        "fr": "Une nuit de sommeil enchaîne plusieurs cycles, chacun fait de sommeil lent puis de sommeil paradoxal, celui des rêves. Se réveiller à la fin d'un cycle est souvent plus facile qu'en plein milieu.",
+        "en": "A night's sleep strings together several cycles, each made of non-REM sleep followed by REM sleep, the stage of dreams. Waking at the end of a cycle is often easier than in the middle of one."
+      },
       "universes": [
         "physiology",
         "everyday"
@@ -3439,7 +3506,10 @@
         "fr": "Durée d'une grossesse humaine (de l'ovulation à la naissance)",
         "en": "Length of a human pregnancy (from ovulation to birth)"
       },
-      "description": null,
+      "description": {
+        "fr": "Durée de la grossesse comptée depuis l'ovulation, et non depuis les dernières règles comme le font souvent les médecins. Même sans naissance prématurée, elle varie nettement d'une grossesse à l'autre.",
+        "en": "Length of pregnancy counted from ovulation, not from the last menstrual period as doctors often do. Even without preterm births, it varies markedly from one pregnancy to another."
+      },
       "universes": [
         "physiology"
       ]
@@ -3480,7 +3550,10 @@
         "fr": "Espérance de vie à la naissance, États-Unis, 2024",
         "en": "Life expectancy at birth, United States, 2024"
       },
-      "description": null,
+      "description": {
+        "fr": "L'espérance de vie à la naissance est une moyenne calculée à partir des décès d'une année donnée. Elle résume l'état de santé d'une population ; elle ne prédit pas la durée de vie d'une personne.",
+        "en": "Life expectancy at birth is an average computed from the deaths of a given year. It sums up a population's health; it does not predict how long any one person will live."
+      },
       "universes": [
         "physiology",
         "everyday"
@@ -3561,7 +3634,10 @@
         "fr": "Un match de football, temps réglementaire",
         "en": "A football (soccer) match, regulation time"
       },
-      "description": null,
+      "description": {
+        "fr": "Le temps réglementaire d'un match de football est fixé par les règles du jeu. Les arrêts de jeu, la mi-temps et les éventuelles prolongations s'y ajoutent.",
+        "en": "The regulation time of a football match is set by the laws of the game. Stoppage time, half-time and any extra time come on top."
+      },
       "universes": [
         "everyday"
       ]
@@ -3827,7 +3903,10 @@
         "fr": "TGV le plus rapide de Paris à Lyon (horaire)",
         "en": "Fastest scheduled TGV from Paris to Lyon"
       },
-      "description": null,
+      "description": {
+        "fr": "Le trajet en TGV entre Paris et Lyon, l'une des premières lignes à grande vitesse en France. La valeur vient des horaires publiés par la SNCF, pas d'un trajet chronométré.",
+        "en": "The TGV trip between Paris and Lyon, one of France's first high-speed lines. The value comes from SNCF's published timetable, not from a timed journey."
+      },
       "universes": [
         "transport",
         "everyday"
@@ -4043,7 +4122,10 @@
         "fr": "Temps écoulé depuis l'extinction des dinosaures (fin du Crétacé)",
         "en": "Time since the extinction of the dinosaurs (end of the Cretaceous)"
       },
-      "description": null,
+      "description": {
+        "fr": "Temps écoulé depuis la disparition des dinosaures non aviens, à la limite entre le Crétacé et le Paléogène. Cette extinction de masse a ouvert la voie à la diversification des mammifères.",
+        "en": "Time since the non-avian dinosaurs died out, at the boundary between the Cretaceous and the Paleogene. This mass extinction opened the way for mammals to diversify."
+      },
       "universes": [
         "history-geology"
       ]
@@ -4122,7 +4204,10 @@
         "fr": "Âge de la grande pyramide de Gizeh",
         "en": "Age of the Great Pyramid of Giza"
       },
-      "description": null,
+      "description": {
+        "fr": "Temps écoulé depuis la construction de la grande pyramide de Gizeh, sous le règne du roi Khéops. La valeur se fonde sur la chronologie des règnes égyptiens, connue avec quelques décennies d'incertitude.",
+        "en": "Time since the Great Pyramid of Giza was built, under King Khufu. The value rests on the chronology of Egyptian reigns, known to within a few decades."
+      },
       "universes": [
         "history-geology"
       ]
@@ -4647,7 +4732,10 @@
         "fr": "Vol régulier Paris-CDG – New York-JFK (direct)",
         "en": "Scheduled flight Paris-CDG to New York-JFK (direct)"
       },
-      "description": null,
+      "description": {
+        "fr": "Durée d'un vol direct entre Paris et New York, de la porte de départ à la porte d'arrivée, d'après les horaires. Vers l'ouest, l'avion vole contre les vents dominants, ce qui allonge le trajet.",
+        "en": "Length of a direct flight from Paris to New York, gate to gate, according to the timetable. Flying west, the aircraft faces the prevailing winds, which makes the trip longer."
+      },
       "universes": [
         "transport",
         "everyday"
@@ -4661,7 +4749,10 @@
         "fr": "Plus courte impulsion de lumière attoseconde isolée publiée (2026)",
         "en": "Shortest isolated attosecond light pulse reported (2026)"
       },
-      "description": null,
+      "description": {
+        "fr": "Les impulsions de lumière attosecondes servent de flash pour photographier le mouvement des électrons dans les atomes et les molécules. Plus l'impulsion est courte, plus l'image est nette ; ce record est mesuré par les auteurs.",
+        "en": "Attosecond light pulses act as a flash to capture electrons moving inside atoms and molecules. The shorter the pulse, the sharper the picture; this record was measured by its authors."
+      },
       "universes": [
         "physics"
       ]
@@ -4687,7 +4778,10 @@
         "fr": "Record du monde du marathon masculin",
         "en": "Men's marathon world record"
       },
-      "description": null,
+      "description": {
+        "fr": "Le marathon couvre une distance fixe sur route. Le record du monde n'est officiel qu'une fois homologué par World Athletics, après contrôle du parcours et des conditions de course.",
+        "en": "The marathon covers a fixed distance on the road. A world record becomes official only once ratified by World Athletics, after the course and race conditions have been checked."
+      },
       "universes": [
         "everyday"
       ]

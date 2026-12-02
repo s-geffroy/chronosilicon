@@ -1,0 +1,130 @@
+{
+  "_comment": "Short bilingual descriptions of phenomena (proposal of 2026-12-02, Share Memory reply to Q1): what the phenomenon is and what its duration measures. Original wording, no figures (numbers live in the sourced measurements), checked by PUB-1 like any published text. Validated by schemas/descriptions.schema.json; every id must be a known phenomenon.",
+  "schemaVersion": 1,
+  "descriptions": {
+    "caesium-period": {
+      "fr": "La seconde est définie en comptant les oscillations d'une lumière émise par l'atome de césium 133. Une seule de ces oscillations est l'une des durées les mieux connues de l'atlas, puisqu'elle découle directement de la définition.",
+      "en": "The second is defined by counting the oscillations of radiation emitted by the caesium-133 atom. One of those oscillations is among the best-known durations in the atlas, since it follows directly from the definition."
+    },
+    "phys-planck-time": {
+      "fr": "Le temps de Planck est une unité construite à partir de constantes fondamentales, pas un événement observé. En dessous, la physique actuelle ne sait plus décrire le temps : c'est la frontière de ce que les théories peuvent dire.",
+      "en": "The Planck time is a unit built from fundamental constants, not an observed event. Below it, current physics can no longer describe time: it marks the edge of what our theories can say."
+    },
+    "phys-shortest-attosecond-pulse-2026": {
+      "fr": "Les impulsions de lumière attosecondes servent de flash pour photographier le mouvement des électrons dans les atomes et les molécules. Plus l'impulsion est courte, plus l'image est nette ; ce record est mesuré par les auteurs.",
+      "en": "Attosecond light pulses act as a flash to capture electrons moving inside atoms and molecules. The shorter the pulse, the sharper the picture; this record was measured by its authors."
+    },
+    "phys-carbon-14-half-life": {
+      "fr": "Le carbone 14 se désintègre à un rythme régulier : après une demi-vie, il en reste la moitié. En mesurant ce qui reste dans un os ou un bois ancien, on date des restes jusqu'à quelques dizaines de millénaires.",
+      "en": "Carbon-14 decays at a steady pace: after one half-life, half of it is left. Measuring what remains in old bone or wood dates remains back to a few tens of thousands of years."
+    },
+    "amd-zen5-l1d-load-to-use": {
+      "fr": "Le cache L1 est la mémoire la plus proche du cœur d'un processeur. Cette latence compte les cycles entre la demande d'une donnée et le moment où le calcul peut l'utiliser, quand la donnée s'y trouve déjà.",
+      "en": "The L1 cache is the memory closest to a processor core. This latency counts the cycles between asking for a piece of data and being able to compute with it, when the data is already there."
+    },
+    "intel-xeon5500-local-dram-latency": {
+      "fr": "Quand une donnée n'est dans aucun cache, le processeur doit aller la chercher dans la mémoire vive (DRAM). Ce trajet est des centaines de fois plus long qu'un cycle : c'est pourquoi les caches existent.",
+      "en": "When a piece of data is in no cache, the processor has to fetch it from main memory (DRAM). That trip takes hundreds of times longer than a cycle, which is why caches exist."
+    },
+    "hdd-7200rpm-full-rotation": {
+      "fr": "Sur un disque dur, la tête de lecture attend que la bonne zone du plateau passe sous elle. Dans le pire cas, il faut attendre un tour complet : une éternité à l'échelle d'un processeur.",
+      "en": "On a hard disk, the read head waits for the right part of the platter to pass beneath it. In the worst case it waits a full revolution, an eternity on a processor's scale."
+    },
+    "frame-time-60hz": {
+      "fr": "Un écran à 60 Hz affiche une nouvelle image à intervalle régulier. Pour qu'une animation reste fluide, le logiciel doit préparer chaque image dans ce délai.",
+      "en": "A 60 Hz screen shows a new image at a regular interval. For an animation to stay smooth, software has to get each image ready within that time."
+    },
+    "linux-tick-period-hz1000": {
+      "fr": "Le noyau Linux reçoit une interruption d'horloge régulière, appelée tick, qui lui permet de compter le temps et de partager le processeur entre les programmes. Cette valeur correspond au réglage courant des postes de travail.",
+      "en": "The Linux kernel receives a regular timer interrupt, the tick, which lets it keep time and share the processor between programs. This value matches the usual desktop setting."
+    },
+    "azure-rtt-eastus-westeurope": {
+      "fr": "Un aller-retour réseau (RTT) mesure le temps pour qu'un message traverse l'Atlantique et que la réponse revienne. La vitesse de la lumière dans la fibre en fixe la limite basse.",
+      "en": "A network round trip (RTT) is the time for a message to cross the Atlantic and for the reply to come back. The speed of light in optical fibre sets its lower limit."
+    },
+    "azure-rtt-westeurope-francecentral": {
+      "fr": "Aller-retour réseau entre deux centres de données européens proches. La comparaison avec la traversée de l'Atlantique montre que la distance pèse plus que tout le reste.",
+      "en": "Network round trip between two nearby European data centres. Compared with the transatlantic trip, it shows that distance matters more than anything else."
+    },
+    "physio-action-potential": {
+      "fr": "Un neurone transmet l'information par une brève inversion de la tension de sa membrane, le potentiel d'action. Sa durée limite le nombre de signaux qu'un neurone peut envoyer chaque seconde.",
+      "en": "A neuron passes on information through a brief reversal of the voltage across its membrane, the action potential. Its length limits how many signals a neuron can send each second."
+    },
+    "physio-synaptic-delay": {
+      "fr": "Entre deux neurones, le signal électrique devient chimique : des molécules traversent un espace minuscule, la synapse, avant de déclencher une réponse. Ce relais ajoute un court délai à chaque étape d'un circuit nerveux.",
+      "en": "Between two neurons, the electrical signal turns chemical: molecules cross a tiny gap, the synapse, before triggering a response. This relay adds a short delay at each step of a nerve circuit."
+    },
+    "human-simple-visual-reaction-time": {
+      "fr": "Le temps de réaction simple va de l'apparition d'un signal visuel à la réponse de la main, sans choix à faire. Il additionne la perception, la décision et l'ordre envoyé aux muscles.",
+      "en": "Simple reaction time runs from the appearance of a visual signal to the hand's response, with no choice to make. It adds up perception, decision and the command sent to the muscles."
+    },
+    "human-voluntary-blink-duration": {
+      "fr": "Un clignement volontaire ferme puis rouvre la paupière. Assez bref pour passer presque inaperçu, il dure pourtant des milliards de cycles de processeur.",
+      "en": "A voluntary blink closes and reopens the eyelid. Brief enough to go almost unnoticed, it still lasts billions of processor cycles."
+    },
+    "physio-heartbeat-interval": {
+      "fr": "Au repos, le cœur d'un adulte bat de façon régulière. L'intervalle entre deux battements varie d'une personne à l'autre et d'un instant à l'autre ; la valeur affichée correspond au milieu de la plage normale.",
+      "en": "At rest, an adult's heart beats steadily. The time between two beats varies from person to person and from moment to moment; the value shown sits in the middle of the normal range."
+    },
+    "physio-sleep-cycle": {
+      "fr": "Une nuit de sommeil enchaîne plusieurs cycles, chacun fait de sommeil lent puis de sommeil paradoxal, celui des rêves. Se réveiller à la fin d'un cycle est souvent plus facile qu'en plein milieu.",
+      "en": "A night's sleep strings together several cycles, each made of non-REM sleep followed by REM sleep, the stage of dreams. Waking at the end of a cycle is often easier than in the middle of one."
+    },
+    "physio-gestation-length": {
+      "fr": "Durée de la grossesse comptée depuis l'ovulation, et non depuis les dernières règles comme le font souvent les médecins. Même sans naissance prématurée, elle varie nettement d'une grossesse à l'autre.",
+      "en": "Length of pregnancy counted from ovulation, not from the last menstrual period as doctors often do. Even without preterm births, it varies markedly from one pregnancy to another."
+    },
+    "physio-life-expectancy-us-2024": {
+      "fr": "L'espérance de vie à la naissance est une moyenne calculée à partir des décès d'une année donnée. Elle résume l'état de santé d'une population ; elle ne prédit pas la durée de vie d'une personne.",
+      "en": "Life expectancy at birth is an average computed from the deaths of a given year. It sums up a population's health; it does not predict how long any one person will live."
+    },
+    "bio-ecoli-doubling-lab": {
+      "fr": "Dans de bonnes conditions, la bactérie E. coli se divise en deux à un rythme rapide, si bien qu'une seule cellule peut donner des millions de descendantes en quelques heures. Dans la nature, c'est bien plus lent.",
+      "en": "In good conditions the bacterium E. coli splits in two at a fast pace, so a single cell can give rise to millions of descendants within hours. In the wild it is much slower."
+    },
+    "day-football-match": {
+      "fr": "Le temps réglementaire d'un match de football est fixé par les règles du jeu. Les arrêts de jeu, la mi-temps et les éventuelles prolongations s'y ajoutent.",
+      "en": "The regulation time of a football match is set by the laws of the game. Stoppage time, half-time and any extra time come on top."
+    },
+    "day-marathon-world-record-men": {
+      "fr": "Le marathon couvre une distance fixe sur route. Le record du monde n'est officiel qu'une fois homologué par World Athletics, après contrôle du parcours et des conditions de course.",
+      "en": "The marathon covers a fixed distance on the road. A world record becomes official only once ratified by World Athletics, after the course and race conditions have been checked."
+    },
+    "trans-tgv-paris-lyon": {
+      "fr": "Le trajet en TGV entre Paris et Lyon, l'une des premières lignes à grande vitesse en France. La valeur vient des horaires publiés par la SNCF, pas d'un trajet chronométré.",
+      "en": "The TGV trip between Paris and Lyon, one of France's first high-speed lines. The value comes from SNCF's published timetable, not from a timed journey."
+    },
+    "trans-flight-paris-new-york": {
+      "fr": "Durée d'un vol direct entre Paris et New York, de la porte de départ à la porte d'arrivée, d'après les horaires. Vers l'ouest, l'avion vole contre les vents dominants, ce qui allonge le trajet.",
+      "en": "Length of a direct flight from Paris to New York, gate to gate, according to the timetable. Flying west, the aircraft faces the prevailing winds, which makes the trip longer."
+    },
+    "earth-moon-light-time-one-way": {
+      "fr": "Temps que met la lumière, ou un signal radio, pour aller de la Terre à la Lune. Les astronautes d'Apollo entendaient donc chaque réponse avec un léger retard.",
+      "en": "Time for light, or a radio signal, to travel from the Earth to the Moon. The Apollo astronauts therefore heard every reply with a slight delay."
+    },
+    "earth-mars-light-time-min": {
+      "fr": "Même quand Mars est au plus près, un signal met plusieurs minutes à l'atteindre. Les robots martiens ne peuvent donc pas être pilotés en direct depuis la Terre.",
+      "en": "Even when Mars is at its closest, a signal takes several minutes to reach it. Rovers on Mars therefore cannot be driven live from Earth."
+    },
+    "astro-earth-sidereal-rotation": {
+      "fr": "Le jour sidéral est le temps que met la Terre pour faire un tour sur elle-même par rapport aux étoiles lointaines. Il est un peu plus court que le jour solaire, car la Terre avance aussi sur son orbite.",
+      "en": "The sidereal day is the time Earth takes to turn once relative to distant stars. It is slightly shorter than the solar day, because Earth also moves along its orbit."
+    },
+    "geo-age-great-pyramid": {
+      "fr": "Temps écoulé depuis la construction de la grande pyramide de Gizeh, sous le règne du roi Khéops. La valeur se fonde sur la chronologie des règnes égyptiens, connue avec quelques décennies d'incertitude.",
+      "en": "Time since the Great Pyramid of Giza was built, under King Khufu. The value rests on the chronology of Egyptian reigns, known to within a few decades."
+    },
+    "geo-time-since-k-pg-extinction": {
+      "fr": "Temps écoulé depuis la disparition des dinosaures non aviens, à la limite entre le Crétacé et le Paléogène. Cette extinction de masse a ouvert la voie à la diversification des mammifères.",
+      "en": "Time since the non-avian dinosaurs died out, at the boundary between the Cretaceous and the Paleogene. This mass extinction opened the way for mammals to diversify."
+    },
+    "astro-age-of-earth": {
+      "fr": "Âge de la Terre et des autres corps solides du système solaire, obtenu en mesurant la désintégration de l'uranium en plomb dans les roches les plus anciennes et dans les météorites.",
+      "en": "Age of the Earth and of the other solid bodies of the Solar System, found by measuring how uranium has decayed into lead in the oldest rocks and in meteorites."
+    },
+    "astro-age-of-universe": {
+      "fr": "Temps écoulé depuis le Big Bang, déduit de la plus ancienne lumière observable, le fond diffus cosmologique, et d'un modèle de l'évolution de l'Univers. C'est la plus longue durée de l'atlas.",
+      "en": "Time since the Big Bang, inferred from the oldest light we can observe, the cosmic microwave background, and from a model of how the Universe evolves. It is the longest duration in the atlas."
+    }
+  }
+}

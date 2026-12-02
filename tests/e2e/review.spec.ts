@@ -149,3 +149,14 @@ test('static pages: one per space and language, indexable, with the values and a
   const sitemap = await (await request.get('./sitemap.xml')).text();
   expect(sitemap.match(/<loc>/g)).toHaveLength(19);
 });
+
+test('a sheet shows the phenomenon description in the page language (editorial descriptions, 2026-12-02)', async ({ page }) => {
+  const d = (JSON.parse(readFileSync('data/editorial/descriptions.json', 'utf8')) as { descriptions: Record<string, { fr: string; en: string }> })
+    .descriptions['physio-heartbeat-interval']!;
+  await page.goto('./#/timeline?lang=fr&sel=physio-heartbeat-interval-m1');
+  await expect(page.getByTestId('sheet-description')).toHaveText(d.fr);
+  await page.goto('./#/timeline?lang=en&sel=physio-heartbeat-interval-m1');
+  await expect(page.getByTestId('sheet-description')).toHaveText(d.en);
+  await page.goto('./en/timeline/');
+  await expect(page.locator('ol.values')).toContainText(d.en);
+});

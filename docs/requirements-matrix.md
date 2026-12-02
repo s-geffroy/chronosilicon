@@ -23,7 +23,7 @@ Depuis la directive R1 v2.0, le contrôle de livraison unique est la CI (`ci.yml
 | F12 | Comparaisons entre univers | `lib/crosscomp.ts`, `CrossComparisons.svelte` | `crosscomp.test.ts`, `landmarks.test.ts`, e2e « cross-universe comparisons… » | réalisée, publiée |
 | F13 | Entrée guidée 4 GHz | `GuidedIntro.svelte`, `lib/landmarks.ts` | `landmarks.test.ts`, e2e « guided entry… » | réalisée, publiée |
 | F14 | Trois styles (`st`), polices auto-hébergées (ADR-0013) | `styles.css`, `TimeHero.svelte` | e2e « style selector… », « style …: … keeps WCAG 2.1 AA » | réalisée, publiée |
-| F15 | Sens des plages et des valeurs affichées | `data/editorial/ranges.json`, `schemas/ranges.schema.json` | contrôle de cohérence au `build:data`, e2e « reading levels… » | réalisée (revue 2026-12-01) |
+| F15 | Sens des plages et des valeurs affichées ; descriptions courtes des phénomènes | `data/editorial/ranges.json`, `data/editorial/descriptions.json` et leurs schémas | contrôle de cohérence au `build:data`, `descriptions.test.ts`, e2e « reading levels… », « a sheet shows the phenomenon description… » | réalisée (revue 2026-12-01) ; descriptions partielles (30, 2026-12-02) |
 | F16 | Pages statiques indexables, sitemap, données ouvertes | `scripts/prerender.ts`, `scripts/export-data.ts` | e2e « static pages… », « open data files are served… » | réalisée (revue 2026-12-01) |
 
 ## Contrôles transverses

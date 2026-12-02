@@ -52,6 +52,7 @@ Le build échoue sinon (ADR-0014).
 7. **Rattachements éditoriaux.**
    - Univers supplémentaires : `data/editorial/universes.json`.
    - Sens des plages : `data/editorial/ranges.json`.
+   - Descriptions courtes FR/EN des phénomènes : `data/editorial/descriptions.json` (formulation originale, sans chiffre : les valeurs restent dans les mesures sourcées ; PUB-1 s'applique).
    - Exemples et repères des héros : `apps/web/src/lib/landmarks.ts`, gardés par un test.
 8. **Politique de publication PUB-1.** `npm run build:data` échoue tant qu'un passage cité ou repris d'une source non ouverte n'a pas de décision. Pour en décider :
    1. `npm run publication:findings` écrit les constats ;

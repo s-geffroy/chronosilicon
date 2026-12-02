@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronosilicon.local/schemas/descriptions.schema.json",
+  "title": "Short bilingual descriptions of phenomena (editorial, 2026-12-02)",
+  "type": "object",
+  "required": ["schemaVersion", "descriptions"],
+  "additionalProperties": false,
+  "properties": {
+    "_comment": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "descriptions": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["fr", "en"],
+        "additionalProperties": false,
+        "properties": {
+          "fr": { "type": "string", "minLength": 40, "maxLength": 400 },
+          "en": { "type": "string", "minLength": 40, "maxLength": 400 }
+        }
+      }
+    }
+  }
+}

@@ -40,7 +40,7 @@
       <button type="button" class="close" onclick={close} aria-label={t('sheet.close')}>×</button>
       <p class="sheet-share"><button type="button" class="link" onclick={copyLink} data-testid="sheet-copy">{t('sheet.copyLink')}</button> <span role="status">{copied}</span></p>
     </header>
-    {#if p.description}<p>{p.description[lang]}</p>{/if}
+    {#if p.description}<p class="sheet-description" data-testid="sheet-description">{p.description[lang]}</p>{/if}
     {@const terms = termsIn(`${p.label.fr} ${p.label.en}`)}
     {#if terms.length}
       <details class="terms" data-testid="sheet-terms"><summary>{t('sheet.terms')}</summary>

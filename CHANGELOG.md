@@ -4,7 +4,12 @@ Format inspiré de Keep a Changelog. Versionnement sémantique (ADR-0014) : appl
 
 *English summary of 0.2.0: pre-release review fixes. Every number is shown exactly as published (no rounding of constants, no "E" notation), with the meaning of each range. Estimated values and one-sided limits are drawn distinctly, with contrast of at least 3:1 in all styles. The page is keyboard and screen-reader friendly, lighter and faster on mobile, has indexable static pages and a sitemap, and serves open data (CC0 JSON/CSV). Updated records: an 18-attosecond pulse (2026), the oldest Homo erectus cranium, and the ratified marathon world record. Safety nets were added: a curation drift check, a corpus schema, a fail-closed publication policy, a CSP, a post-deploy check and a secret scan.*
 
-## [Non publié] — Lot Q1 : 40 valeurs (branche `lot-q1-40`, depuis `revue-corrections`)
+## [Non publié] — Descriptions des phénomènes (branche `descriptions-1`)
+
+### Ajouté
+- Descriptions courtes FR/EN de 30 phénomènes (`data/editorial/descriptions.json`, schéma `descriptions.schema.json`) : repères de l'entrée guidée, comparaisons entre univers et jalons de chaque univers. Elles s'affichent dans la fiche et dans les pages statiques. Rédaction originale, sans chiffre ; contrôlées par PUB-1 et par `tests/descriptions.test.ts`.
+
+## [Publié le 2026-12-02] — Lot Q1 : 40 valeurs (branche `lot-q1-40`, depuis `revue-corrections`)
 
 ### Ajouté
 - 40 valeurs sourcées selon la décision Q1 de l'utilisateur (2026-12-02, Share Memory), qui applique les priorités de la directive R1 v2.1 :
@@ -23,7 +28,7 @@ Format inspiré de Keep a Changelog. Versionnement sémantique (ADR-0014) : appl
 ### Corrigé
 - Le contrôle « la citation contient la dispersion » accepte les zéros finaux imprimés par la source (33.0 pour 33).
 
-## [0.2.0] — Non publié — Corrections de la revue du 2026-12-01 (branche `revue-corrections`)
+## [0.2.0] — Publié le 2026-12-02 (`4fc83ee`) — Corrections de la revue du 2026-12-01 (branche `revue-corrections`)
 
 ### Ajouté
 - Pages statiques indexables par espace et par langue, avec un sitemap.

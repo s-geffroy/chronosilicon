@@ -19,7 +19,7 @@ Archives des versions précédentes de ce backlog :
 ## Contenu
 
 3. **Enrichir les univers peu remplis**, par lots équilibrés et sourcés. Le lot Q1 (40 valeurs, 2026-12-02) a suivi la répartition validée ; prochaines cibles : industrie (9), chimie (12), cognition (16), plus de mesures en vie quotidienne (aujourd'hui surtout des durées réglementaires). Réserve de candidats déjà sourcés : `excluded` de `data/raw/m00-2026-12-02-R1-K_lot_q1.json`. Puissance de dix encore vide : 10⁻¹⁸ s.
-4. **Descriptions courtes des phénomènes** (`description`, nul aujourd'hui). Le glossaire de la fiche couvre les termes techniques récurrents ; une phrase par phénomène, écrite et relue, irait plus loin.
+4. **Descriptions courtes des phénomènes.** Chaîne en place (`data/editorial/descriptions.json`, branche `descriptions-1`) et 30 premières descriptions. Compléter par lots (les 40 valeurs du lot Q1, puis les plus consultées), en formulation originale et sans chiffre.
 5. **Suivre les records**, qui évoluent vite : impulsion attoseconde, plus anciens fossiles, record du marathon. La revue du 2026-12-01 en a mis trois à jour.
 6. **Plus vieilles traces de vie.** Citer une source primaire sur la formation de Dresser (par exemple Djokic et al. 2017) en plus de Nutman et al. 2016.
 

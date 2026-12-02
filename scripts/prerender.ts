@@ -55,6 +55,7 @@ function valuesList(lang: Lang): string {
       const unis = universesOfPhenomenon(p).map((u) => t(lang, `universe.${u}` as MessageKey)).join(', ');
       return `<li><strong>${esc(p.label[lang])}</strong> : ${esc(formatPhysicalDuration(m.valueSI, lang))} `
         + `<span class="m">(${esc(formatValue(m.value, m.unit, lang, digitsFor(m)))} · ${esc(unis)} · ${esc(t(lang, `prov.${m.provenanceType}` as MessageKey))})</span>`
+        + (p.description ? `<br><span class="d">${esc(p.description[lang])}</span>` : '')
         + `<br><span class="s">${t(lang, 'sheet.source')} : ${src}</span></li>`;
     });
   return `<h2>${esc(t(lang, 'timeline.explore'))}</h2><ol class="values">${rows.join('\n')}</ol>`;
